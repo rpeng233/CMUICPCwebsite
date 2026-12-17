@@ -1,0 +1,132 @@
+\clearpage
+\hypertarget{probF}{}\section*{Problem F\hfill C2}
+Let $d>0$ be a real number and let $a_1,a_2,\ldots,a_n$ be real numbers, not necessarily distinct.
+For a non-empty set $S\subseteq\{1,\ldots,n\}$ of indices let
+\[
+  D(S)=\left\{\left\lfloor\frac{|a_i-a_j|}{d}\right\rfloor : i,j\in S\right\},
+  \qquad
+  \operatorname{cost}(S)=\min\bigl(\{0,1,2,\ldots\}\setminus D(S)\bigr),
+\]
+where $i=j$ is allowed.
+Let $M$ be the minimum of
+\[
+  \operatorname{cost}(S_1)+\operatorname{cost}(S_2)+\cdots+\operatorname{cost}(S_k)
+\]
+over all partitions of $\{1,\ldots,n\}$ into non-empty sets $S_1,\ldots,S_k$.
+Let $G$ be the graph on the vertices $1,\ldots,n$ in which
+\[
+  i \text{ and } j \text{ are adjacent}\iff d\le |a_i-a_j|<2d .
+\]
+Prove that:
+\begin{enumerate}
+\item $M\le 3$; moreover $M=1$ if and only if $G$ has no edge, and $M\le 2$ if and only if $G$ is bipartite;
+\item if no two of the numbers satisfy $2d\le |a_i-a_j|<3d$, then $G$ is bipartite;
+\item $G$ never contains a triangle, but for every $n\ge 4$ the numbers can be chosen so that $G$ is a cycle through all $n$ vertices; in particular $M=3$ occurs, and the shortest odd cycle of $G$ can be arbitrarily long.
+\end{enumerate}
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25339}{Shenyang 2026 Problem F}; the bound and the two characterisations of part (1) are in the problem committee's \href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial slides}, without proof; parts (2) and (3) were inferred by the Devin Harness running ultra mode.}
+
+\subsection*{Solution}
+Call a set $S$ of indices \emph{independent} if no two of its elements are adjacent in $G$.
+For every non-empty $S$ we have $0\in D(S)$ (take $i=j$), and $1\in D(S)$ if and only if some $i,j\in S$ satisfy $d\le|a_i-a_j|<2d$.
+Hence
+\[
+  \operatorname{cost}(S)\ge 1,
+  \qquad
+  \operatorname{cost}(S)=1\iff S\text{ is independent.}
+\]
+
+\textbf{(3), no triangle.}
+If $i,j,k$ were pairwise adjacent with $a_i\le a_j\le a_k$, then
+\[
+  a_k-a_i=(a_k-a_j)+(a_j-a_i)\ge d+d=2d,
+\]
+so $i$ and $k$ would not be adjacent.
+
+\textbf{(2)} Assume that no difference $|a_i-a_j|$ lies in $[2d,3d)$.
+Define numbers $m_1<m_2<\cdots<m_r$ and sets $B_1,\ldots,B_r$ of indices as follows:
+$m_1$ is the smallest of the numbers, and
+\[
+  B_t=\{i : m_t\le a_i<m_t+2d\},
+  \qquad
+  m_{t+1}=\min\{a_i : a_i\ge m_t+2d\},
+\]
+stopping when no $a_i\ge m_t+2d$ is left.
+Every index lies in exactly one $B_t$.
+The number $m_{t+1}$ is one of the $a_i$ and $m_{t+1}-m_t\ge 2d$; this difference does not lie in $[2d,3d)$, so
+\[
+  m_{t+1}\ge m_t+3d .
+\]
+Colour $i\in B_t$ \emph{low} if $a_i<m_t+d$ and \emph{high} if $a_i\ge m_t+d$.
+We show that every edge joins a low vertex to a high vertex.
+Let $i,j$ be adjacent with $a_i<a_j$, so $d\le a_j-a_i<2d$, and let $i\in B_s$, $j\in B_t$; then $s\le t$.
+
+If $s=t$, then
+\[
+  a_j\ge a_i+d\ge m_t+d,
+  \qquad
+  a_i\le a_j-d<m_t+2d-d=m_t+d,
+\]
+so $j$ is high and $i$ is low.
+
+If $t\ge s+2$, then
+\[
+  a_j-a_i> m_t-(m_s+2d)\ge 6d-2d=4d,
+\]
+which is impossible.
+
+If $t=s+1$, then
+\[
+  a_i>a_j-2d\ge m_t-2d\ge m_s+d,
+\]
+so $i$ is high.
+Also $a_i<m_s+2d\le m_t-d$.
+If $j$ were high, we would have $a_j\ge m_t+d>a_i+2d$, a contradiction; so $j$ is low.
+
+Thus the colouring is proper and $G$ is bipartite.
+
+\textbf{(1)} Put $q_i=\lfloor a_i/d\rfloor$ and let $C_0,C_1,C_2$ be the sets of indices with $q_i\equiv 0,1,2\pmod 3$.
+Let $i,j$ lie in the same set with $a_i\le a_j$.
+If $q_i=q_j$ then $a_j-a_i<d$.
+Otherwise $q_j\ge q_i+3$ and
+\[
+  a_j-a_i> q_jd-(q_i+1)d\ge 2d .
+\]
+In both cases $i$ and $j$ are not adjacent, so each $C_c$ is independent and each non-empty $C_c$ has cost $1$.
+Hence $M\le 3$.
+
+Every part of a partition costs at least $1$.
+So a partition of total cost $1$ is the single set $\{1,\ldots,n\}$ with cost $1$; this exists if and only if $\{1,\ldots,n\}$ is independent, that is, $G$ has no edge.
+
+If $G$ is bipartite, its two colour classes are independent, and the non-empty ones form a partition of total cost at most $2$; so $M\le 2$.
+Conversely let $M\le 2$ and take a partition of total cost at most $2$.
+Either it consists of at most two sets of cost $1$ each, which are independent, so they give a proper colouring of $G$ with two colours;
+or it is the single set $\{1,\ldots,n\}$ with cost $2$.
+In the second case $2\notin D(\{1,\ldots,n\})$, that is, no difference lies in $[2d,3d)$, and $G$ is bipartite by part (2).
+
+\textbf{(3), the cycle.}
+Let $n\ge 4$ and take
+\[
+  a_1=0,\qquad a_i=d+\tfrac{9}{10}(i-2)d\quad(2\le i\le n-1),\qquad a_n=a_{n-1}+d .
+\]
+The numbers increase, with gaps
+\[
+  a_2-a_1=d,\qquad a_{i+1}-a_i=\tfrac{9}{10}d\quad(2\le i\le n-2),\qquad a_n-a_{n-1}=d .
+\]
+A gap $\tfrac{9}{10}d$ is smaller than $d$, so among consecutive indices only $\{1,2\}$ and $\{n-1,n\}$ are edges.
+Since $n\ge 4$, the two gaps equal to $d$ are not consecutive, so
+\[
+  a_{i+2}-a_i\in\left\{\tfrac{18}{10}d,\tfrac{19}{10}d\right\}\subset[d,2d)\quad(1\le i\le n-2),
+  \qquad
+  a_{i+3}-a_i\ge\tfrac{27}{10}d>2d .
+\]
+Therefore the edges of $G$ are exactly
+\[
+  \{1,2\},\qquad \{n-1,n\},\qquad \{i,i+2\}\quad(1\le i\le n-2).
+\]
+The edges $\{i,i+2\}$ form a path through the odd indices and a path through the even indices.
+The edge $\{1,2\}$ joins the first vertices of the two paths, and the edge $\{n-1,n\}$ joins their last vertices.
+So $G$ is one cycle through all $n$ vertices.
+For odd $n$ this graph is not bipartite and its only odd cycle has length $n$; by part (1), $M=3$.
+For $n=5$ and $d=10$ the numbers are $0,10,19,28,38$.
