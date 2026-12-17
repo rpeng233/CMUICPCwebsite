@@ -98,6 +98,6 @@ Wrong solutions these are meant to break: answering the component size always (0
 
 ## Verification
 
-- `K.cpp` against `brute.cpp`: 10000 random tests (m <= 6, n <= 9), and tests 02, 04-17: no difference.
-- `K.cpp` against `brute_char.cpp`: 4000 random tests (m up to 60, n up to 60), and tests 01-41: no difference.
+- `K.cpp` against `brute.cpp`: 10000 random small tests, and tests 02, 04-17: no difference.
+- `K.cpp` against `brute_char.cpp`: 4000 random tests with larger m, and tests 01-41: no difference.
 - Slowest test for `K.cpp` (g++ -O2, one core): 0.89 s (tests 46 and 58), 59 MB.
