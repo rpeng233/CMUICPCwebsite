@@ -1,0 +1,57 @@
+{\small Time limit: 2 seconds \quad Memory limit: 1024 megabytes}
+
+A \emph{square} is a non-empty string of even length whose first half is identical to its second half.
+For example, \texttt{aa}, \texttt{abab}, and \texttt{abcabc} are squares.
+A string is \emph{square-free} if none of its contiguous substrings is a square.
+
+You are using an editor that stores an initially empty string $S$.
+The editor processes a sequence of operations from left to right:
+
+\begin{itemize}
+\item A lowercase English letter means to try appending that letter to the end of $S$.
+If the resulting string is square-free, keep the letter.
+Otherwise, reject this operation and leave $S$ unchanged.
+\item A hyphen (\texttt{-}) means to delete the last character of $S$.
+If $S$ is empty, leave it unchanged.
+\end{itemize}
+
+More specifically, a deletion removes a character that is currently in $S$; it does not undo the most recent operation.
+A rejected append does not add any character that could later be deleted.
+
+Find the final string after all operations.
+
+\subsection*{Input}
+The first line contains an integer $T$ ($1 \le T \le 3 \times 10^5$), denoting the number of test cases.
+
+Each of the next $T$ lines contains a string of operations consisting only of lowercase English letters and hyphens.
+Let $n$ be its length ($1 \le n \le 3 \times 10^5$).
+
+It is guaranteed that the sum of $n$ over all test cases does not exceed $3 \times 10^5$.
+
+\subsection*{Output}
+For each test case, print the final string on a separate line, or a single hyphen (\texttt{-}) if it is empty.
+
+\subsection*{Example}
+\begin{sampin}
+5
+aa
+abab-
+--
+abcabc
+icpc-ec-shenyang
+\end{sampin}
+\begin{sampout}
+a
+ab
+-
+abcab
+icpeshenyang
+\end{sampout}
+
+\subsection*{Note}
+In the first sample test case, the first \texttt{a} is kept and the second \texttt{a} is rejected, because \texttt{aa} is a square.
+
+In the second sample test case, the second \texttt{b} is rejected.
+The deletion then removes the last character of the current string \texttt{aba}, leaving \texttt{ab}.
+
+In the third sample test case, both deletions act on an empty string, so the output is \texttt{-}.
