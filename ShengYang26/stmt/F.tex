@@ -1,0 +1,54 @@
+{\small Time limit: 1 second \quad Memory limit: 1024 megabytes}
+
+You are given a non-decreasing integer array $a$ of length $n$ and a positive integer $d$.
+You can perform the following operation any number of times:
+
+\begin{itemize}
+\item Choose any non-empty set of indices $1 \le i_1 < i_2 < \cdots < i_k \le |a|$ in the current array, where $|a|$ denotes the current length of $a$, and remove the elements at these indices.
+The cost of this operation is
+$\operatorname{mex}\left(\left\{ \left\lfloor \frac{a_{i_r}-a_{i_l}}{d} \right\rfloor \;\middle|\; 1 \le l \le r \le k \right\}\right)$,
+where $\operatorname{mex}(S)$ denotes the smallest non-negative integer that does not belong to the set $S$.
+\end{itemize}
+
+Your goal is to remove all elements from the array.
+Find the minimum possible total cost of all operations.
+
+\subsection*{Input}
+The first line of the input contains an integer $T$ ($1 \le T \le 10^5$), denoting the number of test cases.
+
+The first line of each test case contains two integers $n$ ($1 \le n \le 2 \times 10^5$) and $d$ ($1 \le d \le 10^9$).
+
+The second line of each test case contains $n$ integers $a_1, a_2, \ldots, a_n$ ($1 \le a_1 \le a_2 \le \cdots \le a_n \le 10^9$).
+
+It is guaranteed that the sum of $n$ over all test cases does not exceed $2 \times 10^5$.
+
+\subsection*{Output}
+For each test case, output one line containing an integer, indicating the minimum possible total cost.
+
+\subsection*{Example}
+\begin{sampin}
+3
+4 2
+1 2 3 5
+6 3
+1 3 4 6 6 8
+8 9
+2 5 5 6 7 8 9 9
+\end{sampin}
+\begin{sampout}
+2
+3
+1
+\end{sampout}
+
+\subsection*{Note}
+In the first sample test case, one optimal strategy is to first remove the elements at positions $1, 4$ at a cost of
+$\operatorname{mex}\left(\left\{ \left\lfloor \frac{1-1}{2} \right\rfloor, \left\lfloor \frac{5-1}{2} \right\rfloor, \left\lfloor \frac{5-5}{2} \right\rfloor \right\}\right) = \operatorname{mex}\{0, 2\} = 1$.
+The remaining array is $[2, 3]$, which can be removed in one operation at a cost of $1$.
+The total cost is $1 + 1 = 2$.
+
+In the second sample test case, one optimal strategy is to first remove the elements at positions $1, 2, 3, 4$ at a cost of $\operatorname{mex}\{0, 1\} = 2$.
+The remaining array is $[6, 8]$, which can be removed in one operation at a cost of $1$.
+The total cost is $2 + 1 = 3$.
+
+In the third sample test case, we can simply remove the entire array in a single operation.
