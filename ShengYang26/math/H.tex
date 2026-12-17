@@ -1,0 +1,124 @@
+\clearpage
+\hypertarget{probH}{}\section*{Problem H\hfill C2}
+Let $n\ge 1$.
+On an $n\times n$ board stand $n$ rooks, one in every row and one in every column; they are numbered $1,2,\ldots,n$ in some order.
+Call a nonempty set of cells a \emph{convex four-connected region} if
+\begin{itemize}[label=$\bullet$]
+\item any two of its cells are joined by a path of its cells in which consecutive cells share a side, and
+\item its cells in any one row are consecutive cells of that row, and its cells in any one column are consecutive cells of that column.
+\end{itemize}
+Prove that the cells of the board can be coloured with the colours $1,2,\ldots,n$ so that
+\begin{enumerate}
+\item the cells of each colour form a convex four-connected region;
+\item rook $k$ stands on a cell of colour $k$, for every $k$;
+\item the cells of the rooks are the only set of $n$ cells that has exactly one cell in every row, exactly one cell in every column and exactly one cell of every colour.
+\end{enumerate}
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25341}{Shenyang 2026 Problem H}; the statement is the sentence ``it can be shown that a valid construction always exists'' of the original problem, and the colouring used below is the one drawn, without proof, in the problem committee's \href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial slides}.}
+
+\subsection*{Solution}
+Rows are numbered $1,\ldots,n$ from top to bottom and columns $1,\ldots,n$ from left to right; the cell in row $i$ and column $j$ is $(i,j)$.
+For a column $j$ let
+\[
+\mathrm{row}(j) = \text{the row of the rook standing in column } j .
+\]
+The map $\mathrm{row}$ is a bijection from the columns to the rows.
+We say that the rook of column $j$ is \emph{below row $i$} if $\mathrm{row}(j)>i$ and \emph{above row $i$} if $\mathrm{row}(j)<i$, and that one rook is \emph{lower} than another if its row has the larger number.
+
+\textbf{The colouring.}
+To every cell $(i,j)$ we assign a column $\mathrm{owner}(i,j)$, and colour the cell with the number of the rook of that column.
+\begin{itemize}[label=$\bullet$]
+\item If $\mathrm{row}(j)\le i$, put
+\[
+\mathrm{owner}(i,j)=j .
+\]
+\item If $\mathrm{row}(j)>i$, let $[\mathrm{runStart},\mathrm{runEnd}]$ be the longest interval of columns that contains $j$ and in which every rook is below row $i$.
+The column of the rook of row $i$ is not in this interval, so at least one of the columns $\mathrm{runStart}-1$ and $\mathrm{runEnd}+1$ is a column of the board.
+By maximality of the interval, the rook of each of them that is a column of the board is not below row $i$.
+Among the columns $\mathrm{runStart}-1$ and $\mathrm{runEnd}+1$ that are columns of the board, put
+\[
+\mathrm{owner}(i,j)=\text{the column whose rook is lowest.}
+\]
+\end{itemize}
+In both cases
+\begin{equation}\label{eq:H-owner-above}
+\mathrm{row}\bigl(\mathrm{owner}(i,j)\bigr)\le i .
+\end{equation}
+The cell of the rook of column $j$ is $(\mathrm{row}(j),j)$ and its owner is $j$, which is requirement (2).
+
+\textbf{The region of a column.}
+Fix a column $c$ and write $s=\mathrm{row}(c)$.
+Let
+\[
+\mathrm{Region}(c)=\{(i,j) : \mathrm{owner}(i,j)=c\}
+\]
+be the set of cells that receive the colour of the rook of column $c$.
+Define
+\begin{align*}
+\mathrm{left}(c) &= 1+\max\bigl(\{0\}\cup\{k<c : \mathrm{row}(k)<s\}\bigr),\\
+\mathrm{right}(c) &= -1+\min\bigl(\{n+1\}\cup\{k>c : \mathrm{row}(k)<s\}\bigr),\\
+\mathrm{depthLeft}(c) &= \min\bigl(\{n+1\}\cup\{\mathrm{row}(k) : \mathrm{left}(c)\le k\le c-1\}\bigr),\\
+\mathrm{depthRight}(c) &= \min\bigl(\{n+1\}\cup\{\mathrm{row}(k) : c+1\le k\le \mathrm{right}(c)\}\bigr).
+\end{align*}
+Thus $[\mathrm{left}(c),\mathrm{right}(c)]$ is the longest interval of columns containing $c$ in which no rook is above row $s$.
+Since $\mathrm{row}$ is injective, every column $k\ne c$ of this interval has $\mathrm{row}(k)>s$; hence
+\begin{equation}\label{eq:H-depth}
+\mathrm{depthLeft}(c)>s,\qquad \mathrm{depthRight}(c)>s .
+\end{equation}
+
+\textbf{Lemma.}
+$\mathrm{Region}(c)$ is the union of the three rectangles
+\begin{align*}
+\mathrm{Stem}(c) &= \{(i,c) : s\le i\le n\},\\
+\mathrm{LeftBlock}(c) &= \{(i,j) : s\le i<\mathrm{depthLeft}(c),\ \mathrm{left}(c)\le j\le c-1\},\\
+\mathrm{RightBlock}(c) &= \{(i,j) : s\le i<\mathrm{depthRight}(c),\ c+1\le j\le \mathrm{right}(c)\}.
+\end{align*}
+
+\emph{Proof.}
+A cell $(i,c)$ of column $c$ has owner $c$ exactly when $s\le i$: for $i<s$ its owner is another column by the definition.
+So the cells of $\mathrm{Region}(c)$ in column $c$ are those of $\mathrm{Stem}(c)$.
+
+Consider a cell $(i,j)$ with $j<c$; we show that $\mathrm{owner}(i,j)=c$ if and only if $(i,j)\in\mathrm{LeftBlock}(c)$.
+
+Suppose $(i,j)\in\mathrm{LeftBlock}(c)$.
+Every rook of the columns $\mathrm{left}(c),\ldots,c-1$ is below row $i$, because $i<\mathrm{depthLeft}(c)$; in particular $\mathrm{row}(j)>i$.
+The rook of column $c$ is not below row $i$, because $s\le i$.
+If $\mathrm{left}(c)>1$, the rook of column $\mathrm{left}(c)-1$ is above row $s$, hence not below row $i$.
+So the interval in the definition of $\mathrm{owner}(i,j)$ is
+\[
+[\mathrm{runStart},\mathrm{runEnd}]=[\mathrm{left}(c),c-1],
+\]
+and of its two neighbours, $c$ is a column of the board, while $\mathrm{left}(c)-1$ is either not a column of the board or carries a rook above row $s$.
+The lowest rook is that of column $c$, so $\mathrm{owner}(i,j)=c$.
+
+Conversely suppose $\mathrm{owner}(i,j)=c$.
+By \eqref{eq:H-owner-above}, $s\le i$.
+Since $c\ne j$, the second case of the definition applies and $c=\mathrm{runEnd}+1$; so every rook of the columns $j,\ldots,c-1$ is below row $i$, hence below row $s$, which gives $\mathrm{left}(c)\le j$.
+It remains to show $i<\mathrm{depthLeft}(c)$.
+If not, some column $k$ with $\mathrm{left}(c)\le k\le c-1$ has $\mathrm{row}(k)\le i$; all such columns are to the left of $j$, and for the largest such $k$ we get $\mathrm{runStart}-1=k$.
+By \eqref{eq:H-depth}, $\mathrm{row}(k)>s$, so the rook of column $\mathrm{runStart}-1$ is lower than the rook of column $c$ and $\mathrm{owner}(i,j)\ne c$, a contradiction.
+
+The cells with $j>c$ are handled in the same way with left and right exchanged. \hfill$\square$
+
+\textbf{Requirement (1).}
+By the Lemma and \eqref{eq:H-depth}, for every row $i$ the cells of $\mathrm{Region}(c)$ in row $i$ are: none if $i<s$; otherwise the cell $(i,c)$, together with the cells of the columns $\mathrm{left}(c),\ldots,c-1$ if $i<\mathrm{depthLeft}(c)$ and the cells of the columns $c+1,\ldots,\mathrm{right}(c)$ if $i<\mathrm{depthRight}(c)$.
+In each case they are consecutive cells of the row, and when there are any, $(i,c)$ is among them.
+The cells of $\mathrm{Region}(c)$ in column $c$ are the rows $s,\ldots,n$, and in any other column they are the rows $s,\ldots,\mathrm{depthLeft}(c)-1$, the rows $s,\ldots,\mathrm{depthRight}(c)-1$, or none: consecutive cells again.
+Finally every cell $(i,j)$ of the region is joined inside its row to $(i,c)$, and the cells $(s,c),\ldots,(n,c)$ form a path, so any two cells of the region are joined by a path inside it.
+The region is nonempty because it contains $(s,c)$.
+
+\textbf{Requirement (3).}
+The cells of the rooks have one cell in every row, column and colour, by requirement (2).
+Let $\mathrm{Chosen}$ be any set of $n$ cells with exactly one cell in every row, in every column and of every colour.
+We prove by induction on $s=n,n-1,\ldots,1$ that the cell of $\mathrm{Chosen}$ in row $s$ is the cell of the rook of row $s$.
+
+Assume this for the rows $s+1,\ldots,n$, and let $c$ be the column of the rook of row $s$.
+Let $(i,j)$ be the cell of $\mathrm{Chosen}$ that has the colour of this rook, so $(i,j)\in\mathrm{Region}(c)$.
+By the Lemma,
+\[
+i\ge s\qquad\text{and}\qquad \mathrm{left}(c)\le j\le \mathrm{right}(c).
+\]
+The cells of $\mathrm{Chosen}$ in the rows $s+1,\ldots,n$ are cells of rooks of other colours, so $i=s$.
+If $j\ne c$, then $\mathrm{row}(j)>s$ by \eqref{eq:H-depth}, so by the induction hypothesis the cell $(\mathrm{row}(j),j)$ belongs to $\mathrm{Chosen}$; it lies in column $j$ and is different from $(s,j)$, which contradicts that $\mathrm{Chosen}$ has one cell in column $j$.
+Hence $(i,j)=(s,c)$, which completes the induction and the proof.
