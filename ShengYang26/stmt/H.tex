@@ -1,0 +1,78 @@
+{\small Time limit: 1 second \quad Memory limit: 1024 megabytes}
+
+Sulfox the fennec fox enjoys solving a type of puzzle played on an $n \times n$ board.
+Each cell is colored with one of $n$ colors, numbered from $1$ to $n$.
+The goal is to place exactly one rook of each color on a cell of the same color, such that no two rooks attack each other.
+As in chess, two rooks attack each other if they are in the same row or column.
+The cell in row $x$ and column $y$ is denoted as $(x, y)$.
+
+\begin{center}
+\includegraphics[width=0.27\textwidth]{figs/H_1.png}
+
+Figure 1: An example of a solved puzzle.
+\end{center}
+
+After solving many such puzzles, Sulfox decides to create one instead.
+He has already chosen the positions of $n$ non-attacking rooks and wants to color the board so that this placement is the \textbf{unique solution}.
+However, Sulfox is a perfectionist.
+He also requires the cells of each color to form a \textbf{convex four-connected region}, which means the following conditions must be met:
+
+\begin{itemize}[label=$\bullet$]
+\item Any two cells of the same color must be connected by a path of cells of that color, where each step moves to a cell sharing a side with the current one.
+\item If cells $(x_1, y)$ and $(x_2, y)$ with $x_1 < x_2$ have the same color, then every cell $(x, y)$ with $x_1 \le x \le x_2$ must have that color.
+\item If cells $(x, y_1)$ and $(x, y_2)$ with $y_1 < y_2$ have the same color, then every cell $(x, y)$ with $y_1 \le y \le y_2$ must have that color.
+\end{itemize}
+
+\begin{center}
+\includegraphics[width=0.72\textwidth]{figs/H_2.png}
+
+Figure 2: Valid and invalid color regions.
+\end{center}
+
+Can you help Sulfox construct a puzzle satisfying all of his requirements?
+
+\subsection*{Input}
+
+The first line contains an integer $n$ ($2 \le n \le 9$), denoting the size of the board.
+
+Each of the next $n$ lines contains a string of length $n$, consisting of dots (\texttt{.}) and digits from \texttt{1} to $n$.
+A digit $c$ at position $(i, j)$ indicates that Sulfox has placed the rook of color $c$ at that cell.
+A dot indicates that Sulfox has placed no rook at the corresponding cell.
+
+It is guaranteed that each digit from \texttt{1} to $n$ appears exactly once, and no two digits are in the same row or column.
+
+\subsection*{Output}
+
+Print $n$ lines, each containing a string of length $n$, consisting of digits from \texttt{1} to $n$.
+The digit at position $(i, j)$ indicates the color of cell $(i, j)$ in your construction.
+The resulting puzzle must satisfy all the conditions described in the statement, and the given rook placement must be its unique solution.
+
+If multiple valid constructions exist, print any of them.
+It can be shown that a valid construction always exists.
+
+\subsection*{Example}
+
+\begin{sampin}
+4
+1...
+..3.
+.4..
+...2
+\end{sampin}
+\begin{sampout}
+1113
+1133
+1432
+3332
+\end{sampout}
+
+\subsection*{Note}
+
+For the sample, each color in the sample output corresponds to a convex four-connected region, and the given rook placement is the unique way to place $4$ non-attacking rooks such that each color region contains exactly one rook.
+The resulting puzzle is the same as the one illustrated at the beginning of the statement.
+
+For your convenience, Sulfox hereby presents you with a ``super-duper-large grid'':
+
+\begin{center}
+\includegraphics[width=0.85\textwidth]{figs/H_3.png}
+\end{center}
