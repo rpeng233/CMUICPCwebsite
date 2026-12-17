@@ -1,0 +1,146 @@
+\clearpage
+\hypertarget{probG}{}\section*{Problem G\hfill C5}
+Let $n\ge 2$ and let $x_1,\ldots,x_n$ be real numbers, regarded as points of a circle of circumference $1$:
+no two of them differ by an integer, and no two of them differ by an integer plus $\tfrac12$
+(the points are distinct and no two are opposite).
+Write $\{u\}=u-\lfloor u\rfloor$ for the fractional part of a real number $u$.
+
+For two indices $a,b$, the signed short step from $x_a$ to $x_b$ is the unique number
+\[
+  \mathrm{step}(a,b)\in\left(-\tfrac12,\tfrac12\right)
+  \qquad\text{with}\qquad
+  \mathrm{step}(a,b)-(x_b-x_a)\in\mathbb{Z}.
+\]
+For a permutation $p=(p_1,\ldots,p_n)$ of $1,\ldots,n$, with $p_{n+1}=p_1$, the number of turns of the closed tour $p$ is
+\[
+  \mathrm{turns}(p)=\sum_{i=1}^{n}\mathrm{step}(p_i,p_{i+1}).
+\]
+For a real number $t$, the number of points in the open half circle that starts at $t$ is
+\[
+  \mathrm{half}(t)=\#\left\{\, i \;:\; 0<\{x_i-t\}<\tfrac12 \,\right\},
+\]
+and the depth of the configuration is
+\[
+  \mathrm{depth}=\min_{t\in\mathbb{R}}\mathrm{half}(t).
+\]
+Prove that $\mathrm{turns}(p)$ is an integer for every $p$ and that
+\[
+  \max_{p}\ \mathrm{turns}(p)=\mathrm{depth}.
+\]
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25340}{Shenyang 2026 Problem G}; the largest winding number about a fixed point $Q$, with the directions from $Q$ to the given points written as numbers modulo $1$ (the upper bound and the construction are those of the official tutorial).}
+
+\subsection*{Solution}
+\textbf{Integrality.}
+Modulo $1$, each $\mathrm{step}(p_i,p_{i+1})$ equals $x_{p_{i+1}}-x_{p_i}$, and these differences sum to $0$ around the closed tour.
+Hence $\mathrm{turns}(p)\in\mathbb{Z}$.
+
+\textbf{A minimising half circle in general position.}
+We show that there is a real $t$ with
+\[
+  \mathrm{half}(t)=\mathrm{depth},\qquad \{x_i-t\}\notin\left\{0,\tfrac12\right\}\ \text{for all } i .
+\]
+Take $t_0$ with $\mathrm{half}(t_0)=\mathrm{depth}$.
+Since no two points are opposite, at most one of the values $0$, $\tfrac12$ occurs among the numbers $\{x_i-t_0\}$.
+Choose $\varepsilon>0$ smaller than the distance from every $\{x_i-t_0\}$ to each of the numbers $0,\tfrac12,1$ that it is not equal to.
+If the value $\tfrac12$ does not occur, put $t=t_0+\varepsilon$: every point with $0<\{x_i-t_0\}<\tfrac12$ has $0<\{x_i-t\}<\tfrac12$, a point with $\{x_i-t_0\}=0$ has $\{x_i-t\}=1-\varepsilon$, and every point with $\{x_i-t_0\}>\tfrac12$ has $\{x_i-t\}>\tfrac12$.
+If the value $\tfrac12$ occurs, then $0$ does not occur; put $t=t_0-\varepsilon$: the point with $\{x_i-t_0\}=\tfrac12$ has $\{x_i-t\}=\tfrac12+\varepsilon$, and the other points stay on their side of $\tfrac12$.
+In both cases $\mathrm{half}(t)=\mathrm{half}(t_0)$ and no $\{x_i-t\}$ equals $0$ or $\tfrac12$.
+
+\textbf{Upper bound.}
+Fix such a $t$ and put $u_i=\{x_i-t\}$, so that $u_i\in(0,1)$, $u_i\ne\tfrac12$, and exactly $\mathrm{depth}$ indices have $u_i<\tfrac12$.
+For $a\ne b$ the number
+\[
+  \mathrm{carry}(a,b)=\mathrm{step}(a,b)-(u_b-u_a)
+\]
+is an integer, and it lies in $\{-1,0,1\}$ because $|\mathrm{step}(a,b)|<\tfrac12$ and $|u_b-u_a|<1$.
+If $\mathrm{carry}(a,b)=1$, then
+\[
+  u_b=u_a+\mathrm{step}(a,b)-1<u_a-\tfrac12<\tfrac12 .
+\]
+The differences $u_{p_{i+1}}-u_{p_i}$ sum to $0$ around the tour, so
+\[
+  \mathrm{turns}(p)=\sum_{i=1}^{n}\mathrm{carry}(p_i,p_{i+1})
+  \le \#\{\, i : \mathrm{carry}(p_i,p_{i+1})=1 \,\}
+  \le \#\left\{\, i : u_{p_{i+1}}<\tfrac12 \,\right\}
+  =\mathrm{depth},
+\]
+where the last equality holds because every index occurs exactly once as $p_{i+1}$.
+
+\textbf{The case $\mathrm{depth}=0$.}
+Reversing a tour negates every step, since $\mathrm{step}(b,a)=-\mathrm{step}(a,b)$; so the reversed tour $p'$ has $\mathrm{turns}(p')=-\mathrm{turns}(p)$.
+The upper bound applied to $p$ and to $p'$ gives $\mathrm{turns}(p)=0$ for every $p$, and the maximum is $0=\mathrm{depth}$.
+
+\textbf{Construction for $\mathrm{depth}\ge 1$.}
+Fix $t$ as above and now put
+\[
+  u_i=\left\{x_i-t-\tfrac12\right\}\in(0,1),\qquad u_i\ne\tfrac12 .
+\]
+The points with $u_i>\tfrac12$ are exactly those counted by $\mathrm{half}(t)$, so there are $\mathrm{depth}$ of them.
+Relabel the points as $y_0,y_1,\ldots,y_{n-1}$ in increasing order of $u$, and write $u(y_j)$ for the value of $u$ at $y_j$; indices of $y$ are taken modulo $n$.
+Then
+\[
+  0<u(y_0)<\cdots<u(y_{n-\mathrm{depth}-1})<\tfrac12<u(y_{n-\mathrm{depth}})<\cdots<u(y_{n-1})<1 .
+\]
+For $0\le a,b\le n-1$, $a\ne b$, the forward distance from $y_a$ to $y_b$ is
+\[
+  \mathrm{forward}(a,b)=\{u(y_b)-u(y_a)\}=u(y_b)-u(y_a)+[\,b<a\,]\in(0,1),
+\]
+where $[\,b<a\,]$ is $1$ if $b<a$ and $0$ otherwise.
+For fixed $a$, the numbers $\mathrm{forward}(a,a+s)$, $s=1,\ldots,n-1$ (indices modulo $n$), are increasing in $s$.
+We write $\mathrm{step}(y_a,y_b)$ for the signed short step between the corresponding points.
+
+\emph{Claim 1.} For every $a$ and every $1\le s\le \mathrm{depth}$,
+\[
+  \mathrm{step}(y_a,y_{a+s})=\mathrm{forward}(a,a+s).
+\]
+Indeed, the open half circle starting at $y_a$ contains at least $\mathrm{depth}$ points by the definition of $\mathrm{depth}$, and these are the points $y_b$ with $\mathrm{forward}(a,b)<\tfrac12$.
+As $\mathrm{forward}(a,a+s)$ increases with $s$, the points $y_{a+1},\ldots,y_{a+\mathrm{depth}}$ are among them.
+For such a point, $\mathrm{forward}(a,a+s)$ lies in $(0,\tfrac12)$ and differs from $y_{a+s}-y_a$ by an integer, so it is the signed short step.
+
+\emph{Claim 2.} For $0\le a<b\le n-\mathrm{depth}-1$,
+\[
+  \mathrm{step}(y_a,y_b)=u(y_b)-u(y_a)=\mathrm{forward}(a,b),
+\]
+because $0<u(y_b)-u(y_a)<\tfrac12$.
+
+\emph{Claim 3.} $n\ge 2\,\mathrm{depth}+1$.
+The two open half circles starting at $x_1$ and at $x_1+\tfrac12$ are disjoint, do not contain $x_1$, and each contains at least $\mathrm{depth}$ points.
+
+Let $g=\gcd(n,\mathrm{depth})$.
+For $i=0,1,\ldots,g-1$ let the block $\mathrm{block}_i$ be the sequence
+\[
+  y_{i+\mathrm{depth}},\ y_{i+2\,\mathrm{depth}},\ \ldots,\ y_{i+(n/g)\,\mathrm{depth}} .
+\]
+The indices $i+j\,\mathrm{depth}$, $1\le j\le n/g$, are pairwise different modulo $n$ and are exactly the residues congruent to $i$ modulo $g$, because $\mathrm{depth}/g$ is invertible modulo $n/g$.
+The last index is congruent to $i$ modulo $n$, because $n$ divides $(n/g)\,\mathrm{depth}$.
+So $\mathrm{block}_i$ ends at $y_i$, and the tour
+\[
+  \mathrm{block}_{g-1},\ \mathrm{block}_{g-2},\ \ldots,\ \mathrm{block}_0 ,
+\]
+closed by a step from the end of $\mathrm{block}_0$ to the start of $\mathrm{block}_{g-1}$, visits every point exactly once.
+Its steps are of three kinds.
+\begin{enumerate}
+\item Inside a block, the index advances by $\mathrm{depth}$. There are $g\,(n/g-1)$ such steps, and by Claim 1 each equals its forward distance.
+\item From the end $y_i$ of $\mathrm{block}_i$ to the start $y_{i-1+\mathrm{depth}}$ of $\mathrm{block}_{i-1}$, for $1\le i\le g-1$, the index advances by $\mathrm{depth}-1$.
+Such steps exist only if $g\ge 2$, and then $\mathrm{depth}\ge g\ge 2$, so $1\le \mathrm{depth}-1\le\mathrm{depth}$ and Claim 1 applies.
+\item The closing step goes from $y_0$ to $y_{g-1+\mathrm{depth}}$.
+By Claim 3 the positive integer $n-2\,\mathrm{depth}$ is a multiple of $g$, hence
+\[
+  0<g-1+\mathrm{depth}\le n-\mathrm{depth}-1 ,
+\]
+and Claim 2 applies.
+\end{enumerate}
+So every step of the tour, from $y_a$ to $y_b$ say, equals $\mathrm{forward}(a,b)=u(y_b)-u(y_a)+[\,b<a\,]$, and $b$ is the residue of $a+s$ modulo $n$ for an advance $1\le s\le n-1$; here $[\,b<a\,]=1$ exactly when $a+s\ge n$, that is, $b=a+s-n$.
+Summing $b-a$ over the closed tour gives $0$, so
+\[
+  n\cdot\#\{\text{steps with } b<a\}=\sum_{\text{steps}} s
+  = g\left(\frac{n}{g}-1\right)\mathrm{depth}+(g-1)(\mathrm{depth}-1)+(g-1+\mathrm{depth})
+  = n\cdot\mathrm{depth}.
+\]
+The terms $u(y_b)-u(y_a)$ cancel around the tour, and therefore
+\[
+  \mathrm{turns}=\#\{\text{steps with } b<a\}=\mathrm{depth}.
+\]
+Together with the upper bound, $\max_p\mathrm{turns}(p)=\mathrm{depth}$.

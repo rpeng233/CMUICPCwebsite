@@ -1,0 +1,77 @@
+{\small Time limit: 3 seconds \quad Memory limit: 1024 megabytes}
+
+Charles the rabbit, a renowned lecturer in computational geometry, has a new challenge for his students.
+He gives them $n$ distinct points $P_1, P_2, \ldots, P_n$ on the Cartesian plane, with no three points collinear.
+
+For any permutation $p$ of length $n$, let $\mathcal{C}_p$ be the oriented closed polygonal curve formed by connecting
+$P_{p_1}, P_{p_2}, \ldots, P_{p_n}$ in order, and finally connecting $P_{p_n}$ back to $P_{p_1}$.
+The curve is allowed to self-intersect.
+
+Then, for a point $Q$ not lying on $\mathcal{C}_p$, imagine a point moving once along $\mathcal{C}_p$ in the order
+$P_{p_1} \to P_{p_2} \to \cdots \to P_{p_n} \to P_{p_1}$, while a ray from $Q$ continuously points toward it.
+The winding number describes how many net turns this ray makes.
+Formally, let $p_{n+1} = p_1$, and let $\alpha_i \in (-\pi, \pi)$ be the signed angle in radians from
+$\overrightarrow{QP_{p_i}}$ to $\overrightarrow{QP_{p_{i+1}}}$, with counterclockwise rotations taken as positive and
+clockwise rotations as negative.
+Then the \emph{winding number} of $\mathcal{C}_p$ around $Q$ is defined as
+$w_p(Q) = \frac{1}{2\pi} \sum_{i=1}^{n} \alpha_i$, which can be proved to always be an integer.
+
+\begin{center}
+\includegraphics[width=0.95\textwidth]{figs/G_1.png}
+
+Figure 1: Signed angles for computing the winding number.
+\end{center}
+
+The \emph{cuteness} of a permutation $p$ is the maximum possible value of $w_p(Q)$ over all points $Q$ not lying on
+$\mathcal{C}_p$.
+Charles hopes you can find the maximum cuteness among all permutations $p$.
+
+\subsection*{Input}
+The first line of the input contains an integer $T$ ($1 \le T \le 100$), denoting the number of test cases.
+For each test case:
+
+The first line contains an integer $n$ ($3 \le n \le 2\,000$), denoting the number of points.
+
+The $i$-th line of the next $n$ lines contains two integers $x_i$ and $y_i$ ($-10^4 \le x_i, y_i \le 10^4$), denoting
+the coordinates of $P_i$.
+It is guaranteed that all points are distinct and no three points are collinear.
+
+It is guaranteed that the sum of $n$ over all test cases does not exceed $2\,000$.
+
+\subsection*{Output}
+For each test case, output one line containing an integer, indicating the maximum cuteness among all permutations $p$.
+
+\subsection*{Example}
+\begin{sampin}
+2
+4
+0 2
+1 0
+2 1
+2 2
+7
+0 1
+0 3
+1 0
+2 2
+3 2
+3 3
+4 0
+\end{sampin}
+\begin{sampout}
+1
+3
+\end{sampout}
+
+\subsection*{Note}
+The permutations $p = [3, 4, 2, 1]$ and $p = [1, 5, 2, 7, 4, 3, 6]$ achieve the maximum cuteness in the first and
+second sample test cases, respectively.
+Their corresponding oriented closed polygonal curves are shown below.
+The number in each shaded region indicates the winding number $w_p(Q)$ for any point $Q$ in that region, while
+unshaded regions have winding number $0$.
+
+\begin{center}
+\includegraphics[width=0.95\textwidth]{figs/G_2.png}
+
+Figure 2: Optimal curves for the sample test cases.
+\end{center}
