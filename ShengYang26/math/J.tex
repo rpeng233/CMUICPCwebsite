@@ -1,0 +1,100 @@
+\clearpage
+\hypertarget{probJ}{}\section*{Problem J\hfill C2}
+Let $m\ge 1$ and let $a_1,a_2,\ldots,a_n$ be pairwise distinct subsets of $\{0,1,\ldots,m-1\}$.
+Two sets are called comparable if one of them contains the other.
+
+For a permutation $p=(p_0,p_1,\ldots,p_{m-1})$ of $\{0,1,\ldots,m-1\}$ and two distinct subsets $X$, $Y$,
+let $p_i$ be the first term of $p$ that belongs to exactly one of $X$ and $Y$, and write
+\[
+  X<_p Y \quad\text{if } p_i\in Y, \qquad Y<_p X \quad\text{if } p_i\in X .
+\]
+For $1\le l\le r\le n$ and $l\le k\le r$, the rank of $a_k$ in the block $a_l,a_{l+1},\ldots,a_r$ under $p$ is
+\[
+  \operatorname{rank}_p(a_k)=1+\#\{\,j : l\le j\le r,\ a_j<_p a_k\,\},
+\]
+and $a_k$ is called anchored in the block if $\operatorname{rank}_p(a_k)$ is the same for all $m!$ permutations $p$.
+Prove that:
+\begin{enumerate}
+\item $a_k$ is anchored in the block $a_l,\ldots,a_r$ if and only if $a_k$ is comparable with each of $a_l,\ldots,a_r$;
+\item every block has at most $m+1$ anchored terms;
+\item if $\mathrm{run}_i$ denotes the number of indices $j<i$ such that $a_i$ is comparable with each of $a_j,a_{j+1},\ldots,a_{i-1}$, then
+\[
+  \sum_{i=1}^{n}\mathrm{run}_i\le m(n-1).
+\]
+\end{enumerate}
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25343}{Shenyang 2026 Problem J}; parts (1) and (3) are stated in the problem setters' \href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial slides}, part (3) without proof (``amortized analysis shows that even a brute-force scan in each direction is fast enough'').}
+
+\subsection*{Solution}
+Since each $p$ lists every element of $\{0,\ldots,m-1\}$ and distinct sets differ in some element, exactly one of $X<_pY$, $Y<_pX$ holds for distinct $X$, $Y$.
+
+\textbf{A comparable pair is ordered the same way by every $p$.}
+Let $Y\subsetneq X$.
+The elements that belong to exactly one of $X$, $Y$ are those of $X\setminus Y$, and all of them lie in $X$.
+Hence the first such term of $p$ lies in $X$, so that
+\[
+  Y<_p X\qquad\text{for every permutation } p .
+\]
+
+\textbf{Part (1), ``if''.}
+Suppose $a_k$ is comparable with every term of the block.
+Let $\mathrm{below}$ be the number of indices $j$ in $[l,r]$ with $a_j\subsetneq a_k$.
+By the previous paragraph, for every $p$ the terms $a_j$ with $a_j<_p a_k$ are exactly the proper subsets of $a_k$ in the block: the other terms $a_j\ne a_k$ are proper supersets of $a_k$ and satisfy $a_k<_pa_j$.
+Therefore
+\[
+  \operatorname{rank}_p(a_k)=1+\mathrm{below}\qquad\text{for every } p,
+\]
+and $a_k$ is anchored.
+
+\textbf{Part (1), ``only if''.}
+Write $X=a_k$, and let $\mathrm{below}$ and $\mathrm{above}$ be the numbers of indices $j\in[l,r]$ with $a_j\subsetneq X$ and with $a_j\supsetneq X$, respectively.
+Let $p^{\mathrm{out}}$ be a permutation that lists all elements outside $X$ before all elements of $X$, and $p^{\mathrm{in}}$ a permutation that lists all elements of $X$ before all elements outside $X$.
+
+Let $Y\ne X$ be a term of the block.
+If $Y\not\subseteq X$, then $Y\setminus X$ is non-empty and consists of elements outside $X$, each of which belongs to exactly one of $X$, $Y$.
+Every element of $X$ comes later in $p^{\mathrm{out}}$, so the first term of $p^{\mathrm{out}}$ belonging to exactly one of $X$, $Y$ is outside $X$, hence in $Y$, and $X<_{p^{\mathrm{out}}}Y$.
+If $Y\subsetneq X$, then $Y<_{p^{\mathrm{out}}}X$ by the first paragraph.
+Consequently
+\[
+  \operatorname{rank}_{p^{\mathrm{out}}}(X)=1+\mathrm{below}.
+\]
+Symmetrically, if $Y\not\supseteq X$, then $X\setminus Y$ is non-empty and consists of elements of $X$; all elements outside $X$ come later in $p^{\mathrm{in}}$, so the first term of $p^{\mathrm{in}}$ belonging to exactly one of $X$, $Y$ lies in $X$, and $Y<_{p^{\mathrm{in}}}X$.
+If $Y\supsetneq X$, then $X<_{p^{\mathrm{in}}}Y$.
+So the terms after $X$ under $p^{\mathrm{in}}$ are exactly its proper supersets, and
+\[
+  \operatorname{rank}_{p^{\mathrm{in}}}(X)=(r-l+1)-\mathrm{above}.
+\]
+If $X$ is anchored, the two ranks are equal, which gives
+\[
+  \mathrm{below}+\mathrm{above}=(r-l+1)-1 .
+\]
+No term is both a proper subset and a proper superset of $X$, so the $\mathrm{below}+\mathrm{above}$ terms counted are distinct, and they are all the terms of the block other than $X$.
+Thus every term of the block is comparable with $X$.
+
+\textbf{Part (2).}
+By part (1), any two anchored terms of a block are comparable, so the anchored terms form a chain
+\[
+  X_1\subsetneq X_2\subsetneq\cdots\subsetneq X_t .
+\]
+Their sizes are $t$ distinct integers in $\{0,1,\ldots,m\}$, so $t\le m+1$.
+
+\textbf{Part (3).}
+Say that $i$ reaches $j$, for $j<i$, if $a_i$ is comparable with each of $a_j,a_{j+1},\ldots,a_{i-1}$; then $\mathrm{run}_i$ is the number of $j$ reached by $i$, and
+\[
+  \sum_{i=1}^{n}\mathrm{run}_i=\sum_{j=1}^{n-1}\#\{\,i>j : i \text{ reaches } j\,\}.
+\]
+Fix $j$ and let $i_1<i_2<\cdots<i_t$ be the indices that reach $j$.
+Each $a_{i_s}$ is comparable with $a_j$.
+For $s<s'$ the index $i_s$ lies in $[j,i_{s'}-1]$, so $a_{i_{s'}}$ is comparable with $a_{i_s}$.
+Hence the $t+1$ distinct sets $a_j,a_{i_1},\ldots,a_{i_t}$ are pairwise comparable; as in part (2) their sizes are distinct integers in $\{0,\ldots,m\}$, so
+\[
+  t+1\le m+1 .
+\]
+Each of the $n-1$ inner counts is therefore at most $m$, and the sum is at most $m(n-1)$.
+
+\textbf{Remark.}
+The order of the bound cannot be improved: for $n=m+1$ and the full chain $a_i=\{0,1,\ldots,i-2\}$ one has $\mathrm{run}_i=i-1$, so that
+\[
+  \sum_{i=1}^{n}\mathrm{run}_i=\frac{m(m+1)}{2}>\frac{m(n-1)}{2}.
+\]
