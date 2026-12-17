@@ -1,0 +1,78 @@
+{\small Time limit: 1.5 seconds \quad Memory limit: 1024 megabytes}
+
+In the field of computer architecture, a cache stores suitable previously accessed data to accelerate repeated memory accesses.
+Under the \emph{least recently used} (LRU) policy, inserting a new item into a full cache evicts the item that has not been accessed for the longest time.
+
+To keep things simple, you decide to experiment with a cache that can hold \textbf{only two distinct addresses} and test it on a sequence of $n$ memory access requests involving addresses numbered from $1$ to $m$, where the $i$-th request accesses address $a_i$.
+Initially, the cache is empty.
+
+The requests must be processed in their \textbf{original order}.
+For each request, you can independently choose one of two methods:
+
+\begin{itemize}[label=$\bullet$]
+\item \textbf{Direct access}: Access the address directly from memory.
+This takes $A$ units of time and does not affect the cache in any way.
+\item \textbf{Cache access}: Access the address through the cache.
+If the address is already in the cache, a \emph{cache hit} occurs, taking $B$ units of time, and the address remains in the cache and becomes the most recently used one.
+Otherwise, a \emph{cache miss} occurs, taking $C$ units of time, and the address is inserted as the most recently used one, evicting the least recently used address if the cache is full.
+As with a real cache, $B \le C$ always holds.
+\end{itemize}
+
+Find the minimum total time required to process all $n$ requests.
+
+\subsection*{Input}
+
+The first line of the input contains an integer $T$ ($1 \le T \le 10^5$), denoting the number of test cases.
+
+The first line of each test case contains five integers $n, m, A, B, C$ ($1 \le n \le 10^5$, $1 \le m \le \min(n, 500)$, $1 \le A, B, C \le 10^9$, $B \le C$).
+
+The second line of each test case contains $n$ integers $a_1, a_2, \ldots, a_n$ ($1 \le a_i \le m$), denoting the addresses of the requests in order.
+
+It is guaranteed that the sum of $n$ over all test cases does not exceed $10^5$.
+
+\subsection*{Output}
+
+For each test case, output one line containing an integer, indicating the minimum total time.
+
+\subsection*{Example}
+
+\begin{sampin}
+4
+2 2 1 2 3
+1 1
+4 2 2 1 3
+1 1 1 2
+5 3 4 1 2
+1 2 2 3 1
+5 3 3 1 4
+1 2 2 3 1
+\end{sampin}
+\begin{sampout}
+2
+7
+9
+13
+\end{sampout}
+
+\subsection*{Note}
+
+For the third sample test case, the optimal strategy is to use cache access for every request, as shown below.
+The total time is $2 + 2 + 1 + 2 + 2 = 9$.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figs/C_1.png}
+
+Figure 1: The optimal strategy for the third sample test case.
+\end{center}
+
+For the fourth sample test case, the optimal strategy is to use direct access for the fourth request and cache access for all other requests, as shown below.
+The total time is $4 + 4 + 1 + 3 + 1 = 13$.
+
+\begin{center}
+\includegraphics[width=\linewidth]{figs/C_2.png}
+
+Figure 2: The optimal strategy for the fourth sample test case.
+\end{center}
+
+In both figures, thick lines indicate the data path used for each request.
+Each cache shows its contents after the corresponding request, ordered from most recently used at the top to least recently used at the bottom, where a dash denotes an empty cell.
