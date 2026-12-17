@@ -1,0 +1,65 @@
+{\small Time limit: 5 seconds \quad Memory limit: 1024 megabytes}
+
+You are playing a level-based game.
+Normally, you would expect to defeat monsters or solve puzzles to advance.
+However, the developers of this game have come up with a ``brilliant'' new feature --- scratch-off lottery tickets!
+
+The game consists of $n$ levels.
+Each level has its own ticket pool.
+Initially, the pool for level $i$ contains $a_i$ blank tickets and one prize ticket, for a total of $(a_i+1)$ unscratched lottery tickets.
+
+You start at level $1$.
+In each turn, you choose one of the unscratched tickets in your current level uniformly at random and scratch it.
+The scratched ticket is \textbf{permanently removed from the pool}, and what happens next depends on its type:
+\begin{itemize}[label=$\bullet$]
+\item If it is a prize ticket, you clear the current level and advance to the next level.
+The game immediately ends upon clearing level $n$.
+\item If it is a blank ticket, you stay at level $1$ if you are already there; otherwise, you fall back to the previous level.
+Fortunately, to ensure that you always have a chance of completing the game, it includes a compensation mechanism: whenever you fall back to the previous level, two new tickets, one blank and one prize, are added to that level's pool.
+\end{itemize}
+
+Each level's ticket pool is separate.
+Any unscratched tickets remain in that level when you leave, and revisiting a level does not clear or reinitialize its pool.
+
+For every $i=1,2,\ldots,n$, calculate the expected number of turns required from the start of the game until you first clear level $i$, modulo $998\,244\,353$.
+
+\subsection*{Input}
+The first line contains an integer $T$ ($1\le T\le 3\,000$), denoting the number of test cases.
+
+The first line of each test case contains an integer $n$ ($1\le n\le 50$).
+
+The second line of each test case contains $n$ integers $a_1,a_2,\ldots,a_n$ ($0\le a_i\le 3\,000$).
+
+Let $S=\sum_{i=1}^{n}a_i$.
+It is guaranteed that the sum of $S$ over all test cases does not exceed $3\,000$.
+
+\subsection*{Output}
+For each test case, print $n$ integers on one line.
+The $i$-th integer represents the expected number of turns from the start of the game until you first clear level $i$, modulo $998\,244\,353$.
+
+Formally, if an expected value can be expressed as an irreducible fraction $\frac{p}{q}$, output an integer $r$ satisfying $0\le r<998\,244\,353$ and $r\cdot q\equiv p\pmod{998\,244\,353}$.
+It can be proved that such an integer $r$ always exists and is unique for this problem.
+
+\subsection*{Example}
+\begin{sampin}
+2
+2
+0 1
+5
+1 3 7 15 31
+\end{sampin}
+\begin{sampout}
+1 748683268
+499122178 265158663 973259188 311237827 922109062
+\end{sampout}
+
+\subsection*{Note}
+In the first sample test case, level $1$ initially contains only a prize ticket, so it is cleared for the first time on the very first turn.
+Then, upon first reaching level $2$, there are two equally likely cases:
+\begin{itemize}[label=$\bullet$]
+\item With probability $\frac12$, you scratch the prize ticket and finish the game in $2$ turns.
+\item With probability $\frac12$, you scratch the blank ticket and fall back to level $1$, receiving one blank ticket and one prize ticket there.
+It takes an expected $\frac32$ additional turns to clear level $1$ again.
+At this point, since only the prize ticket remains at level $2$, you finish the game in one more turn.
+\end{itemize}
+Therefore, the expected number of turns until level $2$ is first cleared is $\frac12\times 2+\frac12\times\left(2+\frac32+1\right)=\frac{13}{4}$.

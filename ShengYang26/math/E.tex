@@ -1,0 +1,112 @@
+\clearpage
+\hypertarget{probE}{}\section*{Problem E\hfill C2}
+A game has two levels, each with its own pool of tickets.
+Initially the pool of level $1$ holds $a\ge 0$ blank tickets and one prize ticket, and the pool of level $2$ holds $b\ge 0$ blank tickets and one prize ticket.
+The player starts at level $1$.
+In each turn the player draws one ticket of the pool of the current level uniformly at random, and the drawn ticket is removed from that pool for good.
+\begin{itemize}[label=$\bullet$]
+\item If a prize ticket is drawn at level $1$, the player moves to level $2$; if a prize ticket is drawn at level $2$, the game ends.
+\item If a blank ticket is drawn at level $1$, the player stays at level $1$.
+\item If a blank ticket is drawn at level $2$, the player moves to level $1$, and one new blank ticket and one new prize ticket are added to the pool of level $1$.
+\end{itemize}
+A pool keeps its tickets while the player is at the other level.
+Prove that the expected number of turns of the game is
+\[
+  \frac{3(b+2)}{2}+\frac{(a-2)\left(b+2^{-(b+1)}\right)}{b+1}.
+\]
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25338}{Shenyang 2026 Problem E}; the case $n=2$ of the problem, in closed form.
+The uniform law of the number of blank tickets drawn in one visit is Observation~2 of the problem setters' tutorial; the closed form was inferred by the Devin Harness running ultra mode and checked by program for all $a,b\le 40$.}
+
+\subsection*{Solution}
+\textbf{One visit to a pool.}
+Suppose a pool holds $m$ blank tickets and exactly one prize ticket, and tickets are drawn from it uniformly at random without replacement.
+The first $j$ draws are all blank with probability
+\[
+  \prod_{t=0}^{j-1}\frac{m-t}{m+1-t}=\frac{m+1-j}{m+1}\qquad(0\le j\le m+1).
+\]
+Hence the number of blank tickets drawn before the prize ticket is uniform on $\{0,1,\ldots,m\}$ and has mean $\frac m2$.
+This holds conditionally on anything that happened before these draws, because each draw is uniform on the tickets present, whatever the past.
+
+\textbf{Structure of the game.}
+The pool of level $2$ never receives a ticket, so the draws made at level $2$ are draws without replacement from $b$ blank tickets and one prize ticket.
+Let $\mathrm{Falls}$ be the number of blank tickets drawn at level $2$; the game has $\mathrm{Falls}+1$ turns at level $2$.
+Given that the first $k-1$ draws at level $2$ were blank, and given everything else that happened before the $k$-th draw at level $2$, that draw is blank with probability $\frac{b+1-k}{b+2-k}$.
+Therefore, for $0\le k\le b$,
+\[
+  \Pr[\mathrm{Falls}\ge k]=\frac{b+1-k}{b+1},
+  \qquad
+  \mathbb{E}[\mathrm{Falls}+1]=\sum_{k=0}^{b}\frac{b+1-k}{b+1}=\frac{b+2}{2}.
+\]
+
+The player is at level $1$ during $\mathrm{Falls}+1$ visits, numbered $0,1,\ldots,\mathrm{Falls}$: visit $0$ starts the game, and visit $k\ge 1$ follows the $k$-th blank ticket drawn at level $2$.
+Each visit ends with the draw of a prize ticket.
+At the start of every visit the pool of level $1$ holds exactly one prize ticket: this is so at the start of the game, a visit removes the prize ticket, and the fall that starts the next visit adds one.
+For $k\le \mathrm{Falls}$ let $\mathrm{Blanks}_k$ be the number of blank tickets in the pool of level $1$ at the start of visit $k$, and let $\mathrm{Drawn}_k$ be the number of blank tickets drawn during visit $k$.
+Then
+\[
+  \mathrm{Blanks}_0=a,\qquad \mathrm{Blanks}_{k}=\mathrm{Blanks}_{k-1}-\mathrm{Drawn}_{k-1}+1\quad(1\le k\le\mathrm{Falls}),
+\]
+visit $k$ takes $\mathrm{Drawn}_k+1$ turns, and the total number of turns of the game is
+\[
+  \mathrm{Turns}=(\mathrm{Falls}+1)+\sum_{k=0}^{\mathrm{Falls}}\left(\mathrm{Drawn}_k+1\right).
+\]
+
+\textbf{The mean number of blank tickets at the start of a visit.}
+For $0\le k\le b$ put
+\[
+  \mathrm{mean}_k=\mathbb{E}\left[\mathrm{Blanks}_k \mid \mathrm{Falls}\ge k\right].
+\]
+We claim that
+\[
+  \mathrm{mean}_k=2+\frac{a-2}{2^{k}}.
+\]
+For $k=0$ this is $\mathrm{Blanks}_0=a$.
+Let $1\le k\le b$.
+The event $\mathrm{Falls}\ge k-1$ is determined by what happened before visit $k-1$ starts.
+Given that past, with $\mathrm{Falls}\ge k-1$ and $\mathrm{Blanks}_{k-1}=m$, the first paragraph shows that $\mathrm{Drawn}_{k-1}$ is uniform on $\{0,\ldots,m\}$, so
+\[
+  \mathbb{E}\left[\mathrm{Blanks}_{k-1}-\mathrm{Drawn}_{k-1}+1 \mid \mathrm{Falls}\ge k-1\right]
+  =\frac{\mathrm{mean}_{k-1}}{2}+1 .
+\]
+After visit $k-1$ the next draw is the $k$-th draw at level $2$; given everything before it (in particular the value of $\mathrm{Blanks}_{k-1}-\mathrm{Drawn}_{k-1}+1$), it is blank, that is $\mathrm{Falls}\ge k$, with the same probability $\frac{b+1-k}{b+2-k}$.
+Conditioning further on $\mathrm{Falls}\ge k$ therefore does not change the expectation above, and
+\[
+  \mathrm{mean}_k=\frac{\mathrm{mean}_{k-1}}{2}+1 .
+\]
+The claimed formula satisfies this recurrence and the initial value, which proves the claim.
+
+\textbf{The expectation.}
+Given the past of visit $k$ with $\mathrm{Falls}\ge k$ and $\mathrm{Blanks}_k=m$, the mean of $\mathrm{Drawn}_k+1$ is $\frac m2+1$, so
+\[
+  \mathbb{E}\left[\mathrm{Drawn}_k+1 \mid \mathrm{Falls}\ge k\right]=\frac{\mathrm{mean}_k}{2}+1=2+\frac{a-2}{2^{k+1}} .
+\]
+Writing the sum over the visits as a sum over all $k$ with the indicator of $\mathrm{Falls}\ge k$,
+\begin{align*}
+  \mathbb{E}[\mathrm{Turns}]
+  &=\mathbb{E}[\mathrm{Falls}+1]+\sum_{k=0}^{b}\Pr[\mathrm{Falls}\ge k]\cdot
+     \mathbb{E}\left[\mathrm{Drawn}_k+1 \mid \mathrm{Falls}\ge k\right]\\
+  &=\frac{b+2}{2}+\sum_{k=0}^{b}\frac{b+1-k}{b+1}\left(2+\frac{a-2}{2^{k+1}}\right)\\
+  &=\frac{b+2}{2}+(b+2)+\frac{a-2}{b+1}\sum_{k=0}^{b}\frac{b+1-k}{2^{k+1}} .
+\end{align*}
+It remains to evaluate
+\[
+  \mathrm{sum}_b=\sum_{k=0}^{b}\frac{b+1-k}{2^{k+1}} .
+\]
+We have $\mathrm{sum}_0=\frac12$ and, for $b\ge 1$,
+\[
+  \mathrm{sum}_b-\mathrm{sum}_{b-1}=\sum_{k=0}^{b}\frac{1}{2^{k+1}}=1-2^{-(b+1)},
+\]
+so
+\[
+  \mathrm{sum}_b=\frac12+\sum_{j=1}^{b}\left(1-2^{-(j+1)}\right)=\frac12+b-\left(\frac12-2^{-(b+1)}\right)=b+2^{-(b+1)} .
+\]
+Therefore
+\[
+  \mathbb{E}[\mathrm{Turns}]=\frac{3(b+2)}{2}+\frac{(a-2)\left(b+2^{-(b+1)}\right)}{b+1}. \qquad\blacksquare
+\]
+
+\textbf{Remark.}
+For $a=0$, $b=1$ the formula gives $\frac92-\frac{2\cdot\frac54}{2}=\frac{13}{4}$, the value in the note of the original problem.
+For $a=2$ the expectation is $\frac{3(b+2)}{2}$ exactly: every visit to level $1$ then starts with two blank tickets on average.
