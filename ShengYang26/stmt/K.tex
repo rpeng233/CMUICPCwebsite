@@ -1,0 +1,66 @@
+{\small Time limit: 5 seconds \quad Memory limit: 1024 megabytes}
+
+While observing the constellation Lupus, Sulfox the fennec fox received some mysterious signals.
+Each \emph{signal} is an integer from $0$ to $(2^m-1)$.
+Curious about how these signals could be neatly recorded, he devised an unusual sorting rule.
+
+For an array $b$ of \textbf{pairwise distinct} signals and any permutation $p$ of $\{0,1,\ldots,m-1\}$, define $\operatorname{sort}_p(b)$ as the array obtained by sorting $b$ according to the following comparison:
+\begin{itemize}
+\item To compare two distinct signals $x$ and $y$, consider their binary representations using exactly $m$ bits, numbered from $0$ (least significant) to $(m-1)$ (most significant).
+Their order is determined by the smallest $i$ such that the $p_i$-th bits of $x$ and $y$ differ, where the signal whose $p_i$-th bit is $0$ comes first.
+\end{itemize}
+
+Then, for a subset $S$ of the elements of $b$, let $I_p(S)=\{i \mid (\operatorname{sort}_p(b))_i\in S\}$ be the set of indices occupied by its elements after sorting.
+We call $S$ an \emph{anchored set} if $I_p(S)$ is the same for all $m!$ possible permutations $p$.
+More specifically, when $S$ is an anchored set, which element of $S$ occupies each index in $I_p(S)$ may still vary with $p$, and these indices need not be consecutive.
+
+Sulfox now has an array $a$ of $n$ \textbf{pairwise distinct} signals from Lupus.
+He wants to answer $q$ independent queries.
+Each query consists of three integers $l$, $r$, and $t$.
+Considering only the contiguous subarray $b=[a_l,a_{l+1},\ldots,a_r]$, find the minimum size of an anchored set of $b$ containing $a_t$.
+
+\subsection*{Input}
+The first line contains three integers $n$, $m$, and $q$ ($1\le n,q\le 2\times 10^5$, $1\le m\le 60$), denoting the length of the array, the number of binary bits, and the number of queries, respectively.
+
+The second line contains $n$ distinct integers $a_1,a_2,\ldots,a_n$ ($0\le a_i<2^m$), representing the signals.
+
+Each of the next $q$ lines contains three integers $l$, $r$, and $t$ ($1\le l\le t\le r\le n$), describing a query.
+
+\subsection*{Output}
+For each query, output one line containing an integer, indicating the minimum size of the anchored set.
+
+\subsection*{Example}
+\begin{sampin}
+7 3 6
+0 5 1 3 2 4 6
+1 7 4
+1 4 2
+2 6 4
+2 4 3
+4 5 5
+4 7 6
+\end{sampin}
+\begin{sampout}
+3
+2
+5
+1
+1
+4
+\end{sampout}
+
+\subsection*{Note}
+In the first query of the sample, the subarray $b$ is the entire $a$, and $a_t=3$.
+The sorting results for all $3!=6$ possible permutations are:
+\begin{itemize}
+\item $p=[0,1,2]$: $\operatorname{sort}_p(b)=[0,4,2,6,1,5,3]$.
+\item $p=[0,2,1]$: $\operatorname{sort}_p(b)=[0,2,4,6,1,3,5]$.
+\item $p=[1,0,2]$: $\operatorname{sort}_p(b)=[0,4,1,5,2,6,3]$.
+\item $p=[1,2,0]$: $\operatorname{sort}_p(b)=[0,1,4,5,2,3,6]$.
+\item $p=[2,0,1]$: $\operatorname{sort}_p(b)=[0,2,1,3,4,6,5]$.
+\item $p=[2,1,0]$: $\operatorname{sort}_p(b)=[0,1,2,3,4,5,6]$.
+\end{itemize}
+
+For $S=\{3,5,6\}$ and all permutations, $I_p(S)=\{4,6,7\}$, so $S$ is an anchored set.
+Moreover, any anchored set containing $3$ must also contain both $5$ and $6$, since they occupy the same indices as $3$ under different permutations.
+Therefore, $\{3,5,6\}$ is a minimum anchored set containing $a_t$.
