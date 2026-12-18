@@ -21,7 +21,7 @@ bash run_all.sh            # every problem, about 5 minutes
 bash run_all.sh A G K      # only some problems
 ```
 
-It needs `g++` (C++17), `python3` and `sha256sum`. For each problem X it
+It needs `g++` (C++17), `python3` and `sha256sum`. It first deletes every `X/NN.in` and `X/NN.ans` (file names starting with a digit), so keep your own tests under other names. For each problem X it
 
 1. compiles `X.cpp` into `build/`;
 2. runs the generator of `X/`, which writes `X/01.in`, `X/02.in`, ...;
@@ -37,7 +37,7 @@ K: tests=58 invalid=0 failed=0 checksums=ok worst=1051ms
 
 and `ALL OK` at the end when every line has `invalid=0 failed=0 checksums=ok`. `worst` is the longest run of the solution on one test.
 
-A checksum mismatch on an `.ans` file means the solution's output changed; after an intended change of a solution or generator, `bash run_all.sh --record` rewrites the checksum files.
+A checksum mismatch on an `.ans` file means the solution's output changed; after an intended change of a solution or generator, `bash run_all.sh --record` rewrites the checksum files (only for problems with no invalid input and no failed run).
 
 The brute forces and stress scripts of each problem are described in `X/README.md`.
 
