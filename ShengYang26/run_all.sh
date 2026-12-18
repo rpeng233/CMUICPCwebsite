@@ -57,7 +57,7 @@ for X in "${PROBS[@]}"; do
   fi
   # checksums: inputs of every problem; answers too where the output is unique
   case $X in B|H) files=([0-9]*.in) ;; *) files=([0-9]*.in [0-9]*.ans) ;; esac
-  if [ $RECORD = 1 ]; then sha256sum "${files[@]}" > checksums.sha256; fi
+  if [ $RECORD = 1 ] && [ $invalid -eq 0 ] && [ $failed -eq 0 ]; then sha256sum "${files[@]}" > checksums.sha256; fi
   if sha256sum -c --quiet checksums.sha256 > /dev/null 2>&1 &&
      [ "$(wc -l < checksums.sha256)" -eq ${#files[@]} ]; then sums=ok; else sums=MISMATCH; status=1; fi
   [ $invalid -ne 0 ] || [ $failed -ne 0 ] && status=1
