@@ -1,0 +1,59 @@
+{\small Time limit: 1 second \quad Memory limit: 1024 megabytes}
+
+A permutation $p = [p_1, p_2, \ldots, p_n]$ of length $n$ contains each integer from $1$ to $n$ exactly once.
+
+A position $i$ is a \emph{prefix maximum position} if and only if $p_i = \max\{p_1, p_2, \ldots, p_i\}$,
+and a \emph{prefix minimum position} if and only if $p_i = \min\{p_1, p_2, \ldots, p_i\}$.
+In particular, position $1$ is both a prefix maximum position and a prefix minimum position.
+
+Given $n, a, b, k$, consider all permutations of length $n$ with exactly $a$ prefix maximum positions
+and $b$ prefix minimum positions.
+If no such permutation exists, output $-1$.
+Otherwise, output the $k$-th element of the lexicographically largest such permutation.
+
+Of two different permutations of the same length, the lexicographically larger one has the larger element
+at the leftmost position where they differ.
+
+\subsection*{Input}
+
+The first line contains an integer $T$ ($1 \le T \le 10^5$), denoting the number of test cases.
+
+Each of the next $T$ lines contains four integers $n, a, b, k$ ($1 \le n \le 10^9$, $1 \le a, b, k \le n$),
+describing a test case.
+
+\subsection*{Output}
+
+For each test case, output one line containing an integer: $-1$ if no valid permutation exists,
+or the $k$-th element of the lexicographically largest valid permutation otherwise.
+
+\subsection*{Example}
+
+\begin{sampin}
+7
+4 2 2 1
+4 2 2 2
+4 2 2 3
+4 2 2 4
+4 1 2 3
+8 3 7 6
+9 3 7 6
+\end{sampin}
+\begin{sampout}
+3
+4
+1
+2
+3
+-1
+4
+\end{sampout}
+
+\subsection*{Note}
+
+In the first four sample test cases, the lexicographically largest valid permutation is $[3, 4, 1, 2]$.
+Its prefix maximum positions are $1, 2$, and its prefix minimum positions are $1, 3$.
+
+In the fifth sample test case, the lexicographically largest valid permutation is $[4, 1, 3, 2]$.
+Its only prefix maximum position is $1$, and its prefix minimum positions are $1, 2$.
+
+The sixth sample test case has no valid permutation.

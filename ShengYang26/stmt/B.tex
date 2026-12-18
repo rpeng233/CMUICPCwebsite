@@ -1,0 +1,54 @@
+{\small Time limit: 2 seconds \quad Memory limit: 1024 megabytes}
+
+Sulfox the fennec fox has a tree $T$ with $n$ vertices numbered from $1$ to $n$.
+He wants to cover all its edges with as few connected subgraphs as possible, each having an odd number of independent sets.
+
+Formally, an \emph{independent set} of a graph is a subset of its vertices (including the empty set) in which no two vertices are adjacent.
+Your task is to help Sulfox find the minimum $k$ and construct $k$ vertex sets $S_1, S_2, \ldots, S_k$ such that:
+
+\begin{itemize}[label=$\bullet$]
+\item For every edge of $T$, \textbf{at least one} set $S_i$ contains both endpoints.
+\item For each $i$, the vertices in $S_i$, together with all edges of $T$ between them, form a \textbf{connected subgraph} with an \textbf{odd number} of independent sets.
+\end{itemize}
+
+\subsection*{Input}
+The first line contains an integer $n$ ($2 \le n \le 5 \times 10^5$), denoting the number of vertices in the tree.
+
+Each of the next $(n-1)$ lines contains two integers $u$ and $v$ ($1 \le u, v \le n$), denoting an edge between vertices $u$ and $v$.
+It is guaranteed that the given edges form a tree.
+
+\subsection*{Output}
+In the first line, print an integer $k$, denoting the minimum number of required connected subgraphs.
+
+In the $i$-th line of the next $k$ lines, first print an integer $c_i$ ($1 \le c_i \le n$), indicating the size of $S_i$, followed by $c_i$ distinct integers representing the vertices in $S_i$.
+The vertices may be printed in any order.
+
+Due to the output limit, if there are multiple valid constructions that minimize $k$, print any of them satisfying $\sum_{i=1}^{k} c_i \le 2 \times 10^6$.
+It can be proven that such a construction always exists.
+
+\subsection*{Example}
+\begin{sampin}
+7
+1 3
+2 3
+3 4
+4 5
+4 6
+5 7
+\end{sampin}
+\begin{sampout}
+2
+6 1 2 3 4 5 7
+3 3 4 6
+\end{sampout}
+
+\subsection*{Note}
+In the sample, the tree $T$ and the two connected subgraphs induced by $S_1$ and $S_2$ are shown below.
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{figs/B_1.png}
+\end{center}
+
+It is easy to verify that connected subgraph $1$ has $23$ independent sets, including $\varnothing$, $\{1,2,5\}$, and so on; connected subgraph $2$ has $5$ independent sets, including $\{4\}$, $\{3,6\}$, and so on.
+Together, the two connected subgraphs cover all edges of $T$.
+Meanwhile, no valid construction exists for $k=1$, so $k=2$ is optimal.

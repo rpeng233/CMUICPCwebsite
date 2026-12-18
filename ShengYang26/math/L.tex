@@ -1,0 +1,68 @@
+\clearpage
+\hypertarget{probL1}{}\section*{Problem L1\hfill C1}
+Let $q\ge 1$ and $n\ge 1$ be integers.
+A word $w=w_1w_2\cdots w_n$ over an alphabet of $q$ letters is called \emph{almost-palindrome-free} if no block
+\[
+w_iw_{i+1}\cdots w_j,\qquad 1\le i<j\le n,
+\]
+of at least two consecutive letters reads the same forwards and backwards.
+Prove that $w$ is almost-palindrome-free if and only if
+\[
+w_i\ne w_{i+1}\quad(1\le i\le n-1)
+\qquad\text{and}\qquad
+w_i\ne w_{i+2}\quad(1\le i\le n-2).
+\]
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25345}{Shenyang 2026 Problem L}; this is the observation the official tutorial rests on (an append is rejected exactly when the new letter equals one of the last two letters).}
+
+\subsection*{Solution}
+Necessity. If $w_i=w_{i+1}$, the block $w_iw_{i+1}$ is a palindrome of length $2$;
+if $w_i=w_{i+2}$, the block $w_iw_{i+1}w_{i+2}$ is a palindrome of length $3$.
+So an almost-palindrome-free word satisfies both conditions.
+
+Sufficiency. Suppose that some block $w_iw_{i+1}\cdots w_j$ with $i<j$ is a palindrome, that is,
+\[
+w_{i+t}=w_{j-t}\qquad(0\le t\le j-i).
+\]
+If the length $j-i+1$ is even, write $j-i+1=2m$ with $m\ge 1$ and take $t=m-1$:
+\[
+w_{i+m-1}=w_{j-m+1}=w_{i+m},
+\]
+two equal adjacent letters, which violates the first condition.
+If the length is odd, write $j-i+1=2m+1$ with $m\ge 1$ and take $t=m-1$:
+\[
+w_{i+m-1}=w_{j-m+1}=w_{i+m+1},
+\]
+two equal letters at distance $2$, which violates the second condition.
+Hence a word satisfying both conditions has no palindromic block of length at least $2$.
+
+\clearpage
+\hypertarget{probL2}{}\section*{Problem L2\hfill C1}
+Let $q\ge 1$ and $n\ge 1$ be integers.
+A word $w=w_1w_2\cdots w_n$ over an alphabet of $q$ letters is called \emph{almost-palindrome-free} if no block
+\[
+w_iw_{i+1}\cdots w_j,\qquad 1\le i<j\le n,
+\]
+of at least two consecutive letters reads the same forwards and backwards.
+Find the number of almost-palindrome-free words of length $n$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25345}{Shenyang 2026 Problem L}; the count that the observation of Problem L1 gives, inferred by the Devin Harness running ultra mode.}
+
+\subsection*{Solution}
+\textbf{Answer.} The number is
+\[
+q\quad\text{for } n=1,
+\qquad
+q(q-1)\quad\text{for } n=2,
+\qquad
+q(q-1)(q-2)^{n-2}\quad\text{for } n\ge 3 .
+\]
+By Problem L1, a word is almost-palindrome-free exactly when each letter differs from the letter before it and from the letter two places before it.
+Build the word from left to right.
+The letter $w_1$ can be chosen in $q$ ways.
+The letter $w_2$ must differ from $w_1$: there are $q-1$ ways.
+For $k\ge 3$ the letter $w_k$ must differ from $w_{k-1}$ and from $w_{k-2}$; these two letters are distinct, because $w_{k-2}\ne w_{k-1}$ has already been imposed, so exactly $q-2$ letters are allowed, whatever the earlier choices were.
+Multiplying the numbers of choices gives the stated count.
+In particular no almost-palindrome-free word of length $n\ge 3$ exists when $q\le 2$.

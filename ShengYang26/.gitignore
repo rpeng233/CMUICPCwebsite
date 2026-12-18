@@ -1,0 +1,9 @@
+# test data is generated locally by run_all.sh, not committed
+/[A-M]/[0-9]*.in
+/[A-M]/[0-9]*.ans
+/build/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out

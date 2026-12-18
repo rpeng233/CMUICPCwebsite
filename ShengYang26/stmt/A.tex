@@ -1,0 +1,53 @@
+{\small Time limit: 1.5 seconds \quad Memory limit: 1024 megabytes}
+
+Given $n$, find the number of integers $m$ such that $1 \le m \le n$ and, when all positive divisors of $n$ are
+labeled $1, 2, \ldots$ in increasing order, the labels of those that divide $m$ form an arithmetic progression.
+
+\subsection*{Input}
+The first line of the input contains an integer $T$ ($1 \le T \le 10$), denoting the number of test cases.
+
+For each test case, the integer $n$ is given in its prime factorization as follows:
+
+The first line contains an integer $k$ ($1 \le k \le 15$), denoting the number of distinct prime factors of $n$.
+
+The $i$-th line of the next $k$ lines contains two integers $p_i$ ($p_i \ge 2$) and $a_i$ ($a_i \ge 1$),
+representing $n = \prod_{i=1}^{k} p_i^{a_i}$.
+
+It is guaranteed that all $p_i$ are distinct primes and $2 \le n \le 9 \times 10^{18}$.
+
+\subsection*{Output}
+For each test case, output one line containing an integer, indicating the answer.
+
+\subsection*{Example}
+\begin{sampin}
+2
+2
+5 1
+2 2
+12
+2 9
+3 4
+5 3
+7 2
+11 1
+13 1
+17 1
+19 1
+23 1
+29 1
+31 1
+37 1
+\end{sampin}
+\begin{sampout}
+19
+3497350720389120001
+\end{sampout}
+
+\subsection*{Note}
+In the first sample test case, the positive divisors of $n = 20$ are listed as $[1, 2, 4, 5, 10, 20]$.
+For $m = 15$, the divisors in this list that divide $m$ are $1$ and $5$, with labels $1, 4$, which form an
+arithmetic progression (a sequence with only one or two terms always forms an arithmetic progression).
+For $m = 10$, the corresponding labels are $1, 2, 4, 5$, which do not form an arithmetic progression.
+
+In the second sample test case, $n$ has $153\,600$ positive divisors, which is the maximum possible among all
+integers between $2$ and $9 \times 10^{18}$.

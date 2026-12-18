@@ -1,0 +1,157 @@
+\clearpage
+\hypertarget{probB}{}\section*{Problem B\hfill C5}
+An \emph{independent set} of a graph is a set of its vertices, possibly empty, no two of which are adjacent.
+Call a graph \emph{odd} if the number of its independent sets is odd.
+Let $T$ be a tree with at least two vertices.
+A \emph{cover} of $T$ is a family of sets of vertices of $T$ such that
+\begin{enumerate}
+\item each set of the family induces a connected odd subgraph of $T$, and
+\item for every edge of $T$, some set of the family contains both of its endpoints.
+\end{enumerate}
+Prove that $T$ has a cover consisting of at most two sets.
+Deduce that the minimum number of sets in a cover of $T$ is
+\[
+  \begin{cases}
+    1, & \text{if $T$ is odd},\\
+    2, & \text{otherwise}.
+  \end{cases}
+\]
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25335}{Shenyang 2026 Problem B}; the bound of two sets and the construction are in the problem committee's \href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial slides}, the proof is written out here.}
+
+\subsection*{Solution}
+\textbf{Types.}
+Let $R$ be a tree with a root, and for a vertex $u$ of $R$ let $R_u$ be the subtree of $R$ consisting of $u$ and its descendants.
+Define the \emph{type} of $u$ in $R$ as the pair
+\[
+  \bigl(a(u),\,b(u)\bigr)\in\{0,1\}^2,
+\]
+where
+\begin{align*}
+  a(u) &\equiv \#\{\text{independent sets of $R_u$ that do not contain $u$}\} \pmod 2,\\
+  b(u) &\equiv \#\{\text{independent sets of $R_u$ that contain $u$}\} \pmod 2.
+\end{align*}
+An independent set of $R_u$ without $u$ is a union of arbitrary independent sets of the subtrees $R_v$ of the children $v$ of $u$;
+one with $u$ is $\{u\}$ together with independent sets of the $R_v$ that avoid the children.
+Hence, with the products over the children $v$ of $u$,
+\[
+  a(u)\equiv\prod_{v}\bigl(a(v)+b(v)\bigr),\qquad
+  b(u)\equiv\prod_{v}a(v)\pmod 2 .
+\]
+In particular a vertex without children has type $(1,1)$.
+Suppose that every child of $u$ has one of the three types
+\[
+  (1,0),\qquad (0,1),\qquad (1,1),
+\]
+which we call the \emph{admissible} types.
+Then the two congruences say:
+\begin{align*}
+  a(u)=1 &\iff \text{no child of $u$ has type $(1,1)$},\\
+  b(u)=1 &\iff \text{no child of $u$ has type $(0,1)$}.
+\end{align*}
+A child of type $(1,0)$ influences neither condition: deleting such a child together with its subtree does not change the type of $u$.
+Finally, with $r$ the root,
+\[
+  R \text{ is odd}\iff a(r)+b(r)\equiv 1\iff \text{the type of $r$ is $(1,0)$ or $(0,1)$}.
+\]
+
+\textbf{Reduction.}
+A cover with one set must consist of the set of all vertices, since a tree is connected and every vertex lies on an edge; so a cover with one set exists exactly when $T$ is odd.
+It remains to prove that a cover with at most two sets always exists.
+If $T$ has two vertices, it has $3$ independent sets and is odd.
+Assume from now on that $T$ has at least three vertices.
+Let $\mathrm{Leaves}$ be the set of vertices of degree $1$ and $\mathrm{Inner}$ the set of all other vertices.
+Then $\mathrm{Inner}$ is non-empty, it induces a connected subgraph (deleting vertices of degree $1$ from a tree leaves a tree), and every leaf is adjacent to a vertex of $\mathrm{Inner}$ (two adjacent leaves would form a component with two vertices).
+Consequently
+\[
+  \mathrm{Inner}\cup X \text{ induces a connected subgraph of $T$ for every } X\subseteq \mathrm{Leaves}.
+\]
+Fix a leaf $r$, root $T$ at $r$, and let $c\in\mathrm{Inner}$ be the neighbour of $r$.
+For $u\in\mathrm{Inner}$ let $\mathrm{Leaves}(u)$ be the set of leaves of $T$ in $T_u$; it does not contain $r$, and every vertex of $\mathrm{Inner}$ has at least one child.
+
+\textbf{Lemma.}
+For every $u\in\mathrm{Inner}$ there is a partition
+\[
+  \mathrm{Leaves}(u)=A_u\sqcup B_u
+\]
+such that the type of $u$ in the tree $T_u-B_u$ and the type of $u$ in the tree $T_u-A_u$ (both rooted at $u$) are two \emph{different} admissible types.
+
+\emph{Proof.}
+Induction on the number of vertices of $T_u$.
+To every child $w$ of $u$ we attach an unordered pair of different admissible types:
+\begin{itemize}[label=$\bullet$]
+\item if $w\in\mathrm{Inner}$, the two types of $w$ given by the induction hypothesis for a partition $\mathrm{Leaves}(w)=A_w\sqcup B_w$;
+\item if $w$ is a leaf, the pair $\{(1,1),(1,0)\}$.
+\end{itemize}
+Each pair is one of
+\[
+  \{(0,1),(1,0)\},\qquad \{(0,1),(1,1)\},\qquad \{(1,0),(1,1)\}.
+\]
+Order each pair as $(p_w,q_w)$ by the rule
+\[
+  (p_w,q_w)=
+  \begin{cases}
+    \bigl((0,1),\ \text{the other type}\bigr), & \text{if the pair contains $(0,1)$},\\
+    \bigl((1,0),\,(1,1)\bigr), & \text{otherwise}.
+  \end{cases}
+\]
+Now define $A_u$ and $B_u$.
+For a child $w\in\mathrm{Inner}$, exchange the names $A_w$ and $B_w$ if necessary, so that $w$ has type $p_w$ in $T_w-B_w$ and type $q_w$ in $T_w-A_w$; put $A_w$ into $A_u$ and $B_w$ into $B_u$.
+For a child $w$ that is a leaf, put $w$ into $A_u$ if $p_w=(1,1)$ and into $B_u$ if $q_w=(1,1)$.
+This is a partition of $\mathrm{Leaves}(u)$.
+
+In the tree $T_u-B_u$ the children of $u$ are the children $w\in\mathrm{Inner}$, with subtree $T_w-B_w$ and type $p_w$, and the leaf children in $A_u$, with type $(1,1)=p_w$.
+The leaf children in $B_u$ are absent and have $p_w=(1,0)$; by the remark on children of type $(1,0)$, the type of $u$ in $T_u-B_u$ is the one computed from the list of all $p_w$.
+In the same way the type of $u$ in $T_u-A_u$ is the one computed from the list of all $q_w$.
+By the ordering rule no $p_w$ equals $(1,1)$ and no $q_w$ equals $(0,1)$, so these two types are
+\[
+  (1,\beta)\quad\text{in } T_u-B_u,\qquad (\alpha,1)\quad\text{in } T_u-A_u,
+\]
+with
+\begin{align*}
+  \beta=1 &\iff \text{no pair contains $(0,1)$},\\
+  \alpha=1 &\iff \text{no $q_w$ equals $(1,1)$}.
+\end{align*}
+Both types are admissible.
+If they were equal, both would be $(1,1)$, so $\beta=1$: every pair is $\{(1,0),(1,1)\}$ and $q_w=(1,1)$ for every child $w$.
+As $u$ has at least one child, this gives $\alpha=0$, a contradiction.
+Hence the two types are different. \hfill$\square$
+
+\textbf{The cover.}
+Apply the lemma to $c$.
+Since $T_c=T-r$, we get a partition
+\[
+  \mathrm{Leaves}\setminus\{r\}=A_c\sqcup B_c
+\]
+such that $c$ has type $p$ in the tree induced by $\mathrm{Inner}\cup A_c$ and type $q$ in the tree induced by $\mathrm{Inner}\cup B_c$, where $p\ne q$ are admissible.
+Define
+\[
+  S_1=
+  \begin{cases}
+    \mathrm{Inner}\cup A_c, & \text{if } p=(1,0),\\
+    \mathrm{Inner}\cup A_c\cup\{r\}, & \text{otherwise},
+  \end{cases}
+  \qquad
+  S_2=
+  \begin{cases}
+    \mathrm{Inner}\cup B_c, & \text{if } q=(1,0),\\
+    \mathrm{Inner}\cup B_c\cup\{r\}, & \text{otherwise}.
+  \end{cases}
+\]
+Both sets induce connected subgraphs.
+The subgraph induced by $S_1$ is odd:
+if $p=(1,0)$ it is a tree whose root $c$ has type $(1,0)$;
+otherwise it is a tree with root $r$ whose only child $c$ has type $(0,1)$ or $(1,1)$, and the recurrence gives $r$ the type
+\[
+  (1,0)\ \text{ if } p=(0,1),\qquad (0,1)\ \text{ if } p=(1,1).
+\]
+The same holds for $S_2$ with $q$.
+Every edge is covered:
+an edge between two vertices of $\mathrm{Inner}$ lies in both sets;
+the edge at a leaf other than $r$ lies in the set that contains this leaf, because its other endpoint is in $\mathrm{Inner}$;
+and since $p\ne q$, at most one of $p,q$ equals $(1,0)$, so $r$ belongs to $S_1$ or to $S_2$, which covers the edge $rc$.
+Thus $\{S_1,S_2\}$ is a cover, and together with the reduction this proves the formula for the minimum.
+
+\emph{Remark.}
+Both values occur: a path with three vertices has $5$ independent sets, a path with four vertices has $8$.

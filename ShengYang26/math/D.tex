@@ -1,0 +1,205 @@
+\clearpage
+\hypertarget{probD1}{}\section*{Problem D1\hfill C1}
+Let $n\ge 2$ and let $p=(p_1,p_2,\ldots,p_n)$ be a permutation of $1,2,\ldots,n$.
+A position $i$ is a \emph{prefix maximum} of $p$ if $p_i=\max\{p_1,\ldots,p_i\}$ and a \emph{prefix minimum} of $p$ if $p_i=\min\{p_1,\ldots,p_i\}$.
+Let $a$ and $b$ be positive integers.
+Prove that a permutation of $1,2,\ldots,n$ with exactly $a$ prefix maxima and exactly $b$ prefix minima exists if and only if
+\[
+  3\le a+b\le n+1 .
+\]
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25337}{Shenyang 2026 Problem D}; the existence condition of the original problem, stated without proof in the problem committee's \href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial slides}.}
+
+\subsection*{Solution}
+All sequences below consist of distinct integers; prefix maxima and prefix minima of such a sequence are defined as for a permutation.
+Two facts are used throughout.
+\begin{enumerate}
+\item Position $1$ is both a prefix maximum and a prefix minimum.
+A position $i\ge 2$ is not both, because $p_i\ne p_1$.
+Position $2$ is exactly one of the two, because either $p_2>p_1$ or $p_2<p_1$.
+\item Among the arrangements of a finite set of distinct integers, the decreasing one is the lexicographically largest:
+at the first position where another arrangement differs from it, the decreasing arrangement has the largest element not yet used.
+\end{enumerate}
+
+\textbf{Necessity.}
+By fact (1), the $n-1$ positions $2,\ldots,n$ contribute at most $n-1$ to $a+b$ in total, position $2$ contributes exactly $1$, and position $1$ contributes $2$.
+Hence
+\[
+  3\le a+b\le 2+(n-1)=n+1 .
+\]
+
+\textbf{Sufficiency.}
+Let $3\le a+b\le n+1$ and define a permutation $p^\ast$ as follows.
+If $b\ge 2$, it is
+\begin{align*}
+  &\underbrace{n-a+1,\ n-a+2,\ \ldots,\ n}_{a\text{ terms, increasing}},\quad
+  \underbrace{n-a,\ n-a-1,\ \ldots,\ n-a-b+3}_{b-2\text{ terms, decreasing}},\\
+  &1,\quad
+  \underbrace{n-a-b+2,\ \ldots,\ 3,\ 2}_{n-a-b+1\text{ terms, decreasing}} ;
+\end{align*}
+if $b=1$, it is
+\[
+  1,\quad
+  \underbrace{n-a+2,\ n-a+3,\ \ldots,\ n}_{a-1\text{ terms, increasing}},\quad
+  \underbrace{n-a+1,\ n-a,\ \ldots,\ 3,\ 2}_{n-a\text{ terms, decreasing}} .
+\]
+
+
+We check that $p^\ast$ has exactly $a$ prefix maxima and $b$ prefix minima.
+The run lengths are non-negative because $a+b\le n+1$, and $a\ge 2$ when $b=1$ because $a+b\ge 3$.
+
+If $b\ge 2$:
+the first $a$ terms increase, so they are prefix maxima, and every later term is smaller than $p^\ast_1=n-a+1$, so there are exactly $a$ prefix maxima.
+The first term, the $b-2$ terms of the second run (each smaller than everything before it) and the term $1$ are prefix minima;
+the terms $2,\ldots,a$ of the first run exceed $p^\ast_1$ and the terms after $1$ exceed $1$, so there are exactly $1+(b-2)+1=b$ prefix minima.
+
+If $b=1$:
+$p^\ast_1=1$ is the only prefix minimum.
+The prefix maxima are the first term and the $a-1$ terms of the increasing run; the terms of the last run are smaller than $n-a+2$, which precedes them (the increasing run is non-empty since $a\ge 2$).
+So there are exactly $a$ prefix maxima.
+
+
+\clearpage
+\hypertarget{probD2}{}\section*{Problem D2\hfill C3}
+Let $n\ge 2$ and let $p=(p_1,p_2,\ldots,p_n)$ be a permutation of $1,2,\ldots,n$.
+A position $i$ is a \emph{prefix maximum} of $p$ if $p_i=\max\{p_1,\ldots,p_i\}$ and a \emph{prefix minimum} of $p$ if $p_i=\min\{p_1,\ldots,p_i\}$.
+Let $a$ and $b$ be positive integers.
+Assume that $3\le a+b\le n+1$.
+Find the lexicographically largest permutation of $1,2,\ldots,n$ with exactly $a$ prefix maxima and exactly $b$ prefix minima.
+
+\textbf{Answer.}
+If $b\ge 2$, it is
+\begin{align*}
+  &\underbrace{n-a+1,\ n-a+2,\ \ldots,\ n}_{a\text{ terms, increasing}},\quad
+  \underbrace{n-a,\ n-a-1,\ \ldots,\ n-a-b+3}_{b-2\text{ terms, decreasing}},\\
+  &1,\quad
+  \underbrace{n-a-b+2,\ \ldots,\ 3,\ 2}_{n-a-b+1\text{ terms, decreasing}} ;
+\end{align*}
+if $b=1$, it is
+\[
+  1,\quad
+  \underbrace{n-a+2,\ n-a+3,\ \ldots,\ n}_{a-1\text{ terms, increasing}},\quad
+  \underbrace{n-a+1,\ n-a,\ \ldots,\ 3,\ 2}_{n-a\text{ terms, decreasing}} .
+\]
+
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25337}{Shenyang 2026 Problem D}; this is the problem itself with the query for the $k$-th element removed, and the two closed forms are those of the problem committee's \href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial slides}, which state them without proof.}
+
+\subsection*{Solution}
+All sequences below consist of distinct integers; prefix maxima and prefix minima of such a sequence are defined as for a permutation.
+Two facts are used throughout.
+\begin{enumerate}
+\item Position $1$ is both a prefix maximum and a prefix minimum.
+A position $i\ge 2$ is not both, because $p_i\ne p_1$.
+Position $2$ is exactly one of the two, because either $p_2>p_1$ or $p_2<p_1$.
+\item Among the arrangements of a finite set of distinct integers, the decreasing one is the lexicographically largest:
+at the first position where another arrangement differs from it, the decreasing arrangement has the largest element not yet used.
+\end{enumerate}
+
+Call the permutation of the answer $p^\ast$.
+
+\textbf{$p^\ast$ has exactly $a$ prefix maxima and $b$ prefix minima.}
+The run lengths in the answer are non-negative because $a+b\le n+1$, and $a\ge 2$ when $b=1$ because $a+b\ge 3$.
+
+If $b\ge 2$:
+the first $a$ terms increase, so they are prefix maxima, and every later term is smaller than $p^\ast_1=n-a+1$, so there are exactly $a$ prefix maxima.
+The first term, the $b-2$ terms of the second run (each smaller than everything before it) and the term $1$ are prefix minima;
+the terms $2,\ldots,a$ of the first run exceed $p^\ast_1$ and the terms after $1$ exceed $1$, so there are exactly $1+(b-2)+1=b$ prefix minima.
+
+If $b=1$:
+$p^\ast_1=1$ is the only prefix minimum.
+The prefix maxima are the first term and the $a-1$ terms of the increasing run; the terms of the last run are smaller than $n-a+2$, which precedes them (the increasing run is non-empty since $a\ge 2$).
+So there are exactly $a$ prefix maxima.
+
+\textbf{$p^\ast$ is the largest.}
+Let $p$ be a permutation of $1,\ldots,n$ with exactly $a$ prefix maxima and $b$ prefix minima, and suppose $p\ne p^\ast$.
+We show that $p$ is lexicographically smaller than $p^\ast$.
+Let $i$ be the first position with $p_i\ne p^\ast_i$.
+We use two lemmas.
+
+\emph{Lemma A.}
+Let $q=(q_1,\ldots,q_m)$ be a sequence of distinct integers with exactly $c$ prefix maxima, and suppose that exactly $c-1$ of its terms are larger than $q_1$.
+Then the terms larger than $q_1$ are all prefix maxima, and they occur in $q$ in increasing order.
+
+\emph{Proof.}
+A prefix maximum other than position $1$ carries a term larger than $q_1$.
+There are $c-1$ such prefix maxima and only $c-1$ such terms, so each term larger than $q_1$ is a prefix maximum.
+Prefix maxima increase from left to right. \hfill$\square$
+
+\emph{Lemma B.}
+Let $r=(r_1,\ldots,r_m)$ be an arrangement of $1,2,\ldots,m$ with exactly $c$ prefix minima, where $1\le c\le m$, and let
+\[
+  r^\ast=(m,\ m-1,\ \ldots,\ m-c+2,\ 1,\ m-c+1,\ m-c,\ \ldots,\ 2) ,
+\]
+that is, the $c-1$ largest values in decreasing order, then $1$, then the remaining values in decreasing order.
+Then $r=r^\ast$ or $r$ is lexicographically smaller than $r^\ast$.
+
+\emph{Proof.}
+Suppose $r\ne r^\ast$ and let $j$ be the first position where they differ.
+
+If $j\le c-1$, then $r^\ast_j=m-j+1$ is the largest value not among $r_1,\ldots,r_{j-1}$, so $r_j<r^\ast_j$.
+
+The case $j=c$ is impossible.
+Indeed, in that case $r_1,\ldots,r_{c-1}$ are $m,m-1,\ldots,m-c+2$ and $r_c\ne 1$.
+Then $r_c\le m-c+1$ is smaller than all earlier terms, so the positions $1,\ldots,c$ are prefix minima of $r$.
+The value $1$ stands at a later position, which is a prefix minimum too.
+So $r$ has at least $c+1$ prefix minima, a contradiction.
+
+If $j>c$, then $r$ and $r^\ast$ agree on the first $c$ positions and the terms of $r^\ast$ from position $c+1$ on are the remaining values in decreasing order.
+By fact (2), $r_j<r^\ast_j$. \hfill$\square$
+
+\emph{Case $b\ge 2$.}
+Every prefix maximum of $p$ other than position $1$ carries a value larger than $p_1$, and there are $n-p_1$ such values, so
+\[
+  a\le 1+(n-p_1),\qquad\text{that is,}\qquad p_1\le n-a+1=p^\ast_1 .
+\]
+If $p_1<n-a+1$ we are done, so let $p_1=n-a+1$.
+Then exactly $a-1$ values are larger than $p_1$, and by Lemma A the values $n-a+2,\ldots,n$ occur in $p$ in this order.
+
+Suppose $2\le i\le a$.
+Then $p_j=n-a+j$ for $j<i$ and $p_i\ne n-a+i$.
+If $p_i>n-a+i$, the value $n-a+i$ would stand after the larger value $p_i$, contradicting the order just established.
+Hence $p_i<n-a+i=p^\ast_i$.
+
+Suppose $i>a$.
+Then $p$ begins with $n-a+1,\ldots,n$, and
+\[
+  r=(p_{a+1},\ldots,p_n)
+\]
+is an arrangement of $1,\ldots,n-a$.
+Its terms are all smaller than $p_1$, while $p_2,\ldots,p_a$ are larger than $p_1$.
+Hence none of the positions $a+1,\ldots,n$ is a prefix maximum of $p$, position $1$ is the only prefix minimum of $p$ among the first $a$ positions,
+and a position $a+t$ is a prefix minimum of $p$ exactly when $t$ is a prefix minimum of $r$.
+So $r$ has exactly $b-1$ prefix minima.
+We have $1\le b-1\le n-a$.
+The tail $(p^\ast_{a+1},\ldots,p^\ast_n)$ is the arrangement $r^\ast$ of Lemma B with $m=n-a$ and $c=b-1$.
+By Lemma B, $r$ is lexicographically smaller than $r^\ast$, hence $p$ is smaller than $p^\ast$.
+
+\emph{Case $b=1$.}
+The position of the value $1$ is a prefix minimum, so it is position $1$:
+\[
+  p_1=1=p^\ast_1 .
+\]
+Every other term is larger than $p_1$, so position $1$ is the only prefix minimum whatever the rest is, and $p$ has exactly $a$ prefix maxima, with exactly $n-1$ terms larger than $p_1$.
+Let
+\[
+  q=(p_2,\ldots,p_n) ,
+\]
+an arrangement of $2,\ldots,n$.
+A position of $q$ is a prefix maximum of $q$ exactly when the corresponding position of $p$ is a prefix maximum of $p$, so $q$ has exactly $a-1\ge 1$ prefix maxima.
+As in the case $b\ge 2$, the values larger than $q_1$ number at least $a-2$, so
+\[
+  q_1\le n-(a-2)=n-a+2=p^\ast_2 ,
+\]
+and if $q_1<n-a+2$ we are done.
+Let $q_1=n-a+2$.
+By Lemma A applied to $q$ with $c=a-1$, the values $n-a+3,\ldots,n$ occur in $q$ in this order, and as before the first difference from $p^\ast$, if it is at a position $i\le a$, has $p_i<p^\ast_i$.
+If $i>a$, then $p$ and $p^\ast$ agree on the first $a$ positions and the remaining terms of $p^\ast$ are the remaining values $2,\ldots,n-a+1$ in decreasing order, so $p_i<p^\ast_i$ by fact (2).
+
+In both cases $p$ is lexicographically smaller than $p^\ast$, which proves that $p^\ast$ is the lexicographically largest permutation with exactly $a$ prefix maxima and $b$ prefix minima.
+
+\emph{Remark.}
+For $n=1$ the only permutation has $a=b=1$.
+The statement was checked by program against an enumeration of all permutations for every $n\le 10$ and all $a,b$.

@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{titling}
+\usepackage[colorlinks,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+\preauthor{}\postauthor{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\hypersetup{linkcolor=blue}
+\sloppy\emergencystretch=3em
+\setlist[enumerate]{label=(\arabic*)}
+\title{Mathematical problems from the 2026 ICPC Asia Shenyang Regional Contest}
+\date{17 December 2026}
+\begin{document}
+\maketitle
+
+The problems below are taken from the problems of the 2026 ICPC Asia Shenyang Regional Contest
+(\href{https://qoj.ac/contest/4926}{QOJ contest 4926}) and from their published solutions:
+each is a mathematical statement, from an original problem or from its solution, that can be stated on its own;
+the story, the input/output and the implementation requirements of the original problem are removed here.
+Each problem has its own section, with the statement and its source followed by a solution.
+An original problem that gives several statements is split: Problems A1 and A2 both come from Problem A, and so on.
+Each is stated in full; where a solution uses the result of an earlier problem of the same group, it says so.
+Difficulties are estimates on the IMO Shortlist scale (C for combinatorics, N for number theory, A for algebra;
+a larger number means harder),
+and rate each problem as it stands alone, without assuming the earlier problems of its group.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Problem & Source & Difficulty \\
+\midrule
+\hyperlink{probA1}{Problem A1} & \href{https://qoj.ac/contest/4926/problem/25334}{Problem A: Minimalism} & N1 \\
+\hyperlink{probA2}{Problem A2} & \href{https://qoj.ac/contest/4926/problem/25334}{Problem A: Minimalism} & N2 \\
+\hyperlink{probB}{Problem B} & \href{https://qoj.ac/contest/4926/problem/25335}{Problem B: Oddly Covered} & C5 \\
+\hyperlink{probD1}{Problem D1} & \href{https://qoj.ac/contest/4926/problem/25337}{Problem D: Prefix Extrema} & C1 \\
+\hyperlink{probD2}{Problem D2} & \href{https://qoj.ac/contest/4926/problem/25337}{Problem D: Prefix Extrema} & C3 \\
+\hyperlink{probE}{Problem E} & \href{https://qoj.ac/contest/4926/problem/25338}{Problem E: Scratch Your Way Up} & C3 \\
+\hyperlink{probF1}{Problem F1} & \href{https://qoj.ac/contest/4926/problem/25339}{Problem F: MEX Removal} & C3 \\
+\hyperlink{probF2}{Problem F2} & \href{https://qoj.ac/contest/4926/problem/25339}{Problem F: MEX Removal} & C4 \\
+\hyperlink{probF3}{Problem F3} & \href{https://qoj.ac/contest/4926/problem/25339}{Problem F: MEX Removal} & C2 \\
+\hyperlink{probG}{Problem G} & \href{https://qoj.ac/contest/4926/problem/25340}{Problem G: Winding Number} & C6 \\
+\hyperlink{probH}{Problem H} & \href{https://qoj.ac/contest/4926/problem/25341}{Problem H: Perfect Puzzle} & C4 \\
+\hyperlink{probI}{Problem I} & \href{https://qoj.ac/contest/4926/problem/25342}{Problem I: Average Game} & C5 \\
+\hyperlink{probJ1}{Problem J1} & \href{https://qoj.ac/contest/4926/problem/25343}{Problem J: Lupus I} & C2 \\
+\hyperlink{probJ2}{Problem J2} & \href{https://qoj.ac/contest/4926/problem/25343}{Problem J: Lupus I} & C2 \\
+\hyperlink{probJ3}{Problem J3} & \href{https://qoj.ac/contest/4926/problem/25343}{Problem J: Lupus I} & C2 \\
+\hyperlink{probK1}{Problem K1} & \href{https://qoj.ac/contest/4926/problem/25344}{Problem K: Lupus II} & C3 \\
+\hyperlink{probK2}{Problem K2} & \href{https://qoj.ac/contest/4926/problem/25344}{Problem K: Lupus II} & C9 \\
+\hyperlink{probL1}{Problem L1} & \href{https://qoj.ac/contest/4926/problem/25345}{Problem L: Picky Editor I} & C1 \\
+\hyperlink{probL2}{Problem L2} & \href{https://qoj.ac/contest/4926/problem/25345}{Problem L: Picky Editor I} & C1 \\
+\hyperlink{probM1}{Problem M1} & \href{https://qoj.ac/contest/4926/problem/25346}{Problem M: Picky Editor II} & C2 \\
+\hyperlink{probM2}{Problem M2} & \href{https://qoj.ac/contest/4926/problem/25346}{Problem M: Picky Editor II} & C3 \\
+\hyperlink{probM3}{Problem M3} & \href{https://qoj.ac/contest/4926/problem/25346}{Problem M: Picky Editor II} & C3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The reformulated statements, the solutions and the difficulty labels are all inferred by the Devin Harness
+running ultra mode (Devin, Cognition AI), on 17 December 2026, coordinated by session
+\url{https://app.devin.ai/sessions/676cca962e8d4d60a0c4889fd2e2b417}, at the request of Richard Peng, with one
+child session per problem (thirteen in total), each of which also wrote the solution program and the test data of its problem;
+they are not the text of the original problems or of the published solutions, and no person has checked them.
+The statements were checked by program on small cases where the entry says so, which does not replace checking the proofs.
+Problem C (To Cache, or Not to Cache) has no entry: its solution is a dynamic program with no statement that stands on its own.
+Problem G is a geometry problem; its entry keeps only the combinatorial statement about points on a circle.
+
+\clearpage
+
+\IfFileExists{math/A.tex}{\input{math/A}}{}
+
+\IfFileExists{math/B.tex}{\input{math/B}}{}
+
+\IfFileExists{math/C.tex}{\input{math/C}}{}
+
+\IfFileExists{math/D.tex}{\input{math/D}}{}
+
+\IfFileExists{math/E.tex}{\input{math/E}}{}
+
+\IfFileExists{math/F.tex}{\input{math/F}}{}
+
+\IfFileExists{math/G.tex}{\input{math/G}}{}
+
+\IfFileExists{math/H.tex}{\input{math/H}}{}
+
+\IfFileExists{math/I.tex}{\input{math/I}}{}
+
+\IfFileExists{math/J.tex}{\input{math/J}}{}
+
+\IfFileExists{math/K.tex}{\input{math/K}}{}
+
+\IfFileExists{math/L.tex}{\input{math/L}}{}
+
+\IfFileExists{math/M.tex}{\input{math/M}}{}
+
+\end{document}

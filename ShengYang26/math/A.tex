@@ -1,0 +1,101 @@
+\clearpage
+\hypertarget{probA1}{}\section*{Problem A1\hfill N1}
+Let $n\ge 2$ be an integer and let
+\[
+1=d_1<d_2<\cdots<d_{\tau(n)}=n
+\]
+be its positive divisors; the \emph{label} of $d_i$ is $i$.
+A positive integer $m$ is called \emph{progressive for $n$} if the labels of the divisors of $n$ that divide $m$,
+listed in increasing order, form an arithmetic progression
+(a list of one or two labels always counts as an arithmetic progression).
+Prove that the number of integers $m$ with $1\le m\le n$ that are progressive for $n$ equals
+\[
+\sum_{\substack{g\mid n\\ g\text{ progressive for }n}}\varphi\!\left(\frac{n}{g}\right),
+\]
+where $\varphi$ is Euler's totient function.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25334}{Shenyang 2026 Problem A};
+this is the reduction in the problem setters'
+\href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial}.}
+
+\subsection*{Solution}
+A divisor $d$ of $n$ divides $m$ if and only if $d$ divides $\gcd(n,m)$.
+Hence the divisors of $n$ that divide $m$ are exactly the divisors of
+\[
+g=\gcd(n,m),
+\]
+which is itself a divisor of $n$, and $m$ is progressive for $n$ if and only if $g$ is.
+For a fixed divisor $g$ of $n$, the integers $m\in[1,n]$ with $\gcd(n,m)=g$ are the numbers $m=g\,t$ with
+\[
+1\le t\le \frac{n}{g},\qquad \gcd\!\left(\frac{n}{g},\,t\right)=1,
+\]
+and there are $\varphi(n/g)$ of them.
+Summing over the divisors $g$ that are progressive for $n$ gives the formula.
+
+\clearpage
+\hypertarget{probA2}{}\section*{Problem A2\hfill N2}
+Let $n\ge 2$ be an integer and let
+\[
+1=d_1<d_2<\cdots<d_{\tau(n)}=n
+\]
+be its positive divisors; the \emph{label} of $d_i$ is $i$.
+A positive integer $m$ is called \emph{progressive for $n$} if the labels of the divisors of $n$ that divide $m$,
+listed in increasing order, form an arithmetic progression
+(a list of one or two labels always counts as an arithmetic progression).
+Find all $n\ge 2$ such that every integer $m$ with $1\le m\le n$ is progressive for $n$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25334}{Shenyang 2026 Problem A};
+a question about the notion of the original problem, inferred by the Devin Harness running ultra mode.}
+
+\subsection*{Solution}
+\textbf{Answer.} Exactly the integers
+\[
+n=p^{a}\quad\text{and}\quad n=q\,p^{a},
+\]
+where $q<p$ are primes and $a\ge 1$.
+
+A divisor $d$ of $n$ divides $m$ if and only if $d$ divides $g=\gcd(n,m)$, which is itself a divisor of $n$.
+Hence the divisors of $n$ that divide $m$ are exactly the divisors of $g$, and $m$ is progressive for $n$ if and only if $g$ is.
+Every divisor $g$ of $n$ is itself an integer in $[1,n]$ with $\gcd(n,g)=g$.
+So every $m\in[1,n]$ is progressive for $n$ if and only if
+every divisor $g$ of $n$ is progressive for $n$.
+For a divisor $g$ of $n$ the labels in question are those of the divisors of $g$.
+A divisor $g$ with at most two divisors ($g=1$ or $g$ prime) is always progressive, and so is $g=n$,
+whose labels are $1,2,\ldots,\tau(n)$.
+
+\emph{The listed $n$ work.}
+If $n=p^{a}$, the divisors of $g=p^{i}$ are $d_1,\ldots,d_{i+1}$, with labels $1,2,\ldots,i+1$.
+
+If $n=q\,p^{a}$ with $q<p$, then
+\[
+p^{i}<q\,p^{i}<p^{i+1}\qquad(0\le i\le a),
+\]
+so the divisors of $n$ in increasing order are
+\[
+1,\ q,\ p,\ qp,\ p^{2},\ qp^{2},\ \ldots,\ p^{a},\ qp^{a},
+\]
+that is, $p^{i}$ has label $2i+1$ and $q\,p^{i}$ has label $2i+2$.
+The divisors of $g=p^{i}$ have labels $1,3,5,\ldots,2i+1$, and the divisors of $g=q\,p^{i}$ have labels
+$1,2,\ldots,2i+2$.
+Both are arithmetic progressions.
+
+\emph{No other $n$ works.}
+Let every divisor of $n$ be progressive for $n$, and suppose $n$ is not a prime power.
+Let $q$ be the smallest prime factor of $n$, so $d_2=q$.
+
+Suppose first that $n$ has at least three distinct prime factors, and let $q<r<s$ be three of them.
+The divisor $g=qs$ has the four divisors $1<q<s<qs$, with labels $1$ and $2$ for the first two.
+An arithmetic progression beginning $1,2$ continues with $3$, so $s$ has label $3$.
+But $1,q,r$ are three divisors of $n$ smaller than $s$, so the label of $s$ is at least $4$, a contradiction.
+Hence
+\[
+n=q^{b}p^{a},\qquad q<p\text{ primes},\quad a,b\ge 1.
+\]
+
+Suppose $b\ge 2$.
+The divisor $g=qp$ has the four divisors $1<q<p<qp$ and the first two have labels $1,2$, so $qp$ has label $4$.
+But $1$, $q$, $p$, $q^{2}$ are four distinct divisors of $n$, all smaller than $qp$ (as $q^{2}<qp$),
+so the label of $qp$ is at least $5$, a contradiction.
+Hence $b=1$ and $n=q\,p^{a}$ with $q<p$, as claimed.

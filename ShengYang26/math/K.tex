@@ -1,0 +1,322 @@
+\clearpage
+\hypertarget{probK1}{}\section*{Problem K1\hfill C3}
+Let $m\ge 1$ and let $\mathcal F$ be a family of $n\ge 2$ distinct subsets of $[m]=\{1,\dots,m\}$.
+For an ordering $p=(p_1,\dots,p_m)$ of $[m]$, list the members of $\mathcal F$ in the order $<_p$ defined by
+\[
+  X<_pY \iff p_i\in Y\setminus X \text{ for the smallest } i \text{ with } p_i\in (X\setminus Y)\cup(Y\setminus X),
+\]
+and let $\pi_p(j)$ be the member in position $j$ of this list ($1\le j\le n$).
+A subfamily $\mathcal S\subseteq\mathcal F$ is \emph{anchored} if the set of positions
+\[
+  I_p(\mathcal S)=\{\,j : \pi_p(j)\in\mathcal S\,\}
+\]
+is the same for all $m!$ orderings $p$.
+Two members are \emph{incomparable} if neither contains the other; the \emph{incomparability graph} of $\mathcal F$ has the members as vertices and the incomparable pairs as edges.
+Prove that every connected component of the incomparability graph occupies the same set of consecutive positions under every ordering, and a subfamily $\mathcal S$ is anchored in $\mathcal F$ if and only if, for every component $\mathcal C$, the subfamily $\mathcal S\cap\mathcal C$ is anchored in the family $\mathcal C$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25344}{Shenyang 2026 Problem K}; the first step of the ``key observation'' of the problem committee's \href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial slides}; the proof was written out by the Devin Harness running ultra mode.}
+
+\subsection*{Solution}
+If $X\subsetneq Y$ then $X<_pY$ for every $p$, because every bit in which they differ belongs to $Y$.
+
+Let $\mathcal C\ne\mathcal D$ be components, $X\in\mathcal C$, $Y\in\mathcal D$; they are comparable, say $X\subsetneq Y$.
+If $X'\in\mathcal C$ is incomparable to $X$, then $X'$ is comparable to $Y$, and $Y\subsetneq X'$ would give $X\subsetneq X'$; hence $X'\subsetneq Y$.
+As $\mathcal C$ is connected, every member of $\mathcal C$ is a proper subset of $Y$.
+In the same way, if $Y'\in\mathcal D$ is incomparable to $Y$ and $X''\in\mathcal C$, then $Y'\subsetneq X''$ would give $Y'\subsetneq X''\subsetneq Y$; hence $X''\subsetneq Y'$, and by connectivity of $\mathcal D$ every member of $\mathcal C$ is a proper subset of every member of $\mathcal D$.
+Write $\mathcal C\prec\mathcal D$ for this.
+For any two distinct components one of $\mathcal C\prec\mathcal D$, $\mathcal D\prec\mathcal C$ holds, and $\prec$ is transitive, so the components can be numbered
+\[
+  \mathcal C_1\prec\mathcal C_2\prec\dots\prec\mathcal C_r .
+\]
+Under every ordering, all members of $\mathcal C_s$ precede all members of $\mathcal C_{s+1}$, so $\mathcal C_s$ occupies exactly the positions
+\[
+  |\mathcal C_1|+\dots+|\mathcal C_{s-1}|+1,\ \dots,\ |\mathcal C_1|+\dots+|\mathcal C_{s}| ,
+\]
+in the order that $<_p$ induces on $\mathcal C_s$.
+Hence $I_p(\mathcal S)$ is the union over $s$ of the sets $I_p(\mathcal S\cap\mathcal C_s)$ computed inside the family $\mathcal C_s$ and shifted by $|\mathcal C_1|+\dots+|\mathcal C_{s-1}|$; it is independent of $p$ if and only if each of them is.
+
+\clearpage
+\hypertarget{probK2}{}\section*{Problem K2\hfill C9}
+Let $m\ge 1$ and let $\mathcal F$ be a family of $n\ge 2$ distinct subsets of $[m]=\{1,\dots,m\}$.
+For an ordering $p=(p_1,\dots,p_m)$ of $[m]$, list the members of $\mathcal F$ in the order $<_p$ defined by
+\[
+  X<_pY \iff p_i\in Y\setminus X \text{ for the smallest } i \text{ with } p_i\in (X\setminus Y)\cup(Y\setminus X),
+\]
+and let $\pi_p(j)$ be the member in position $j$ of this list ($1\le j\le n$).
+A subfamily $\mathcal S\subseteq\mathcal F$ is \emph{anchored} if the set of positions
+\[
+  I_p(\mathcal S)=\{\,j : \pi_p(j)\in\mathcal S\,\}
+\]
+is the same for all $m!$ orderings $p$.
+Two members are \emph{incomparable} if neither contains the other; the \emph{incomparability graph} of $\mathcal F$ has the members as vertices and the incomparable pairs as edges.
+The $k$-th \emph{layer} is
+\[
+  \mathcal F_k=\{\,X\in\mathcal F : |X|=k\,\},\qquad 0\le k\le m .
+\]
+Suppose that the incomparability graph of $\mathcal F$ is connected, no element of $[m]$ lies in all members or in no member, and no two elements of $[m]$ lie in exactly the same members.
+Prove that if
+\[
+  |\mathcal F_k|\in\Bigl\{0,\tbinom mk\Bigr\}\qquad\text{for every } k,
+\]
+the minimal nonempty anchored subfamilies are exactly the nonempty layers; otherwise $\mathcal F$ is the only nonempty anchored subfamily.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25344}{Shenyang 2026 Problem K}; the statement is the ``key observation'' of the problem committee's \href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial slides}, which also outline the proof; the details of the proof below were filled in by the Devin Harness running ultra mode.}
+
+\subsection*{Solution}
+Elements of $[m]$ are called \emph{bits}; ``$X$ has bit $i$'' means $i\in X$.
+If $X\subsetneq Y$ then $X<_pY$ for every $p$, because every bit in which they differ belongs to $Y$.
+
+\textbf{Atoms.}
+For orderings $p,q$ let $g_{p,q}=\pi_q\circ\pi_p^{-1}$, a permutation of $\mathcal F$, and let $G$ be the group generated by all $g_{p,q}$.
+A subfamily $\mathcal S$ is anchored if and only if $\pi_p^{-1}(\mathcal S)=\pi_q^{-1}(\mathcal S)$ for all $p,q$, that is, if and only if $g(\mathcal S)=\mathcal S$ for all $g\in G$.
+So the anchored subfamilies are the unions of orbits of $G$; they are closed under union, intersection and complement, and the minimal nonempty ones, called \emph{atoms}, are the orbits and partition $\mathcal F$.
+In particular, if $\pi_p(j)=X$ and $\pi_q(j)=Y$ for some $p,q,j$, then $X$ and $Y$ lie in the same atom.
+
+\textbf{Two facts from Problem K1.}
+For two components $\mathcal C\ne\mathcal D$ of an incomparability graph write $\mathcal C\prec\mathcal D$ if every member of $\mathcal C$ is a proper subset of every member of $\mathcal D$.
+The solution of Problem K1 proves the following, for any family of distinct sets.
+
+\textbf{Lemma 0.} \emph{The components of the incomparability graph are linearly ordered by $\prec$; consequently every component occupies the same set of consecutive positions under every ordering, in the order that $<_p$ induces on it.}
+
+\textbf{The easy half.}
+For a permutation $\tau$ of $[m]$ write $\tau(X)=\{\tau(i):i\in X\}$ and $\tau p=(\tau(p_1),\dots,\tau(p_m))$.
+From the definition,
+\[
+  X<_pY\iff \tau(X)<_{\tau p}\tau(Y).
+\]
+So if $\tau(\mathcal F)=\mathcal F$, then
+\[
+  \pi_{\tau p}(j)=\tau(\pi_p(j))\qquad\text{for all } j. \tag{1}
+\]
+Suppose every layer is empty or complete. Then $\tau(\mathcal F)=\mathcal F$ for every $\tau$, and by (1) the size of the member in position $j$ is the same for all orderings; so every layer is anchored.
+If $X=Z\cup\{a\}$ and $Y=Z\cup\{b\}$ are members of the same size, $\tau$ the transposition of $a$ and $b$, and $X=\pi_p(j)$, then $\pi_{\tau p}(j)=\tau(X)=Y$ by (1), so $X$ and $Y$ lie in the same atom.
+Any two $k$-subsets of $[m]$ are joined by a chain of $k$-subsets in which consecutive ones differ by exchanging one element, and all of them are members; so a nonempty layer lies in one atom. Hence the atoms are the nonempty layers.
+
+\textbf{The hard half: plan.}
+From now on $\mathcal F$ satisfies the three hypotheses of the statement:
+\begin{enumerate}[label=(H\arabic*)]
+\item the incomparability graph of $\mathcal F$ is connected;
+\item no bit lies in all members or in none;
+\item no two bits lie in exactly the same members.
+\end{enumerate}
+We assume that $\mathcal F$ has at least two atoms and prove that $\tau(\mathcal F)=\mathcal F$ for every permutation $\tau$ of $[m]$. Then every layer of $\mathcal F$ is empty or complete, which is the contrapositive of the remaining claim.
+Fix an atom $\mathcal A$, call its members \emph{red} and the other members \emph{blue}; both colours occur, and the red and the blue subfamily are anchored.
+
+For disjoint $I,O\subseteq[m]$ put
+\[
+  \mathcal F[I;O]=\{\,X\in\mathcal F : I\subseteq X,\ X\cap O=\emptyset\,\};
+\]
+such a subfamily is called a \emph{cell}, the bits of $I\cup O$ are \emph{fixed} and the others \emph{free}. For bits we also write the pattern, e.g.\ $\mathcal F[a{=}0,b{=}1]=\mathcal F[\{b\};\{a\}]$.
+
+\textbf{Lemma 1 (restriction).}
+\emph{Let $\mathcal S$ be anchored in $\mathcal F$ and let $\mathcal T$ be a cell. Then $\mathcal S\cap\mathcal T$ is anchored in the family $\mathcal T$.
+In particular the sequence of colours of $\mathcal T$, listed in the order $<_p$, does not depend on $p$.}
+
+\emph{Proof.}
+Let $d_1,\dots,d_t$ be the fixed bits. For an ordering $p$ let $p'$ be the ordering that starts with $d_1,\dots,d_t$ and continues with the free bits in the order they have in $p$.
+The fixed bits do not distinguish members of $\mathcal T$, so $<_p$ and $<_{p'}$ agree on $\mathcal T$.
+Under $p'$ the members of $\mathcal F$ are sorted first by their pattern on $(d_1,\dots,d_t)$, so $\mathcal T$ occupies the positions $s+1,\dots,s+|\mathcal T|$, where $s$ is the number of members whose pattern precedes that of $\mathcal T$; $s$ does not depend on $p$.
+Therefore the set of positions of $\mathcal S\cap\mathcal T$ inside $\mathcal T$ under $p$ is
+\[
+  \bigl(I_{p'}(\mathcal S)\cap\{s+1,\dots,s+|\mathcal T|\}\bigr)-s ,
+\]
+which does not depend on $p$. \hfill$\square$
+
+\textbf{Lemma 2 (swap).}
+\emph{Let $\mathcal S$ be anchored in $\mathcal F$, let $\mathcal T=\mathcal F[I;O]$ be a cell and $a,b$ two free bits of it. Put
+\[
+  \mathcal X=\mathcal T[a{=}0,b{=}1],\qquad \mathcal Y=\mathcal T[a{=}1,b{=}0].
+\]
+Then
+\[
+  |\mathcal S\cap\mathcal X|\cdot|\mathcal Y|=|\mathcal S\cap\mathcal Y|\cdot|\mathcal X| .
+\]}
+
+\emph{Proof.}
+Let $p$ be an ordering of the form $(a,b,\dots)$ and $q$ the ordering obtained by exchanging $a$ and $b$.
+Under $p$ the family $\mathcal T$ is listed as $\mathcal T[00],\mathcal X,\mathcal Y,\mathcal T[11]$ (patterns on $(a,b)$), under $q$ as $\mathcal T[00],\mathcal Y,\mathcal X,\mathcal T[11]$, and the order inside each of the four blocks is the same for $p$ and $q$.
+By Lemma 1 the positions of $\mathcal S\cap\mathcal T$ in $\mathcal T$ are the same for $p$ and $q$; in particular their sums are equal.
+Passing from $p$ to $q$, every member of $\mathcal X$ moves $|\mathcal Y|$ positions forward, every member of $\mathcal Y$ moves $|\mathcal X|$ positions back, and nothing else moves. So
+\[
+  |\mathcal S\cap\mathcal X|\cdot|\mathcal Y|-|\mathcal S\cap\mathcal Y|\cdot|\mathcal X|=0. \qquad\square
+\]
+
+Lemmas 1 and 2 use no hypothesis on $\mathcal F$.
+
+\textbf{Lemma 3.}
+\emph{Let $\mathcal S$ be a nonempty anchored subfamily of a family $\mathcal F'$ and $Y\in\mathcal F'$.
+If a bit $j$ lies in no member of $\mathcal S$ and $j\in Y$, then $X\subseteq Y$ for all $X\in\mathcal S$.
+If $j$ lies in every member of $\mathcal S$ and $j\notin Y$, then $Y\subseteq X$ for all $X\in\mathcal S$.}
+
+\emph{Proof.}
+In the first case suppose $i\in X\setminus Y$ for some $X\in\mathcal S$. Apply Lemma 2 in $\mathcal F'$ (no fixed bits) with $(a,b)=(i,j)$:
+$\mathcal X=\mathcal F'[i{=}0,j{=}1]$ contains $Y$ and no member of $\mathcal S$, while $\mathcal Y=\mathcal F'[i{=}1,j{=}0]$ contains $X$. Then
+\[
+  0=|\mathcal S\cap\mathcal X|\cdot|\mathcal Y|=|\mathcal S\cap\mathcal Y|\cdot|\mathcal X|\ge 1,
+\]
+a contradiction.
+In the second case suppose $i\in Y\setminus X$; with $(a,b)=(j,i)$, $\mathcal X=\mathcal F'[j{=}0,i{=}1]$ contains $Y$ and no member of $\mathcal S$, and $\mathcal Y=\mathcal F'[j{=}1,i{=}0]$ contains $X$; the same contradiction. \hfill$\square$
+
+\textbf{Lemma 4 (atoms inherit the hypotheses).}
+\emph{Every atom $\mathcal B$ of $\mathcal F$ has a connected incomparability graph, no bit lies in all or in none of its members, and no two bits lie in exactly the same members of $\mathcal B$.}
+
+\emph{Proof.}
+\emph{Connectivity.} Let $\mathcal B'$ be a component of the incomparability graph of the family $\mathcal B$. By Problem K1 applied to $\mathcal B$, the ranks of the members of $\mathcal B'$ inside $\mathcal B$ are the same under every ordering; the positions of $\mathcal B$ in $\mathcal F$ are also the same. So $\mathcal B'$ is anchored in $\mathcal F$, and $\mathcal B'=\mathcal B$ by minimality.
+
+\emph{No constant bit.} Let $J_0$ be the set of bits lying in no member of $\mathcal B$, $J_1$ the set of bits lying in all of them, and
+\[
+  L=\bigcap_{X\in\mathcal B}X,\qquad H=\bigcup_{X\in\mathcal B}X .
+\]
+By Lemma 3, a member $Y$ of $\mathcal F$ having a bit of $J_0$ satisfies $H\subseteq Y$, and a member lacking a bit of $J_1$ satisfies $Y\subseteq L$.
+Let $\mathcal U$ be the set of members having a bit of $J_0$, $\mathcal D$ the set of members lacking a bit of $J_1$, and $\mathcal M$ the set of the remaining members; $\mathcal B\subseteq\mathcal M$, and $L\subseteq Z\subseteq H$ for $Z\in\mathcal M$.
+For $Y\in\mathcal U$ and $Z\in\mathcal M$ we get $Z\subseteq H\subseteq Y$; for $Y\in\mathcal D$ and $Z\in\mathcal M$ we get $Y\subseteq L\subseteq Z$.
+So no member of $\mathcal M$ is incomparable to a member outside $\mathcal M$, and by (H1) $\mathcal M=\mathcal F$. Then the bits of $J_0$ lie in no member of $\mathcal F$ and those of $J_1$ in all, so $J_0=J_1=\emptyset$ by (H2).
+
+\emph{No two equal bits.} Suppose bits $a\ne b$ lie in the same members of $\mathcal B$. By (H3) some $Y\in\mathcal F$ contains exactly one of them; name them so that $a\notin Y$, $b\in Y$.
+Let $\mathcal B_{00}$ and $\mathcal B_{11}$ be the sets of members of $\mathcal B$ containing none, respectively both, of $a,b$; so $\mathcal B=\mathcal B_{00}\cup\mathcal B_{11}$, and both are nonempty because $a$ is not constant on $\mathcal B$.
+In the family $\mathcal F[a{=}0]$ the subfamily $\mathcal B\cap\mathcal F[a{=}0]=\mathcal B_{00}$ is anchored (Lemma 1), bit $b$ lies in none of its members, and $Y$ is a member with $b\in Y$; by Lemma 3, $X\subseteq Y$ for all $X\in\mathcal B_{00}$.
+In the family $\mathcal F[b{=}1]$ the subfamily $\mathcal B_{11}$ is anchored, bit $a$ lies in all its members, and $a\notin Y$; by Lemma 3, $Y\subseteq Z$ for all $Z\in\mathcal B_{11}$.
+So $X\subseteq Z$ for all $X\in\mathcal B_{00}$, $Z\in\mathcal B_{11}$, and the incomparability graph of $\mathcal B$ is disconnected, a contradiction. \hfill$\square$
+
+Call two bits $a,b$ \emph{crossing} if both $\mathcal F[a{=}0,b{=}1]$ and $\mathcal F[a{=}1,b{=}0]$ are nonempty.
+
+\textbf{Lemma 5.}
+\emph{If $a,b$ are crossing, then each of $\mathcal F[a{=}0,b{=}1]$ and $\mathcal F[a{=}1,b{=}0]$ contains members of both colours.}
+
+\emph{Proof.}
+Let $\mathcal B$ be any atom. By Lemma 2, $|\mathcal B\cap\mathcal X|\cdot|\mathcal Y|=|\mathcal B\cap\mathcal Y|\cdot|\mathcal X|$ with $|\mathcal X|,|\mathcal Y|>0$, so $\mathcal B$ meets both cells or neither. If it met neither, $a$ and $b$ would lie in the same members of $\mathcal B$, contradicting Lemma 4. So every atom meets both cells; apply this to $\mathcal A$ and to an atom other than $\mathcal A$. \hfill$\square$
+
+\textbf{Polynomials.}
+For a cell $\mathcal T$ and a set $E$ of free bits of $\mathcal T$ such that the members of $\mathcal T$ are distinguished by their bits in $E$ (for instance, $E$ = all free bits), put, in the polynomial ring $\mathbb Q[z_i : i\in E]$,
+\[
+  P^E_{\mathcal T}=\sum_{X\in\mathcal T\ \mathrm{red}}\ \prod_{i\in X\cap E}z_i,\qquad
+  Q^E_{\mathcal T}=\sum_{X\in\mathcal T\ \mathrm{blue}}\ \prod_{i\in X\cap E}z_i .
+\]
+Both have coefficients in $\{0,1\}$ and degree at most $1$ in each variable, and no monomial occurs in both. We omit $E$ when it is the set of all free bits.
+
+\textbf{Lemma 6 (no common factor).}
+\emph{Let $\mathcal T$ be a cell containing both colours and $E$ as above. If $W\in\mathbb Q[z_i:i\in E]$ divides both $P^E_{\mathcal T}$ and $Q^E_{\mathcal T}$, then $W$ is a constant multiple of a monomial.}
+
+\emph{Proof.}
+Write $P=P^E_{\mathcal T}=WP'$, $Q=Q^E_{\mathcal T}=WQ'$; all four factors are nonzero. Let $V$ be the set of bits whose variable occurs in $W$.
+Since $P$ and $Q$ have degree at most $1$ in every variable, the variables of $V$ do not occur in $P'$ or $Q'$, and $W$ has degree at most $1$ in each variable.
+So every monomial of $P$ is uniquely a product $uv$ of a monomial $u$ in the variables of $V$ and a monomial $v$ in the others, with coefficient $w_up'_v$, where $w_u$, $p'_v$ are the coefficients of $W$, $P'$.
+Fix $v_0$ with $p'_{v_0}\ne 0$ and replace $W,P',Q'$ by $p'_{v_0}W$, $P'/p'_{v_0}$, $Q'/p'_{v_0}$. Then $w_u=w_up'_{v_0}\in\{0,1\}$ for all $u$, and, choosing $u$ with $w_u=1$, also $p'_v,q'_v\in\{0,1\}$ for all $v$.
+Let $\Omega,\ R',\ B'$ be the sets of monomials of $W,P',Q'$, and $g=|\Omega|$. The members of $\mathcal T$, read on the bits of $E$, are exactly the products $uv$ with $u\in\Omega$ and $v\in R'\cup B'$; the member is red if $v\in R'$ and blue if $v\in B'$; $R'\cap B'=\emptyset$ and both are nonempty.
+
+Suppose $g\ge 2$. Let $c_1c_2\dots c_{n'}$ be the sequence of colours of the elements of $R'\cup B'$ sorted by an ordering $p_2$ of the bits of $E\setminus V$, and let $t$ be the smallest index with $c_t\ne c_{t+1}$.
+Let $p_1$ be an ordering of the bits of $V$. The other bits do not distinguish members of $\mathcal T$; put them last.
+Under the ordering $(p_1,p_2,\dots)$ the members of $\mathcal T$ are sorted by $u$ first, so the colour sequence of $\mathcal T$ is $c_1\dots c_{n'}$ repeated $g$ times, and its first colour change is after position $t$.
+Under $(p_2,p_1,\dots)$ they are sorted by $v$ first, so the colour sequence is $c_1^{\,g}c_2^{\,g}\dots c_{n'}^{\,g}$, with first colour change after position $gt\ne t$.
+This contradicts Lemma 1. So $g=1$. \hfill$\square$
+
+For a cell $\mathcal T$ containing both colours and $E$ as above let $\alpha=\alpha^E_{\mathcal T}$ be the set of bits of $E$ lying in all members of $\mathcal T$, and
+\[
+  P^E_{\mathcal T}=z^{\alpha}\,\mathring P^E_{\mathcal T},\qquad Q^E_{\mathcal T}=z^{\alpha}\,\mathring Q^E_{\mathcal T},\qquad z^\alpha=\prod_{i\in\alpha}z_i .
+\]
+$\mathring P^E_{\mathcal T}$ and $\mathring Q^E_{\mathcal T}$ are the polynomials of the red and blue sets $(X\cap E)\setminus\alpha$, $X\in\mathcal T$.
+They are coprime: a common irreducible factor divides $P^E_{\mathcal T}$ and $Q^E_{\mathcal T}$, so by Lemma 6 it is a constant multiple of a variable $z_i$; then every set $(X\cap E)\setminus\alpha$, $X\in\mathcal T$, contains $i$; so $i$ lies in all members of $\mathcal T$, i.e.\ $i\in\alpha$, and then no such set contains $i$: a contradiction.
+
+\textbf{Lemma 7 (the two swapped cells have the same shape).}
+\emph{Let $\mathcal T$ be a cell, $a,b$ two free bits of it, $\mathcal X=\mathcal T[a{=}0,b{=}1]$, $\mathcal Y=\mathcal T[a{=}1,b{=}0]$, and let $E$ be the set of free bits of $\mathcal X$ (the same as for $\mathcal Y$). Then
+\[
+  P_{\mathcal X}Q_{\mathcal Y}=P_{\mathcal Y}Q_{\mathcal X}. \tag{2}
+\]
+If moreover $\mathcal X$ and $\mathcal Y$ both contain both colours, then
+\[
+  \mathring P_{\mathcal X}=\mathring P_{\mathcal Y},\qquad \mathring Q_{\mathcal X}=\mathring Q_{\mathcal Y}. \tag{3}
+\]}
+
+\emph{Proof.}
+For $e\in\{0,1,2\}^E$ let $c(e)$ be the coefficient of $\prod z_i^{e_i}$ in $P_{\mathcal X}Q_{\mathcal Y}-P_{\mathcal Y}Q_{\mathcal X}$: the number of pairs (red $X\in\mathcal X$, blue $Y\in\mathcal Y$) minus the number of pairs (blue $X\in\mathcal X$, red $Y\in\mathcal Y$) whose indicator vectors on $E$ add up to $e$.
+Let $E_0,E_2\subseteq E$ be disjoint and $\mathcal X'=\mathcal X[E_2;E_0]$, $\mathcal Y'=\mathcal Y[E_2;E_0]$. Writing $r(\cdot)$, $b(\cdot)$ for the numbers of red and blue members, Lemma 2 (for the red subfamily and the cell $\mathcal T[E_2;E_0]$) gives
+\[
+  r(\mathcal X')\bigl(r(\mathcal Y')+b(\mathcal Y')\bigr)=r(\mathcal Y')\bigl(r(\mathcal X')+b(\mathcal X')\bigr),
+  \qquad\text{so}\qquad r(\mathcal X')\,b(\mathcal Y')-r(\mathcal Y')\,b(\mathcal X')=0 .
+\]
+A pair $(X,Y)$ has both members in the restricted cells if and only if its sum $e$ has $e_i=0$ on $E_0$ and $e_i=2$ on $E_2$. Hence
+\[
+  \sum_{\substack{e_i=0\ (i\in E_0)\\ e_i=2\ (i\in E_2)}}c(e)=0\qquad\text{for all disjoint } E_0,E_2\subseteq E .
+\]
+We claim that for all pairwise disjoint $E_0,E_1,E_2\subseteq E$ the sum of $c(e)$ over the $e$ with $e_i=k$ on $E_k$ ($k=0,1,2$) is $0$. This is induction on $|E_1|$: for $i\in E_1$, the sum equals the sum with $i$ removed from $E_1$, minus the sum with $i$ moved to $E_0$, minus the sum with $i$ moved to $E_2$.
+With $E_0\cup E_1\cup E_2=E$ this gives $c(e)=0$ for every $e$, which is (2).
+
+If both cells contain both colours, cancel $z^{\alpha_{\mathcal X}}z^{\alpha_{\mathcal Y}}$ in (2):
+$\mathring P_{\mathcal X}\mathring Q_{\mathcal Y}=\mathring P_{\mathcal Y}\mathring Q_{\mathcal X}$.
+As $\mathring P_{\mathcal X}$ is coprime to $\mathring Q_{\mathcal X}$, it divides $\mathring P_{\mathcal Y}$, and symmetrically; so $\mathring P_{\mathcal X}=\lambda\mathring P_{\mathcal Y}$ with a constant $\lambda$, and $\lambda=1$ because both are nonzero with coefficients in $\{0,1\}$. Then $\mathring Q_{\mathcal X}=\mathring Q_{\mathcal Y}$. \hfill$\square$
+
+In words, (3) says that, with $\alpha_{\mathcal X},\alpha_{\mathcal Y}\subseteq E$ the sets of free bits lying in all members of $\mathcal X$, respectively $\mathcal Y$,
+\[
+  \{\,(X\cap E)\setminus\alpha_{\mathcal X} : X\in\mathcal X \text{ red}\,\}=\{\,(Y\cap E)\setminus\alpha_{\mathcal Y} : Y\in\mathcal Y \text{ red}\,\},
+\]
+and the same for blue.
+
+\textbf{Lemma 8 (transpositions of crossing bits).}
+\emph{If $a,c$ are crossing bits and $\tau$ is the transposition of $a$ and $c$, then $\tau(\mathcal F)=\mathcal F$.}
+
+\emph{Proof.}
+Let $\mathcal X=\mathcal F[a{=}1,c{=}0]$, $\mathcal Y=\mathcal F[a{=}0,c{=}1]$ and $E=[m]\setminus\{a,c\}$. By Lemma 5 both contain both colours, so (3) holds.
+If $\alpha_{\mathcal X}=\alpha_{\mathcal Y}$, then $\{X\cap E:X\in\mathcal X\}=\{Y\cap E:Y\in\mathcal Y\}$, i.e.\ $\tau(\mathcal X)=\mathcal Y$; since $\tau$ fixes every member of $\mathcal F[a{=}0,c{=}0]$ and $\mathcal F[a{=}1,c{=}1]$, we get $\tau(\mathcal F)=\mathcal F$.
+
+Suppose $\alpha_{\mathcal X}\ne\alpha_{\mathcal Y}$ and let $b$ be a bit in exactly one of them.
+If $b\in\alpha_{\mathcal X}\setminus\alpha_{\mathcal Y}$, then $b$ lies in every member of $\mathcal X$; no set $(X\cap E)\setminus\alpha_{\mathcal X}$ contains $b$, so by (3) no set $(Y\cap E)\setminus\alpha_{\mathcal Y}$ does, and as $b\notin\alpha_{\mathcal Y}$, $b$ lies in no member of $\mathcal Y$.
+If $b\in\alpha_{\mathcal Y}\setminus\alpha_{\mathcal X}$, symmetrically $b$ lies in every member of $\mathcal Y$ and in none of $\mathcal X$; in this case exchange the names of $a$ and $c$ (which exchanges $\mathcal X$ and $\mathcal Y$).
+So we may assume, writing patterns on $(a,b,c)$,
+\[
+  \mathcal X=\mathcal F[110],\qquad \mathcal Y=\mathcal F[001],\qquad \mathcal F[100]=\mathcal F[011]=\emptyset .
+\]
+Put $\mathcal U=\mathcal F[010]$, $\mathcal V=\mathcal F[101]$ and $E'=[m]\setminus\{a,b,c\}$. By (H3) some member contains exactly one of $a,b$; its pattern is $010$ or $101$, so $\mathcal U\cup\mathcal V\ne\emptyset$.
+Since $b$ lies in all members of $\mathcal X$ and in none of $\mathcal Y$, the variable $z_b$ does not occur in $\mathring P_{\mathcal X}=\mathring P_{\mathcal Y}$ or in $\mathring Q_{\mathcal X}=\mathring Q_{\mathcal Y}$; call these two polynomials, in the variables of $E'$, $\mathring P$ and $\mathring Q$.
+The bits of $E'$ distinguish the members of $\mathcal X$ and those of $\mathcal Y$, and with $\beta_{\mathcal X}=\alpha_{\mathcal X}\setminus\{b\}$, $\beta_{\mathcal Y}=\alpha_{\mathcal Y}$ (the sets of bits of $E'$ lying in all members of $\mathcal X$, respectively $\mathcal Y$),
+\[
+  P^{E'}_{\mathcal X}=z^{\beta_{\mathcal X}}\mathring P,\quad Q^{E'}_{\mathcal X}=z^{\beta_{\mathcal X}}\mathring Q,\quad
+  P^{E'}_{\mathcal Y}=z^{\beta_{\mathcal Y}}\mathring P,\quad Q^{E'}_{\mathcal Y}=z^{\beta_{\mathcal Y}}\mathring Q ,
+\]
+so $\mathring P=\mathring P^{E'}_{\mathcal X}=\mathring P^{E'}_{\mathcal Y}$ and $\mathring Q=\mathring Q^{E'}_{\mathcal X}=\mathring Q^{E'}_{\mathcal Y}$.
+
+\emph{Case $\mathcal U\ne\emptyset$.} In the cell $\mathcal F[a{=}0]$ take the free bits $b,c$: the two swapped cells are $\mathcal F[a{=}0,b{=}1,c{=}0]=\mathcal U$ and $\mathcal F[a{=}0,b{=}0,c{=}1]=\mathcal Y$.
+Both are nonempty and $\mathcal Y$ contains both colours, so by Lemma 2, applied to the red and to the blue subfamily, $\mathcal U$ contains both colours. By Lemma 7 (the free bits of $\mathcal U$ and $\mathcal Y$ in this cell are those of $E'$),
+\[
+  P^{E'}_{\mathcal U}=z^{\beta_{\mathcal U}}\mathring P,\qquad Q^{E'}_{\mathcal U}=z^{\beta_{\mathcal U}}\mathring Q
+\]
+for some $\beta_{\mathcal U}\subseteq E'$.
+Now consider the cell $\mathcal S=\mathcal F[b{=}1,c{=}0]$, with free bits $E'\cup\{a\}$. It is the disjoint union of $\mathcal U$ ($a=0$) and $\mathcal X$ ($a=1$), so it contains both colours and
+\[
+  P_{\mathcal S}=P^{E'}_{\mathcal U}+z_aP^{E'}_{\mathcal X}=\bigl(z^{\beta_{\mathcal U}}+z_az^{\beta_{\mathcal X}}\bigr)\mathring P,\qquad
+  Q_{\mathcal S}=\bigl(z^{\beta_{\mathcal U}}+z_az^{\beta_{\mathcal X}}\bigr)\mathring Q .
+\]
+The common factor $z^{\beta_{\mathcal U}}+z_az^{\beta_{\mathcal X}}$ is a sum of two different monomials, not a constant multiple of a monomial; this contradicts Lemma 6.
+
+\emph{Case $\mathcal V\ne\emptyset$.} In the cell $\mathcal F[a{=}1]$ with free bits $b,c$ the two swapped cells are $\mathcal F[a{=}1,b{=}1,c{=}0]=\mathcal X$ and $\mathcal F[a{=}1,b{=}0,c{=}1]=\mathcal V$. As before $\mathcal V$ contains both colours and
+$P^{E'}_{\mathcal V}=z^{\beta_{\mathcal V}}\mathring P$, $Q^{E'}_{\mathcal V}=z^{\beta_{\mathcal V}}\mathring Q$.
+The cell $\mathcal F[b{=}0,c{=}1]$ is the disjoint union of $\mathcal Y$ ($a=0$) and $\mathcal V$ ($a=1$), contains both colours, and its two polynomials have the common factor $z^{\beta_{\mathcal Y}}+z_az^{\beta_{\mathcal V}}$, again contradicting Lemma 6.
+
+So $\alpha_{\mathcal X}=\alpha_{\mathcal Y}$. \hfill$\square$
+
+\textbf{Lemma 9 (the crossing graph is connected).}
+\emph{The graph on $[m]$ whose edges are the crossing pairs of bits is connected.}
+
+\emph{Proof.}
+For a bit $i$ let $K_i=\{X\in\mathcal F:i\in X\}$. By (H3) the sets $K_i$ are distinct, and $a,b$ are crossing exactly when $K_a$ and $K_b$ are incomparable.
+If the crossing graph were disconnected, then by Lemma 0, applied to the family of the sets $K_i$, the bits would split into nonempty sets $D_0,D_1$ with
+\[
+  K_i\subsetneq K_j\qquad\text{for all } i\in D_0,\ j\in D_1 ,
+\]
+that is: a member having a bit of $D_0$ has all bits of $D_1$.
+Let $\mathcal P$ be the set of members having a bit of $D_0$, and $\mathcal Q$ the set of members lacking a bit of $D_1$; members of $\mathcal Q$ have no bit of $D_0$, so $\mathcal P\cap\mathcal Q=\emptyset$. By (H2) both are nonempty.
+If $X\in\mathcal Q$ and $Y\in\mathcal P$ then $X\subseteq Y$, because $X\cap D_0=\emptyset$ and $D_1\subseteq Y$.
+A member $Z$ outside $\mathcal P\cup\mathcal Q$ satisfies $Z=D_1$, so $X\subseteq Z\subseteq Y$ for all $X\in\mathcal Q$, $Y\in\mathcal P$.
+So no member of $\mathcal P$ is incomparable to a member outside $\mathcal P$, contradicting (H1). \hfill$\square$
+
+\textbf{End of the proof.}
+By Lemma 8 the set of permutations $\tau$ of $[m]$ with $\tau(\mathcal F)=\mathcal F$, which is a group, contains the transposition of every crossing pair.
+If $a=a_0,a_1,\dots,a_s=b$ is a path in the crossing graph, the transposition of $a$ and $b$ is obtained from the transposition of $a_0,a_1$ by conjugating successively with the transpositions of $a_1,a_2$, \dots, $a_{s-1},a_s$; by Lemma 9 the group contains all transpositions, hence all permutations of $[m]$.
+So $\mathcal F$ contains, with each member, all subsets of $[m]$ of the same size: every layer is empty or complete.
+Thus, if some layer is neither empty nor complete, $\mathcal F$ has only one atom, namely $\mathcal F$; and if every layer is empty or complete, the atoms are the nonempty layers by the easy half. \hfill$\square$
+
+\textbf{Remark (the general case).}
+For an arbitrary family, Problem K1 reduces the anchored subfamilies to those of a single component $\mathcal C$.
+Deleting from $[m]$ a bit that is constant on $\mathcal C$, or one of two bits lying in the same members of $\mathcal C$, changes neither the incomparability graph nor the set of orders $<_p$ on $\mathcal C$ (the deleted bit never decides a comparison that the kept bits leave undecided), so the anchored subfamilies are unchanged; after all such deletions (H1)--(H3) hold, provided $|\mathcal C|\ge 2$, and part (2) applies with $m$ replaced by the number of remaining bits.
+The statement was also checked by program from the definition: for all $15367$ families with $m\le 4$ satisfying the hypotheses, and for random families with $m=5,6$.
