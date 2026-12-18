@@ -1,5 +1,7 @@
 # Problem G "Winding Number": test data
 
+> The 40 tests of this problem are not committed. Generate them locally and run the solution on them with `bash ../run_all.sh G` (see `../README.md`); `checksums.sha256` records the expected files. Sentences below about "committed" tests date from before the data was removed from the repository.
+
 Limits: 3 seconds, 1024 MB. `T <= 100`, `3 <= n <= 2000`, sum of `n` at most 2000,
 `|x|, |y| <= 10^4`, points distinct, no three collinear. One integer per test case, so
 answers are compared exactly (no checker).

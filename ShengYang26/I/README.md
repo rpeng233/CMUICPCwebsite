@@ -1,5 +1,7 @@
 # Problem I "Average Game": test data
 
+> The 24 tests of this problem are not committed. Generate them locally and run the solution on them with `bash ../run_all.sh I` (see `../README.md`); `checksums.sha256` records the expected files. Sentences below about "committed" tests date from before the data was removed from the repository.
+
 Interactive problem. `XX.in` is the input the interactor sends (the format of
 the statement); `XX.ans` holds one line per test case, `Alice` or `Bob`: the
 player who can force a win, which is the role a correct program must choose.

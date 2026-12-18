@@ -1,26 +1,13 @@
 \clearpage
-\hypertarget{probM}{}\section*{Problem M\hfill C2}
+\hypertarget{probM1}{}\section*{Problem M1\hfill C2}
 A word is a finite sequence of letters over an arbitrary alphabet.
 A square is a word of the form $uu$ with $u$ non-empty, and a word is square-free if no block of consecutive letters of it is a square.
 
 Let $w$ be a square-free word, let $c$ be a letter, and let $x=wc$ be the word $w$ followed by $c$; write $x=x_1x_2\cdots x_m$.
-For $1\le \ell\le m$ let
-\[
-  d(\ell)=\min\bigl\{\,d\ge 1 \;:\; d+\ell\le m \ \text{and}\ x_{m-d-\ell+i}=x_{m-\ell+i}\ \text{for } i=1,\ldots,\ell \,\bigr\},
-\]
-the distance from the suffix of $x$ of length $\ell$ back to the nearest earlier occurrence of the same $\ell$ letters
-($d(\ell)$ is undefined if the set is empty).
-\begin{enumerate}
-\item Prove that at most one suffix of $x$ is a square.
-\item Suppose that the suffix of $x$ of length $2p$ is a square. Prove that
-\[
-  d(\ell)=p \qquad\text{for every integer } \ell \text{ with } \frac{p}{2}\le \ell\le p .
-\]
-\item Deduce that $x$ is square-free if and only if, for every integer $k\ge 0$ with $2^k\le m$ for which $d(2^k)$ is defined and $2\,d(2^k)\le m$, the suffix of $x$ of length $2\,d(2^k)$ is not a square.
-\end{enumerate}
+Prove that at most one suffix of $x$ is a square.
 
 \medskip
-{\small Source: \href{https://qoj.ac/contest/4926/problem/25346}{Shenyang 2026 Problem M}; the spacing lemma used below is stated in the official tutorial, and statements (1)--(3), which are the correctness argument of an $O(n\log n)$ solution, were inferred by the Devin Harness.}
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25346}{Shenyang 2026 Problem M}; the spacing lemma used below is stated in the official tutorial; the statement, a step of the correctness argument of an $O(n\log n)$ solution, was inferred by the Devin Harness running ultra mode.}
 
 \subsection*{Solution}
 \textbf{Spacing lemma.}
@@ -40,7 +27,7 @@ and the block starts at position $j-2e+1=i-e+1\ge i-\ell+1\ge 1$.
 
 Note that every block of $x$ ending at a position at most $m-1$ is a block of $w$, hence is not a square.
 
-\textbf{(1)} Suppose that the suffixes of $x$ of lengths $2p$ and $2q$ are both squares, with $p<q$.
+Suppose that the suffixes of $x$ of lengths $2p$ and $2q$ are both squares, with $p<q$.
 Let $u$ be the suffix of $x$ of length $p$ and $v$ the suffix of length $q$, so that $x$ ends with $uu$ and with $vv$, and $u$ is a suffix of $v$.
 
 If $q\ge 2p$, then $uu$ is a suffix of $v$.
@@ -57,7 +44,30 @@ The distance between these occurrences satisfies
 \]
 so by the spacing lemma a square ends at position $m-p\le m-1$, inside $w$: a contradiction.
 
-\textbf{(2)} Let $p/2\le \ell\le p$ and let $s$ be the suffix of $x$ of length $\ell$.
+\clearpage
+\hypertarget{probM2}{}\section*{Problem M2\hfill C3}
+A word is a finite sequence of letters over an arbitrary alphabet.
+A square is a word of the form $uu$ with $u$ non-empty, and a word is square-free if no block of consecutive letters of it is a square.
+
+Let $w$ be a square-free word, let $c$ be a letter, and let $x=wc$ be the word $w$ followed by $c$; write $x=x_1x_2\cdots x_m$.
+For $1\le \ell\le m$ let
+\[
+  d(\ell)=\min\bigl\{\,d\ge 1 \;:\; d+\ell\le m \ \text{and}\ x_{m-d-\ell+i}=x_{m-\ell+i}\ \text{for } i=1,\ldots,\ell \,\bigr\},
+\]
+the distance from the suffix of $x$ of length $\ell$ back to the nearest earlier occurrence of the same $\ell$ letters
+Suppose that the suffix of $x$ of length $2p$ is a square. Prove that
+\[
+  d(\ell)=p \qquad\text{for every integer } \ell \text{ with } \frac{p}{2}\le \ell\le p .
+\]
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25346}{Shenyang 2026 Problem M}; inferred by the Devin Harness running ultra mode as the main step of the correctness argument of an $O(n\log n)$ solution.}
+
+\subsection*{Solution}
+We use two facts proved in Problem M1: at most one suffix of $x$ is a square, and the \emph{spacing lemma}: if the same $\ell$ letters occur in a word ending at positions $i$ and $j$ with $1\le j-i\le\ell$, then the block of length $2(j-i)$ ending at position $j$ is a square.
+Recall also that every block of $x$ ending at a position at most $m-1$ is a block of $w$, hence is not a square.
+
+Let $p/2\le \ell\le p$ and let $s$ be the suffix of $x$ of length $\ell$.
 Since $\ell\le p$, the word $s$ is a suffix of each half of the square suffix of length $2p$, so $s$ occurs ending at position $m-p$, and $p+\ell\le 2p\le m$.
 Hence $d(\ell)$ is defined and
 \[
@@ -66,7 +76,7 @@ Hence $d(\ell)$ is defined and
 Suppose that $d=d(\ell)<p$; then $s$ also occurs ending at position $m-d$.
 
 If $d\le \ell$, the spacing lemma applied to the occurrences ending at $m-d$ and at $m$ shows that the suffix of $x$ of length $2d$ is a square.
-Together with the suffix of length $2p\ne 2d$ this gives two square suffixes, contradicting (1).
+Together with the suffix of length $2p\ne 2d$ this gives two square suffixes, contradicting Problem M1.
 
 If $d>\ell$, consider the occurrences of $s$ ending at $m-p$ and at $m-d$.
 Their distance satisfies
@@ -77,7 +87,30 @@ where the last inequality is $p\le 2\ell$.
 By the spacing lemma a square ends at position $m-d\le m-1$, inside $w$: a contradiction.
 Therefore $d(\ell)=p$.
 
-\textbf{(3)} If $x$ is square-free, none of its suffixes is a square, so the condition holds.
+\textbf{Remark.}
+The range of $\ell$ cannot be extended below $p/2$: for $w=\texttt{cabacab}$ and $c=\texttt{a}$ the word $x=\texttt{cabacaba}$ has the square suffix $\texttt{caba}\,\texttt{caba}$ with $p=4$, while $d(1)=2$.
+The statements of Problems M1 and M2 were also checked by a program for all square-free words $w$ of length at most $45$ over three letters and of length at most $18$ over four letters, and every letter $c$.
+
+\clearpage
+\hypertarget{probM3}{}\section*{Problem M3\hfill C3}
+A word is a finite sequence of letters over an arbitrary alphabet.
+A square is a word of the form $uu$ with $u$ non-empty, and a word is square-free if no block of consecutive letters of it is a square.
+
+Let $w$ be a square-free word, let $c$ be a letter, and let $x=wc$ be the word $w$ followed by $c$; write $x=x_1x_2\cdots x_m$.
+For $1\le \ell\le m$ let
+\[
+  d(\ell)=\min\bigl\{\,d\ge 1 \;:\; d+\ell\le m \ \text{and}\ x_{m-d-\ell+i}=x_{m-\ell+i}\ \text{for } i=1,\ldots,\ell \,\bigr\},
+\]
+the distance from the suffix of $x$ of length $\ell$ back to the nearest earlier occurrence of the same $\ell$ letters
+Prove that $x$ is square-free if and only if, for every integer $k\ge 0$ with $2^k\le m$ for which $d(2^k)$ is defined and $2\,d(2^k)\le m$, the suffix of $x$ of length $2\,d(2^k)$ is not a square.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25346}{Shenyang 2026 Problem M}; the correctness statement of an $O(n\log n)$ solution, inferred by the Devin Harness running ultra mode.}
+
+\subsection*{Solution}
+We use the statement of Problem M2: if the suffix of $x$ of length $2p$ is a square, then $d(\ell)$ is defined and equals $p$ for every integer $\ell$ with $p/2\le\ell\le p$.
+
+If $x$ is square-free, none of its suffixes is a square, so the condition holds.
 
 Conversely, suppose that $x$ is not square-free.
 A square in $x$ cannot end at a position at most $m-1$, so it is a suffix of $x$; let its length be $2p$.
@@ -85,10 +118,9 @@ Let $k\ge 0$ be the integer with
 \[
   2^k\le p<2^{k+1} .
 \]
-Then $2^k\le p\le m$ and $p/2<2^k\le p$, so by (2) the value $d(2^k)$ is defined and equals $p$, and $2\,d(2^k)=2p\le m$.
+Then $2^k\le p\le m$ and $p/2<2^k\le p$, so by Problem M2 the value $d(2^k)$ is defined and equals $p$, and $2\,d(2^k)=2p\le m$.
 The suffix of $x$ of length $2\,d(2^k)$ is a square, so the condition fails.
 
-\textbf{Remarks.}
-The range of $\ell$ in (2) cannot be extended below $p/2$: for $w=\texttt{cabacab}$ and $c=\texttt{a}$ the word $x=\texttt{cabacaba}$ has the square suffix $\texttt{caba}\,\texttt{caba}$ with $p=4$, while $d(1)=2$.
-By (3), whether appending a letter to a square-free word of length $m-1$ keeps it square-free is decided by at most $\log_2 m+1$ comparisons of two blocks, one for each $k$.
-Statements (1) and (2) were also checked by a program for all square-free words $w$ of length at most $45$ over three letters and of length at most $18$ over four letters, and every letter $c$.
+
+\textbf{Remark.}
+Hence whether appending a letter to a square-free word of length $m-1$ keeps it square-free is decided by at most $\log_2 m+1$ comparisons of two blocks, one for each $k$.

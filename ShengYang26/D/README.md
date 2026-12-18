@@ -1,5 +1,7 @@
 # Problem D "Prefix Extrema": test data
 
+> The 16 tests of this problem are not committed. Generate them locally and run the solution on them with `bash ../run_all.sh D` (see `../README.md`); `checksums.sha256` records the expected files. Sentences below about "committed" tests date from before the data was removed from the repository.
+
 Limits: 1 second, 1024 MB. `T <= 10^5` queries `n a b k` with `1 <= n <= 10^9`, `1 <= a, b, k <= n`.
 The answer to each query is unique, so outputs are compared exactly (no checker).
 

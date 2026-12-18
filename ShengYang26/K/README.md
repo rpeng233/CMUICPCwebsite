@@ -1,5 +1,7 @@
 # Problem K (Lupus II): test data
 
+> The 58 tests of this problem are not committed. Generate them locally and run the solution on them with `bash ../run_all.sh K` (see `../README.md`); `checksums.sha256` records the expected files. Sentences below about "committed" tests date from before the data was removed from the repository.
+
 Limits: 5 s, 1024 MB. `1 <= n, q <= 2*10^5`, `1 <= m <= 60`, distinct `0 <= a_i < 2^m`, `1 <= l <= t <= r <= n`.
 The answer of every query is unique, so outputs are compared exactly (no checker).
 

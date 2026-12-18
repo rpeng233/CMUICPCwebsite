@@ -1,5 +1,7 @@
 # Problem L. Picky Editor I: test data
 
+> The 21 tests of this problem are not committed. Generate them locally and run the solution on them with `bash ../run_all.sh L` (see `../README.md`); `checksums.sha256` records the expected files. Sentences below about "committed" tests date from before the data was removed from the repository.
+
 Limits: 1 second (official statement; the QOJ / UCup mirror allows 2 s), 1024 MB.
 The answer is unique, so outputs are compared exactly (no checker).
 

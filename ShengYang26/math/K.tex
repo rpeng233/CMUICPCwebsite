@@ -1,5 +1,43 @@
 \clearpage
-\hypertarget{probK}{}\section*{Problem K\hfill C9}
+\hypertarget{probK1}{}\section*{Problem K1\hfill C3}
+Let $m\ge 1$ and let $\mathcal F$ be a family of $n\ge 2$ distinct subsets of $[m]=\{1,\dots,m\}$.
+For an ordering $p=(p_1,\dots,p_m)$ of $[m]$, list the members of $\mathcal F$ in the order $<_p$ defined by
+\[
+  X<_pY \iff p_i\in Y\setminus X \text{ for the smallest } i \text{ with } p_i\in (X\setminus Y)\cup(Y\setminus X),
+\]
+and let $\pi_p(j)$ be the member in position $j$ of this list ($1\le j\le n$).
+A subfamily $\mathcal S\subseteq\mathcal F$ is \emph{anchored} if the set of positions
+\[
+  I_p(\mathcal S)=\{\,j : \pi_p(j)\in\mathcal S\,\}
+\]
+is the same for all $m!$ orderings $p$.
+Two members are \emph{incomparable} if neither contains the other; the \emph{incomparability graph} of $\mathcal F$ has the members as vertices and the incomparable pairs as edges.
+Prove that every connected component of the incomparability graph occupies the same set of consecutive positions under every ordering, and a subfamily $\mathcal S$ is anchored in $\mathcal F$ if and only if, for every component $\mathcal C$, the subfamily $\mathcal S\cap\mathcal C$ is anchored in the family $\mathcal C$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25344}{Shenyang 2026 Problem K}; the first step of the ``key observation'' of the problem committee's \href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial slides}; the proof was written out by the Devin Harness running ultra mode.}
+
+\subsection*{Solution}
+If $X\subsetneq Y$ then $X<_pY$ for every $p$, because every bit in which they differ belongs to $Y$.
+
+Let $\mathcal C\ne\mathcal D$ be components, $X\in\mathcal C$, $Y\in\mathcal D$; they are comparable, say $X\subsetneq Y$.
+If $X'\in\mathcal C$ is incomparable to $X$, then $X'$ is comparable to $Y$, and $Y\subsetneq X'$ would give $X\subsetneq X'$; hence $X'\subsetneq Y$.
+As $\mathcal C$ is connected, every member of $\mathcal C$ is a proper subset of $Y$.
+In the same way, if $Y'\in\mathcal D$ is incomparable to $Y$ and $X''\in\mathcal C$, then $Y'\subsetneq X''$ would give $Y'\subsetneq X''\subsetneq Y$; hence $X''\subsetneq Y'$, and by connectivity of $\mathcal D$ every member of $\mathcal C$ is a proper subset of every member of $\mathcal D$.
+Write $\mathcal C\prec\mathcal D$ for this.
+For any two distinct components one of $\mathcal C\prec\mathcal D$, $\mathcal D\prec\mathcal C$ holds, and $\prec$ is transitive, so the components can be numbered
+\[
+  \mathcal C_1\prec\mathcal C_2\prec\dots\prec\mathcal C_r .
+\]
+Under every ordering, all members of $\mathcal C_s$ precede all members of $\mathcal C_{s+1}$, so $\mathcal C_s$ occupies exactly the positions
+\[
+  |\mathcal C_1|+\dots+|\mathcal C_{s-1}|+1,\ \dots,\ |\mathcal C_1|+\dots+|\mathcal C_{s}| ,
+\]
+in the order that $<_p$ induces on $\mathcal C_s$.
+Hence $I_p(\mathcal S)$ is the union over $s$ of the sets $I_p(\mathcal S\cap\mathcal C_s)$ computed inside the family $\mathcal C_s$ and shifted by $|\mathcal C_1|+\dots+|\mathcal C_{s-1}|$; it is independent of $p$ if and only if each of them is.
+
+\clearpage
+\hypertarget{probK2}{}\section*{Problem K2\hfill C9}
 Let $m\ge 1$ and let $\mathcal F$ be a family of $n\ge 2$ distinct subsets of $[m]=\{1,\dots,m\}$.
 For an ordering $p=(p_1,\dots,p_m)$ of $[m]$, list the members of $\mathcal F$ in the order $<_p$ defined by
 \[
@@ -16,16 +54,12 @@ The $k$-th \emph{layer} is
 \[
   \mathcal F_k=\{\,X\in\mathcal F : |X|=k\,\},\qquad 0\le k\le m .
 \]
-Prove that:
-\begin{enumerate}
-\item every connected component of the incomparability graph occupies the same set of consecutive positions under every ordering, and a subfamily $\mathcal S$ is anchored in $\mathcal F$ if and only if, for every component $\mathcal C$, the subfamily $\mathcal S\cap\mathcal C$ is anchored in the family $\mathcal C$;
-\item if the incomparability graph of $\mathcal F$ is connected, no element of $[m]$ lies in all members or in no member, and no two elements of $[m]$ lie in exactly the same members, then:
-if
+Suppose that the incomparability graph of $\mathcal F$ is connected, no element of $[m]$ lies in all members or in no member, and no two elements of $[m]$ lie in exactly the same members.
+Prove that if
 \[
   |\mathcal F_k|\in\Bigl\{0,\tbinom mk\Bigr\}\qquad\text{for every } k,
 \]
 the minimal nonempty anchored subfamilies are exactly the nonempty layers; otherwise $\mathcal F$ is the only nonempty anchored subfamily.
-\end{enumerate}
 
 \medskip
 {\small Source: \href{https://qoj.ac/contest/4926/problem/25344}{Shenyang 2026 Problem K}; the statement is the ``key observation'' of the problem committee's \href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial slides}, which also outline the proof; the details of the proof below were filled in by the Devin Harness running ultra mode.}
@@ -40,28 +74,13 @@ A subfamily $\mathcal S$ is anchored if and only if $\pi_p^{-1}(\mathcal S)=\pi_
 So the anchored subfamilies are the unions of orbits of $G$; they are closed under union, intersection and complement, and the minimal nonempty ones, called \emph{atoms}, are the orbits and partition $\mathcal F$.
 In particular, if $\pi_p(j)=X$ and $\pi_q(j)=Y$ for some $p,q,j$, then $X$ and $Y$ lie in the same atom.
 
-\textbf{Part (1).}
-Let $\mathcal C\ne\mathcal D$ be components, $X\in\mathcal C$, $Y\in\mathcal D$; they are comparable, say $X\subsetneq Y$.
-If $X'\in\mathcal C$ is incomparable to $X$, then $X'$ is comparable to $Y$, and $Y\subsetneq X'$ would give $X\subsetneq X'$; hence $X'\subsetneq Y$.
-As $\mathcal C$ is connected, every member of $\mathcal C$ is a proper subset of $Y$.
-In the same way, if $Y'\in\mathcal D$ is incomparable to $Y$ and $X''\in\mathcal C$, then $Y'\subsetneq X''$ would give $Y'\subsetneq X''\subsetneq Y$; hence $X''\subsetneq Y'$, and by connectivity of $\mathcal D$ every member of $\mathcal C$ is a proper subset of every member of $\mathcal D$.
-Write $\mathcal C\prec\mathcal D$ for this.
-For any two distinct components one of $\mathcal C\prec\mathcal D$, $\mathcal D\prec\mathcal C$ holds, and $\prec$ is transitive, so the components can be numbered
-\[
-  \mathcal C_1\prec\mathcal C_2\prec\dots\prec\mathcal C_r .
-\]
-Under every ordering, all members of $\mathcal C_s$ precede all members of $\mathcal C_{s+1}$, so $\mathcal C_s$ occupies exactly the positions
-\[
-  |\mathcal C_1|+\dots+|\mathcal C_{s-1}|+1,\ \dots,\ |\mathcal C_1|+\dots+|\mathcal C_{s}| ,
-\]
-in the order that $<_p$ induces on $\mathcal C_s$.
-Hence $I_p(\mathcal S)$ is the union over $s$ of the sets $I_p(\mathcal S\cap\mathcal C_s)$ computed inside the family $\mathcal C_s$ and shifted by $|\mathcal C_1|+\dots+|\mathcal C_{s-1}|$; it is independent of $p$ if and only if each of them is. This proves (1).
+\textbf{Two facts from Problem K1.}
+For two components $\mathcal C\ne\mathcal D$ of an incomparability graph write $\mathcal C\prec\mathcal D$ if every member of $\mathcal C$ is a proper subset of every member of $\mathcal D$.
+The solution of Problem K1 proves the following, for any family of distinct sets.
 
-We record the lemma just proved for later use.
+\textbf{Lemma 0.} \emph{The components of the incomparability graph are linearly ordered by $\prec$; consequently every component occupies the same set of consecutive positions under every ordering, in the order that $<_p$ induces on it.}
 
-\textbf{Lemma 0.} \emph{In any family of distinct sets, the components of the incomparability graph are linearly ordered by $\prec$.}
-
-\textbf{The easy half of (2).}
+\textbf{The easy half.}
 For a permutation $\tau$ of $[m]$ write $\tau(X)=\{\tau(i):i\in X\}$ and $\tau p=(\tau(p_1),\dots,\tau(p_m))$.
 From the definition,
 \[
@@ -75,8 +94,8 @@ Suppose every layer is empty or complete. Then $\tau(\mathcal F)=\mathcal F$ for
 If $X=Z\cup\{a\}$ and $Y=Z\cup\{b\}$ are members of the same size, $\tau$ the transposition of $a$ and $b$, and $X=\pi_p(j)$, then $\pi_{\tau p}(j)=\tau(X)=Y$ by (1), so $X$ and $Y$ lie in the same atom.
 Any two $k$-subsets of $[m]$ are joined by a chain of $k$-subsets in which consecutive ones differ by exchanging one element, and all of them are members; so a nonempty layer lies in one atom. Hence the atoms are the nonempty layers.
 
-\textbf{The hard half of (2): plan.}
-From now on $\mathcal F$ satisfies the three hypotheses of (2):
+\textbf{The hard half: plan.}
+From now on $\mathcal F$ satisfies the three hypotheses of the statement:
 \begin{enumerate}[label=(H\arabic*)]
 \item the incomparability graph of $\mathcal F$ is connected;
 \item no bit lies in all members or in none;
@@ -144,7 +163,7 @@ In the second case suppose $i\in Y\setminus X$; with $(a,b)=(j,i)$, $\mathcal X=
 \emph{Every atom $\mathcal B$ of $\mathcal F$ has a connected incomparability graph, no bit lies in all or in none of its members, and no two bits lie in exactly the same members of $\mathcal B$.}
 
 \emph{Proof.}
-\emph{Connectivity.} Let $\mathcal B'$ be a component of the incomparability graph of the family $\mathcal B$. By part (1) applied to $\mathcal B$, the ranks of the members of $\mathcal B'$ inside $\mathcal B$ are the same under every ordering; the positions of $\mathcal B$ in $\mathcal F$ are also the same. So $\mathcal B'$ is anchored in $\mathcal F$, and $\mathcal B'=\mathcal B$ by minimality.
+\emph{Connectivity.} Let $\mathcal B'$ be a component of the incomparability graph of the family $\mathcal B$. By Problem K1 applied to $\mathcal B$, the ranks of the members of $\mathcal B'$ inside $\mathcal B$ are the same under every ordering; the positions of $\mathcal B$ in $\mathcal F$ are also the same. So $\mathcal B'$ is anchored in $\mathcal F$, and $\mathcal B'=\mathcal B$ by minimality.
 
 \emph{No constant bit.} Let $J_0$ be the set of bits lying in no member of $\mathcal B$, $J_1$ the set of bits lying in all of them, and
 \[
@@ -291,13 +310,13 @@ If $X\in\mathcal Q$ and $Y\in\mathcal P$ then $X\subseteq Y$, because $X\cap D_0
 A member $Z$ outside $\mathcal P\cup\mathcal Q$ satisfies $Z=D_1$, so $X\subseteq Z\subseteq Y$ for all $X\in\mathcal Q$, $Y\in\mathcal P$.
 So no member of $\mathcal P$ is incomparable to a member outside $\mathcal P$, contradicting (H1). \hfill$\square$
 
-\textbf{End of the proof of (2).}
+\textbf{End of the proof.}
 By Lemma 8 the set of permutations $\tau$ of $[m]$ with $\tau(\mathcal F)=\mathcal F$, which is a group, contains the transposition of every crossing pair.
 If $a=a_0,a_1,\dots,a_s=b$ is a path in the crossing graph, the transposition of $a$ and $b$ is obtained from the transposition of $a_0,a_1$ by conjugating successively with the transpositions of $a_1,a_2$, \dots, $a_{s-1},a_s$; by Lemma 9 the group contains all transpositions, hence all permutations of $[m]$.
 So $\mathcal F$ contains, with each member, all subsets of $[m]$ of the same size: every layer is empty or complete.
 Thus, if some layer is neither empty nor complete, $\mathcal F$ has only one atom, namely $\mathcal F$; and if every layer is empty or complete, the atoms are the nonempty layers by the easy half. \hfill$\square$
 
 \textbf{Remark (the general case).}
-For an arbitrary family, part (1) reduces the anchored subfamilies to those of a single component $\mathcal C$.
+For an arbitrary family, Problem K1 reduces the anchored subfamilies to those of a single component $\mathcal C$.
 Deleting from $[m]$ a bit that is constant on $\mathcal C$, or one of two bits lying in the same members of $\mathcal C$, changes neither the incomparability graph nor the set of orders $<_p$ on $\mathcal C$ (the deleted bit never decides a comparison that the kept bits leave undecided), so the anchored subfamilies are unchanged; after all such deletions (H1)--(H3) hold, provided $|\mathcal C|\ge 2$, and part (2) applies with $m$ replaced by the number of remaining bits.
-The statement of (2) was also checked by program from the definition: for all $15367$ families with $m\le 4$ satisfying the hypotheses, and for random families with $m=5,6$.
+The statement was also checked by program from the definition: for all $15367$ families with $m\le 4$ satisfying the hypotheses, and for random families with $m=5,6$.

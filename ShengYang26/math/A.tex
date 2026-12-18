@@ -1,5 +1,5 @@
 \clearpage
-\hypertarget{probA}{}\section*{Problem A\hfill N2}
+\hypertarget{probA1}{}\section*{Problem A1\hfill N1}
 Let $n\ge 2$ be an integer and let
 \[
 1=d_1<d_2<\cdots<d_{\tau(n)}=n
@@ -8,29 +8,19 @@ be its positive divisors; the \emph{label} of $d_i$ is $i$.
 A positive integer $m$ is called \emph{progressive for $n$} if the labels of the divisors of $n$ that divide $m$,
 listed in increasing order, form an arithmetic progression
 (a list of one or two labels always counts as an arithmetic progression).
-\begin{enumerate}
-\item Prove that the number of integers $m$ with $1\le m\le n$ that are progressive for $n$ equals
+Prove that the number of integers $m$ with $1\le m\le n$ that are progressive for $n$ equals
 \[
 \sum_{\substack{g\mid n\\ g\text{ progressive for }n}}\varphi\!\left(\frac{n}{g}\right),
 \]
 where $\varphi$ is Euler's totient function.
-\item Find all $n\ge 2$ such that every integer $m$ with $1\le m\le n$ is progressive for $n$.
-\end{enumerate}
 
 \medskip
 {\small Source: \href{https://qoj.ac/contest/4926/problem/25334}{Shenyang 2026 Problem A};
-part (1) is the reduction in the problem setters'
-\href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial},
-part (2) is a question about the same notion inferred by the Devin Harness running ultra mode.}
+this is the reduction in the problem setters'
+\href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{tutorial}.}
 
 \subsection*{Solution}
-\textbf{Answer to (2).} Exactly the integers
-\[
-n=p^{a}\quad\text{and}\quad n=q\,p^{a},
-\]
-where $q<p$ are primes and $a\ge 1$.
-
-\textbf{(1)} A divisor $d$ of $n$ divides $m$ if and only if $d$ divides $\gcd(n,m)$.
+A divisor $d$ of $n$ divides $m$ if and only if $d$ divides $\gcd(n,m)$.
 Hence the divisors of $n$ that divide $m$ are exactly the divisors of
 \[
 g=\gcd(n,m),
@@ -43,11 +33,33 @@ For a fixed divisor $g$ of $n$, the integers $m\in[1,n]$ with $\gcd(n,m)=g$ are 
 and there are $\varphi(n/g)$ of them.
 Summing over the divisors $g$ that are progressive for $n$ gives the formula.
 
-\textbf{(2)} By the identity
+\clearpage
+\hypertarget{probA2}{}\section*{Problem A2\hfill N2}
+Let $n\ge 2$ be an integer and let
 \[
-\sum_{g\mid n}\varphi\!\left(\frac{n}{g}\right)=n
+1=d_1<d_2<\cdots<d_{\tau(n)}=n
 \]
-and part (1), since every term is positive, every $m\in[1,n]$ is progressive for $n$ if and only if
+be its positive divisors; the \emph{label} of $d_i$ is $i$.
+A positive integer $m$ is called \emph{progressive for $n$} if the labels of the divisors of $n$ that divide $m$,
+listed in increasing order, form an arithmetic progression
+(a list of one or two labels always counts as an arithmetic progression).
+Find all $n\ge 2$ such that every integer $m$ with $1\le m\le n$ is progressive for $n$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25334}{Shenyang 2026 Problem A};
+a question about the notion of the original problem, inferred by the Devin Harness running ultra mode.}
+
+\subsection*{Solution}
+\textbf{Answer.} Exactly the integers
+\[
+n=p^{a}\quad\text{and}\quad n=q\,p^{a},
+\]
+where $q<p$ are primes and $a\ge 1$.
+
+A divisor $d$ of $n$ divides $m$ if and only if $d$ divides $g=\gcd(n,m)$, which is itself a divisor of $n$.
+Hence the divisors of $n$ that divide $m$ are exactly the divisors of $g$, and $m$ is progressive for $n$ if and only if $g$ is.
+Every divisor $g$ of $n$ is itself an integer in $[1,n]$ with $\gcd(n,g)=g$.
+So every $m\in[1,n]$ is progressive for $n$ if and only if
 every divisor $g$ of $n$ is progressive for $n$.
 For a divisor $g$ of $n$ the labels in question are those of the divisors of $g$.
 A divisor $g$ with at most two divisors ($g=1$ or $g$ prime) is always progressive, and so is $g=n$,

@@ -1,5 +1,7 @@
 # Problem J "Lupus I" — test data
 
+> The 34 tests of this problem are not committed. Generate them locally and run the solution on them with `bash ../run_all.sh J` (see `../README.md`); `checksums.sha256` records the expected files. Sentences below about "committed" tests date from before the data was removed from the repository.
+
 Solution: `../J.cpp` (C++17). A value is anchored in a range iff every other value of the
 range is a submask or a supermask of it. For every `i` a plain scan finds the nearest
 incomparable value on each side (at most `2*m*(n-1)` comparisons in total, because the

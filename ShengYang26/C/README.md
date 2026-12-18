@@ -1,5 +1,7 @@
 # Problem C. To Cache, or Not to Cache — test data
 
+> The 26 tests of this problem are not committed. Generate them locally and run the solution on them with `bash ../run_all.sh C` (see `../README.md`); `checksums.sha256` records the expected files. Sentences below about "committed" tests date from before the data was removed from the repository.
+
 Limits: 1.5 s, 1024 MB. One answer per test case, so outputs are compared exactly (no checker).
 
 ## Files

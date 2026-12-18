@@ -1,5 +1,7 @@
 # Problem H. Perfect Puzzle: test data
 
+> The 156 tests of this problem are not committed. Generate them locally and run the solution on them with `bash ../run_all.sh H` (see `../README.md`); `checksums.sha256` records the expected files. Sentences below about "committed" tests date from before the data was removed from the repository.
+
 Limits: 1 second, 1024 MB, `2 <= n <= 9`.
 Any valid colouring is accepted, so the `.ans` files (the output of `../H.cpp`) are only one valid answer each and outputs must be judged with the checker.
 

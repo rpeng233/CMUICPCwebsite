@@ -1,5 +1,7 @@
 # Problem M. Picky Editor II — test data
 
+> The 49 tests of this problem are not committed. Generate them locally and run the solution on them with `bash ../run_all.sh M` (see `../README.md`); `checksums.sha256` records the expected files. Sentences below about "committed" tests date from before the data was removed from the repository.
+
 Limits: 2 seconds, 1024 MB. The answer is unique, so outputs are compared exactly (no checker).
 
 ## Files

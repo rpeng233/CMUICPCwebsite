@@ -1,5 +1,7 @@
 # Problem B "Oddly Covered" — test data
 
+> The 62 tests of this problem are not committed. Generate them locally and run the solution on them with `bash ../run_all.sh B` (see `../README.md`); `checksums.sha256` records the expected files. Sentences below about "committed" tests date from before the data was removed from the repository.
+
 Limits: 2 seconds, 1024 MB, `2 <= n <= 5*10^5`.
 Several outputs are accepted, so outputs are judged by `checker.cpp`.
 
