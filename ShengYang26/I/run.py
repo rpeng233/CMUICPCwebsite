@@ -20,13 +20,13 @@ def play(sol, inter, tin, tans, strat, seed, log=None, timeout=60):
     pi = subprocess.Popen(a, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     ps = subprocess.Popen([sol], stdin=pi.stdout, stdout=pi.stdin)
     pi.stdout.close(); pi.stdin.close()
+    pi.stdout = pi.stdin = None
     try:
-        err = pi.stderr.read().decode()
-        pi.wait(timeout=timeout)
-        _, status, ru = os.wait4(ps.pid, 0)
+        err = pi.communicate(timeout=timeout)[1].decode()
     except subprocess.TimeoutExpired:
-        pi.kill(); ps.kill()
+        pi.kill(); ps.kill(); pi.communicate(); ps.wait()
         return False, "timeout", time.time() - t0, 0.0
+    _, status, ru = os.wait4(ps.pid, 0)
     return pi.returncode == 0 and status == 0, err.strip(), time.time() - t0, ru.ru_utime + ru.ru_stime
 
 
