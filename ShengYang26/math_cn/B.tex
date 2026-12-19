@@ -1,0 +1,157 @@
+\clearpage
+\hypertarget{probB}{}\section*{B 题\hfill C5}
+一个图的\textbf{独立集}是指它的一个顶点集合（可以为空），其中任意两个顶点都不相邻。
+如果一个图的独立集的个数是奇数，就称这个图是\textbf{奇的}。
+设 $T$ 是一棵至少有两个顶点的树。
+$T$ 的一个\textbf{覆盖}是指由 $T$ 的若干个顶点集合组成的一族集合，满足
+\begin{enumerate}
+\item 这一族中的每个集合都导出 $T$ 的一个连通的奇子图，并且
+\item 对于 $T$ 的每条边，这一族中都有某个集合同时包含它的两个端点。
+\end{enumerate}
+证明：$T$ 有一个至多由两个集合组成的覆盖。
+由此推出，$T$ 的覆盖所含集合个数的最小值是
+\[
+  \begin{cases}
+    1, & \text{若 $T$ 是奇的},\\
+    2, & \text{其他情形}.
+  \end{cases}
+\]
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25335}{2026 沈阳站 B 题}；两个集合的上界与构造见出题组的\href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{题解幻灯片}，证明在这里完整写出。}
+
+\subsection*{解答}
+\textbf{类型。}
+设 $R$ 是一棵有根树，对 $R$ 的顶点 $u$，记 $R_u$ 为由 $u$ 及其所有后代组成的 $R$ 的子树。
+定义 $u$ 在 $R$ 中的\textbf{类型}为数对
+\[
+  \bigl(a(u),\,b(u)\bigr)\in\{0,1\}^2,
+\]
+其中
+\begin{align*}
+  a(u) &\equiv \#\{\text{$R_u$ 的不含 $u$ 的独立集}\} \pmod 2,\\
+  b(u) &\equiv \#\{\text{$R_u$ 的含 $u$ 的独立集}\} \pmod 2.
+\end{align*}
+$R_u$ 的一个不含 $u$ 的独立集，是 $u$ 的各个儿子 $v$ 的子树 $R_v$ 的任意独立集的并；
+含 $u$ 的独立集则是 $\{u\}$ 再并上各个 $R_v$ 的不含相应儿子的独立集。
+因此，乘积取遍 $u$ 的所有儿子 $v$，有
+\[
+  a(u)\equiv\prod_{v}\bigl(a(v)+b(v)\bigr),\qquad
+  b(u)\equiv\prod_{v}a(v)\pmod 2 .
+\]
+特别地，没有儿子的顶点的类型是 $(1,1)$。
+假设 $u$ 的每个儿子的类型都是下面三种之一：
+\[
+  (1,0),\qquad (0,1),\qquad (1,1),
+\]
+我们称它们为\textbf{可容许}类型。
+此时上面两个同余式说的是：
+\begin{align*}
+  a(u)=1 &\iff \text{$u$ 没有类型为 $(1,1)$ 的儿子},\\
+  b(u)=1 &\iff \text{$u$ 没有类型为 $(0,1)$ 的儿子}.
+\end{align*}
+类型为 $(1,0)$ 的儿子对两个条件都没有影响：把这样的儿子连同它的子树一起删去，不改变 $u$ 的类型。
+最后，设 $r$ 是根，则
+\[
+  R \text{ 是奇的}\iff a(r)+b(r)\equiv 1\iff \text{$r$ 的类型是 $(1,0)$ 或 $(0,1)$}.
+\]
+
+\textbf{归约。}
+只含一个集合的覆盖，其集合必须是全体顶点的集合，因为树是连通的，并且每个顶点都在某条边上；所以只含一个集合的覆盖存在，当且仅当 $T$ 是奇的。
+剩下要证明：至多含两个集合的覆盖总是存在。
+如果 $T$ 有两个顶点，它有 $3$ 个独立集，是奇的。
+以下假设 $T$ 至少有三个顶点。
+记 $\mathrm{Leaves}$ 为度数为 $1$ 的顶点的集合，$\mathrm{Inner}$ 为其余所有顶点的集合。
+那么 $\mathrm{Inner}$ 非空，它导出一个连通子图（从树中删去度数为 $1$ 的顶点，剩下的仍是树），并且每个叶子都与 $\mathrm{Inner}$ 中的一个顶点相邻（两个相邻的叶子会构成一个只有两个顶点的连通分支）。
+于是
+\[
+  \text{对每个 } X\subseteq \mathrm{Leaves},\ \mathrm{Inner}\cup X \text{ 导出 $T$ 的一个连通子图}.
+\]
+取定一个叶子 $r$，以 $r$ 为根把 $T$ 看成有根树，设 $c\in\mathrm{Inner}$ 是 $r$ 的邻点。
+对 $u\in\mathrm{Inner}$，记 $\mathrm{Leaves}(u)$ 为 $T$ 的落在 $T_u$ 中的叶子的集合；它不含 $r$，并且 $\mathrm{Inner}$ 的每个顶点至少有一个儿子。
+
+\textbf{引理。}
+对每个 $u\in\mathrm{Inner}$，存在一个划分
+\[
+  \mathrm{Leaves}(u)=A_u\sqcup B_u
+\]
+使得 $u$ 在树 $T_u-B_u$ 中的类型与 $u$ 在树 $T_u-A_u$ 中的类型（两棵树都以 $u$ 为根）是两个\textbf{不同的}可容许类型。
+
+\textbf{证明。}
+对 $T_u$ 的顶点数归纳。
+对 $u$ 的每个儿子 $w$，我们指定由两个不同的可容许类型组成的一个无序对：
+\begin{itemize}[label=$\bullet$]
+\item 若 $w\in\mathrm{Inner}$，取归纳假设对某个划分 $\mathrm{Leaves}(w)=A_w\sqcup B_w$ 给出的 $w$ 的两个类型；
+\item 若 $w$ 是叶子，取无序对 $\{(1,1),(1,0)\}$。
+\end{itemize}
+每个无序对是下面三者之一：
+\[
+  \{(0,1),(1,0)\},\qquad \{(0,1),(1,1)\},\qquad \{(1,0),(1,1)\}.
+\]
+按下面的规则把每个无序对排成有序对 $(p_w,q_w)$：
+\[
+  (p_w,q_w)=
+  \begin{cases}
+    \bigl((0,1),\ \text{另一个类型}\bigr), & \text{若该无序对含有 $(0,1)$},\\
+    \bigl((1,0),\,(1,1)\bigr), & \text{其他情形}.
+  \end{cases}
+\]
+现在定义 $A_u$ 与 $B_u$。
+对儿子 $w\in\mathrm{Inner}$，必要时交换 $A_w$ 与 $B_w$ 的名字，使得 $w$ 在 $T_w-B_w$ 中的类型是 $p_w$，在 $T_w-A_w$ 中的类型是 $q_w$；把 $A_w$ 放入 $A_u$，把 $B_w$ 放入 $B_u$。
+对是叶子的儿子 $w$，若 $p_w=(1,1)$ 就把 $w$ 放入 $A_u$，若 $q_w=(1,1)$ 就把 $w$ 放入 $B_u$。
+这样得到 $\mathrm{Leaves}(u)$ 的一个划分。
+
+在树 $T_u-B_u$ 中，$u$ 的儿子是：属于 $\mathrm{Inner}$ 的儿子 $w$，其子树为 $T_w-B_w$，类型为 $p_w$；以及属于 $A_u$ 的叶子儿子，其类型为 $(1,1)=p_w$。
+属于 $B_u$ 的叶子儿子不在这棵树中，而它们的 $p_w=(1,0)$；由关于类型为 $(1,0)$ 的儿子的说明，$u$ 在 $T_u-B_u$ 中的类型就是由全体 $p_w$ 算出的类型。
+同理，$u$ 在 $T_u-A_u$ 中的类型就是由全体 $q_w$ 算出的类型。
+由排序规则，没有 $p_w$ 等于 $(1,1)$，也没有 $q_w$ 等于 $(0,1)$，所以这两个类型是
+\[
+  \text{在 } T_u-B_u \text{ 中为 } (1,\beta),\qquad \text{在 } T_u-A_u \text{ 中为 } (\alpha,1),
+\]
+其中
+\begin{align*}
+  \beta=1 &\iff \text{没有无序对含有 $(0,1)$},\\
+  \alpha=1 &\iff \text{没有 $q_w$ 等于 $(1,1)$}.
+\end{align*}
+两个类型都是可容许的。
+假如它们相等，则都等于 $(1,1)$，于是 $\beta=1$：每个无序对都是 $\{(1,0),(1,1)\}$，从而对每个儿子 $w$ 都有 $q_w=(1,1)$。
+由于 $u$ 至少有一个儿子，这给出 $\alpha=0$，矛盾。
+所以这两个类型不同。 \hfill$\square$
+
+\textbf{覆盖。}
+对 $c$ 应用引理。
+由于 $T_c=T-r$，我们得到一个划分
+\[
+  \mathrm{Leaves}\setminus\{r\}=A_c\sqcup B_c
+\]
+使得 $c$ 在 $\mathrm{Inner}\cup A_c$ 导出的树中的类型为 $p$，在 $\mathrm{Inner}\cup B_c$ 导出的树中的类型为 $q$，其中 $p\ne q$ 都是可容许类型。
+定义
+\[
+  S_1=
+  \begin{cases}
+    \mathrm{Inner}\cup A_c, & \text{若 } p=(1,0),\\
+    \mathrm{Inner}\cup A_c\cup\{r\}, & \text{其他情形},
+  \end{cases}
+  \qquad
+  S_2=
+  \begin{cases}
+    \mathrm{Inner}\cup B_c, & \text{若 } q=(1,0),\\
+    \mathrm{Inner}\cup B_c\cup\{r\}, & \text{其他情形}.
+  \end{cases}
+\]
+两个集合都导出连通子图。
+$S_1$ 导出的子图是奇的：
+若 $p=(1,0)$，它是一棵树，其根 $c$ 的类型为 $(1,0)$；
+否则它是一棵以 $r$ 为根的树，$r$ 的唯一儿子 $c$ 的类型为 $(0,1)$ 或 $(1,1)$，由递推式得 $r$ 的类型为
+\[
+  \text{若 } p=(0,1) \text{ 则为 } (1,0),\qquad \text{若 } p=(1,1) \text{ 则为 } (0,1).
+\]
+对 $S_2$ 与 $q$ 同样成立。
+每条边都被覆盖：
+$\mathrm{Inner}$ 的两个顶点之间的边同时在两个集合中；
+$r$ 以外的叶子所在的边在包含这个叶子的那个集合中，因为它的另一个端点属于 $\mathrm{Inner}$；
+又因为 $p\ne q$，$p,q$ 中至多有一个等于 $(1,0)$，所以 $r$ 属于 $S_1$ 或 $S_2$，这就覆盖了边 $rc$。
+因此 $\{S_1,S_2\}$ 是一个覆盖，再结合上面的归约，就证明了最小值的公式。
+
+\textbf{注。}
+两个值都会出现：三个顶点的路有 $5$ 个独立集，四个顶点的路有 $8$ 个独立集。
