@@ -1,0 +1,113 @@
+\clearpage
+\hypertarget{algoG}{}
+\section*{Problem G\hfill{\normalsize Computational geometry, halfplane intersection\quad Hard}}
+Given $n$ distinct points $P_1,\ldots,P_n$ of the plane with integer coordinates, no three collinear.
+A permutation $p$ of $1,\ldots,n$ defines the oriented closed polygonal curve
+$\mathcal{C}_p=P_{p_1}P_{p_2}\cdots P_{p_n}P_{p_1}$, which may cross itself.
+For a point $Q$ not on $\mathcal{C}_p$, the winding number is
+\[
+  w_p(Q)=\frac{1}{2\pi}\sum_{i=1}^{n}\alpha_i ,
+\]
+where $\alpha_i\in(-\pi,\pi)$ is the signed angle from $\overrightarrow{QP_{p_i}}$ to
+$\overrightarrow{QP_{p_{i+1}}}$ (counterclockwise positive, $p_{n+1}=p_1$).
+Find the maximum of $w_p(Q)$ over all permutations $p$ and all points $Q$ not on $\mathcal{C}_p$.
+There are $T$ independent test cases.
+
+Bounds: $3\le n\le 2000$, the sum of $n$ over the test cases is at most $2000$, $T\le 100$,
+coordinates are integers of absolute value at most $10^4$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25340}{Shenyang 2026 Problem G: Winding Number}. Time limit 3 s, memory limit 1024 MB. Target complexity: $O(n^2\log n)$.}
+
+\subsection*{Solution outline}
+\textbf{Fix the point first.}
+The two choices are swapped: for a fixed $Q$, find the best permutation, and then find the best $Q$.
+Call a line through two of the given points a \emph{pair line}.
+The winding number does not change when $Q$ moves a little without touching the curve, so only points $Q$
+on no pair line need to be considered.
+For such a $Q$ only the directions of the rays $QP_i$ matter: they are $n$ points of a circle, no two
+equal and no two opposite, and $w_p(Q)$ is the number of turns of the closed tour $p$ on that circle.
+
+\textbf{Depth of a point.}
+Let the depth of $Q$ be
+\[
+  \mathrm{depth}(Q)=\min\ \#\{\text{given points in an open halfplane whose boundary passes through } Q\}.
+\]
+Then
+\[
+  \max_p w_p(Q)=\mathrm{depth}(Q).
+\]
+Upper bound: for a halfplane attaining the minimum, each full turn has to enter that halfplane once, and
+each of its points is entered once.
+Construction: sort the points by angle around $Q$ and jump $\mathrm{depth}(Q)$ positions ahead each time
+(with a correction when $\gcd(n,\mathrm{depth}(Q))>1$); each jump is shorter than a half turn.
+The full proof is Problem G of \texttt{probs\_math\_en}.
+The answer is therefore the largest depth of a point of the plane lying on no pair line.
+Two disjoint open halfplanes through $Q$ give
+\[
+  \mathrm{depth}(Q)\le\left\lfloor\frac{n-1}{2}\right\rfloor ,
+\]
+and a point inside the triangle of three given points and on no pair line has depth at least $1$, so the
+answer lies between $1$ and $\lfloor (n-1)/2\rfloor$.
+
+\textbf{From depth to halfplanes.}
+Fix $k\ge 1$.
+Call a closed halfplane \emph{heavy} if its boundary is a pair line and it contains at least $n-k+1$ given
+points, the two on the boundary included.
+For $Q$ on no pair line,
+\[
+  \mathrm{depth}(Q)\ge k\iff Q\text{ lies in every heavy halfplane}.
+\]
+If $Q$ is outside a heavy halfplane, the parallel line through $Q$ bounds an open halfplane, on the far
+side, with at most $k-1$ points.
+Conversely, if an open halfplane through $Q$ has at most $k-1$ points, the remaining set $S$ has at least
+$n-k+1\ge 2$ points and $Q$ is outside its convex hull; some edge (or the segment, if $|S|=2$) of the hull
+has $Q$ strictly on its outer side, and the closed inner side of that edge is a heavy halfplane not
+containing $Q$.
+
+\textbf{Decision problem.}
+The heavy halfplanes are finitely many, and the points on pair lines have area zero.
+Hence some point has depth at least $k$ if and only if the intersection of the heavy halfplanes for $k$
+has positive area.
+The family of heavy halfplanes grows with $k$, so this is monotone and the answer is found by binary
+search on $k$.
+
+\textbf{Counting the points beside every pair line.}
+For every $i$, sort the other points by angle around $P_i$.
+The points strictly to the left of the ray $P_iP_j$ are the ones following $P_j$ in this cyclic order at
+an angle less than $\pi$; as $j$ advances in the order, the end of this range only advances, so two
+pointers give all $n-1$ counts.
+The oriented line $P_iP_j$, with $\mathrm{cnt}$ points strictly on its left, gives the closed left
+halfplane with $\mathrm{cnt}+2$ points; it is heavy for $k$ when $\mathrm{cnt}\ge n-1-k$.
+The other side of the same line comes from the ordered pair $(j,i)$.
+Only halfplanes with $\mathrm{cnt}\ge n-1-\lfloor (n-1)/2\rfloor$ can ever be heavy, and only these are
+stored: at most $n(n-1)$ of them.
+
+\textbf{Algorithm.}
+Add four halfplanes bounding the square $|x|,|y|\le 10^4+1$, which contains all points in its interior, so
+that the intersection is bounded; they are used for every $k$.
+Sort all stored halfplanes by the direction of their boundary once, and among equal directions put the
+tightest first.
+One test of $k$ scans this list, skips the halfplanes that are not heavy for $k$ and those with the
+direction of the halfplane just added, and runs the usual deque halfplane intersection: pop from the back
+and from the front while the vertex of the last two lines is not strictly inside the new halfplane, report
+an empty interior if the new direction is not a strict left turn from the back of the deque, and after the
+scan trim both ends against each other; the interior is non-empty exactly when at least three lines
+remain.
+Sorting costs $O(n^2\log n)$ in total, each test is linear in the number of stored halfplanes, and there
+are $O(\log n)$ tests:
+\[
+  O(n^2\log n)\ \text{time},\qquad O(n^2)\ \text{memory}.
+\]
+
+\textbf{Pitfalls.}
+The test is for positive area, not for a non-empty intersection: a vertex on the boundary of the new
+halfplane is popped, so that an intersection reduced to a point or a segment (which lies on pair lines)
+is rejected.
+Everything is exact: a halfplane is stored as $\{X:\ d\times X\ge c\}$ with an integer direction $d$
+divided by the gcd of its coordinates, so equal directions compare equal; then $|d|\le 2\cdot 10^4$,
+$|c|\le 4\cdot 10^8$, and the test of a vertex against a halfplane compares two products below
+$7\cdot 10^{17}$, inside 64-bit integers, without computing the vertex.
+Up to $4\cdot 10^6$ halfplanes are stored, 16 bytes each; the deque holds indices into the sorted array.
+The points given are never candidates for $Q$: the deepest region may be a small cell far from all of
+them.

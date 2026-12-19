@@ -1,0 +1,72 @@
+{\small 时间限制：3 秒 \quad 内存限制：1024 MB}
+
+兔子 Charles 是一位著名的计算几何讲师，他给学生们出了一道新的难题。
+他在笛卡尔平面上给出 $n$ 个互不相同的点 $P_1, P_2, \ldots, P_n$，其中任意三点不共线。
+
+对于任意一个长度为 $n$ 的排列 $p$，设 $\mathcal{C}_p$ 为依次连接
+$P_{p_1}, P_{p_2}, \ldots, P_{p_n}$，最后再把 $P_{p_n}$ 连回 $P_{p_1}$ 所形成的有向闭折线。
+这条曲线允许自交。
+
+然后，对于不在 $\mathcal{C}_p$ 上的一点 $Q$，设想一个点按照
+$P_{p_1} \to P_{p_2} \to \cdots \to P_{p_n} \to P_{p_1}$ 的顺序沿 $\mathcal{C}_p$ 运动一周，同时从 $Q$ 出发的一条射线始终指向它。
+卷绕数描述的是这条射线净转过了多少圈。
+形式化地，令 $p_{n+1} = p_1$，并设 $\alpha_i \in (-\pi, \pi)$ 为从
+$\overrightarrow{QP_{p_i}}$ 到 $\overrightarrow{QP_{p_{i+1}}}$ 的有向角（以弧度计），逆时针旋转取正，顺时针旋转取负。
+则 $\mathcal{C}_p$ 绕 $Q$ 的\textbf{卷绕数}定义为
+$w_p(Q) = \frac{1}{2\pi} \sum_{i=1}^{n} \alpha_i$，可以证明它总是整数。
+
+\begin{center}
+\includegraphics[width=0.95\textwidth]{figs/G_1.png}
+
+图 1：用于计算卷绕数的有向角。
+\end{center}
+
+排列 $p$ 的\textbf{可爱度}是 $w_p(Q)$ 在所有不在 $\mathcal{C}_p$ 上的点 $Q$ 中可能取到的最大值。
+Charles 希望你能求出所有排列 $p$ 的可爱度的最大值。
+
+\subsection*{输入}
+输入的第一行包含一个整数 $T$（$1 \le T \le 100$），表示测试数据的组数。
+对于每组测试数据：
+
+第一行包含一个整数 $n$（$3 \le n \le 2\,000$），表示点的个数。
+
+接下来 $n$ 行中的第 $i$ 行包含两个整数 $x_i$ 和 $y_i$（$-10^4 \le x_i, y_i \le 10^4$），表示 $P_i$ 的坐标。
+保证所有点互不相同，且任意三点不共线。
+
+保证所有测试数据的 $n$ 之和不超过 $2\,000$。
+
+\subsection*{输出}
+对于每组测试数据，输出一行，包含一个整数，表示所有排列 $p$ 的可爱度的最大值。
+
+\subsection*{样例}
+\begin{sampin}
+2
+4
+0 2
+1 0
+2 1
+2 2
+7
+0 1
+0 3
+1 0
+2 2
+3 2
+3 3
+4 0
+\end{sampin}
+\begin{sampout}
+1
+3
+\end{sampout}
+
+\subsection*{说明}
+排列 $p = [3, 4, 2, 1]$ 与 $p = [1, 5, 2, 7, 4, 3, 6]$ 分别在第一组与第二组样例数据中取到最大的可爱度。
+它们对应的有向闭折线如下图所示。
+每个阴影区域中的数字表示该区域内任意一点 $Q$ 的卷绕数 $w_p(Q)$，没有阴影的区域卷绕数为 $0$。
+
+\begin{center}
+\includegraphics[width=0.95\textwidth]{figs/G_2.png}
+
+图 2：样例数据的最优曲线。
+\end{center}
