@@ -1,0 +1,57 @@
+\clearpage
+\hypertarget{algoK}{}
+\section*{Problem K\hfill{\normalsize Bitwise order, structural characterisation, offline sweep\quad Hard}}
+A \emph{signal} is an integer in $[0,2^m)$, written with $m$ bits numbered $0,\dots,m-1$.
+For an array $b$ of pairwise distinct signals and a permutation $p$ of $\{0,\dots,m-1\}$, $\operatorname{sort}_p(b)$ is $b$ sorted by the comparison in which two signals are ordered by the first bit, in the order $p_0,p_1,\dots$, in which they differ, the signal having $0$ there coming first.
+For a set $S$ of elements of $b$ let
+\[
+  I_p(S)=\{\,i : (\operatorname{sort}_p(b))_i\in S\,\};
+\]
+$S$ is \emph{anchored} if $I_p(S)$ is the same for all $m!$ permutations $p$.
+Given pairwise distinct signals $a_1,\dots,a_n$ and $q$ queries $(l,r,t)$ with $l\le t\le r$, find for each query the minimum size of an anchored set of $b=[a_l,\dots,a_r]$ containing $a_t$.
+\[
+  1\le n,q\le 2\cdot 10^5,\qquad 1\le m\le 60,\qquad 0\le a_i<2^m .
+\]
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25344}{Shenyang 2026 Problem K: Lupus II}. Time limit 5 s, memory limit 1024 MB. Target complexity: $O((n+q)m^2)$ time, $O(nm+q)$ memory.}
+
+\subsection*{Solution outline}
+\textbf{Sets and atoms.}
+Read each signal as the set of its one bits. If $x\subsetneq y$ then $x$ precedes $y$ under every $p$, because every bit in which they differ is $1$ in $y$; only pairs that are \emph{incomparable},
+\[
+  x\mathbin{\&}y\ne x\quad\text{and}\quad x\mathbin{\&}y\ne y ,
+\]
+can change their relative order.
+Anchored sets are closed under union, intersection and complement, so the minimal nonempty ones (\emph{atoms}) partition $b$, and the answer is the size of the atom of $a_t$. Two elements that occupy the same position under two permutations are in the same atom.
+
+\textbf{Components.}
+Join incomparable elements of $b$ by an edge. Two elements of different connected components are comparable, and connectivity propagates this: all elements of one component are proper subsets of all elements of the other. So the components form a chain, each occupies a fixed block of consecutive positions, and a set is anchored if and only if its part in each component is anchored in that component (Problem K1 of \texttt{probs\_math\_en}). This reduces the query to the component $B$ of $a_t$; if $|B|=1$ the answer is $1$.
+
+\textbf{Reducing the bits.}
+A bit that is constant on $B$ never decides a comparison inside $B$, and of two bits that have the same value in every element of $B$ the later one in $p$ never decides one. Deleting constant bits and keeping one bit of every class of equal bits therefore changes neither the component nor its anchored sets. Let $x$ be the number of bits kept.
+
+\textbf{Characterisation.}
+On the kept bits, call the elements of $B$ of popcount $k$ the $k$-th \emph{layer}. If every layer is empty or \emph{complete} (has $\binom xk$ elements), then $B$ is invariant under all permutations of the bits, the popcount in each position does not depend on $p$, and exchanging two bits moves any element of a layer to any other: the atoms are the nonempty layers. Otherwise $B$ is a single atom. The second half is the hard part of the problem: an atom different from $B$ forces $B$ to be invariant under the transposition of any two bits $u,v$ for which both patterns $(u,v)=(0,1)$ and $(1,0)$ occur, and these transpositions generate all permutations (Problem K2 of \texttt{probs\_math\_en}, which has the full proof). So the answer is the size of the layer of $a_t$ if all layers are empty or complete, and $|B|$ otherwise.
+
+\textbf{What a query needs.}
+Take one representative of every class of bits that are equal on the whole range $[l,r]$; removing the other bits keeps the elements distinct and all inclusions. With these $c$ bits, let $C_j$ be the number of ones of bit $j$ in the range and $h_k$ the number of elements of popcount $k$. These $2c+1\le 2m+1$ numbers suffice. Since the components form a chain of proper inclusions, they are intervals of popcounts, and a boundary lies after popcount $k$ exactly when every element of popcount $\le k$ is a subset of every element of popcount $>k$. With $H=\sum_{j>k}h_j$, a bit has at most $H$ ones among the larger elements, hence
+\[
+  \sum_{j\le k} j\,h_j\ \ge\ \sum_{j}\max(0,\,C_j-H),
+\]
+and equality holds exactly when every bit is absent from all smaller elements or present in all larger ones, that is, exactly at the boundaries. Sorting the $C_j$ in decreasing order and moving a pointer as $H$ decreases tests all $k$ in $O(c)$ after the sort.
+
+\textbf{Layers from the same counts.}
+Let $B$ be the popcount interval between the two boundaries around the popcount of $a_t$, and let $U$ be the number of elements above it. A bit that occurs in $B$ is in all elements above $B$, and a bit that occurs below $B$ is in all of $B$; so bit $j$ is constant $1$ on $B$ if $C_j\ge U+|B|$, constant $0$ if $C_j\le U$, and varies otherwise. Let $y$ and $x$ be the numbers of bits of the first and third kind. Two varying bits that are equal on $B$ are equal on the whole range (outside $B$ a varying bit is $0$ below and $1$ above), so the $x$ varying representatives are exactly the reduced bits, and the $i$-th layer of $B$ has $h_{i+y}$ elements. The answer is $h_{\operatorname{popcount}(a_t)}$ if $h_{i+y}\in\{0,\binom xi\}$ for all $0<i<x$, and $|B|$ otherwise.
+
+\textbf{Bit classes for all ranges.}
+The counts $C_j$ come from prefix sums of every bit. For the classes, sweep $r$ from $1$ to $n$ and keep, for all left ends $l$, the partition of the bits into classes equal on $[l,r]$. As $l$ decreases the partition only gets finer, so there are at most $m$ different partitions, each valid for an interval of left ends (a \emph{group}), stored as a list of bit masks. Appending $a_r$ splits every class into its bits inside and outside $a_r$; the groups are processed from the newest one, stopping at the first group in which nothing splits (older groups are finer and do not split either), and neighbouring groups that became equal are merged. A query $(l,r,t)$ is attached at time $r$ to the group containing $l$, found by binary search.
+
+\textbf{Histograms in batches.}
+The histogram $h$ depends on the choice of representatives, so it is computed per group: just before a group's partition changes, and at the end, take the lowest bit of each class as the mask, scan the array once from the smallest $l$ to the largest $r$ of the queries waiting in the group, maintaining the histogram of $\operatorname{popcount}(a_i\mathbin{\&}\mathrm{mask})$, and obtain every waiting query's $h$ as a difference of two prefix histograms; then answer these queries as above. A waiting query stays valid because the partition of its group has not changed since it was attached.
+
+\textbf{Complexity.}
+A position $i$ is scanned only by groups containing a left end $\le i$ at a time $\ge i$; there are at most $m$ such groups at time $i$, no new ones appear later, and each is refined at most $m$ times, so all scans take $O(nm^2)$ steps. Maintaining the groups costs $O(m^2)$ mask operations per $r$, and a query costs $O(m\log m)$. In total $O((n+q)m^2)$ time in the worst case and $O(nm)$ memory for the prefix sums.
+
+\textbf{Pitfalls.}
+Bits that are equal on the range must be merged before taking popcounts, and bits constant on $B$ must be removed (the shift by $y$), otherwise complete layers are not recognised. The layers $i=0$ and $i=x$ have at most one element and need no test. $\binom xi$ reaches $\binom{60}{30}>10^{17}$: use 64-bit integers, as well as for $\sum j\,h_j$. A component of size $1$ is answered directly. A scan must not start from position $1$ each time, only from the smallest waiting $l$, or the bound on the scans is lost.
