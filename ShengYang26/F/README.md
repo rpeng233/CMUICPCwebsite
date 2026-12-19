@@ -18,7 +18,7 @@ Regenerating the answers:
     for f in *.in; do ./F_sol < $f > ${f%.in}.ans; done
 
 Solution: the answer is 1 if the conflict graph has no edge, 2 if it is bipartite, 3 otherwise
-(proof in `../math/F.tex`). The right neighbours of an element are a contiguous block of the
+(proof in `../math_en/F.tex`). The right neighbours of an element are a contiguous block of the
 sorted array, so O(n) parity-DSU constraints suffice.
 
 | test | T | sum n | answers | what it targets |

@@ -19,7 +19,7 @@ The answer of every query is unique, so outputs are compared exactly (no checker
 | `gen.py` | deterministic generator: `python3 gen.py [--full] [outdir]` |
 | `validator.py` | `python3 validator.py < NN.in` prints `OK` iff the input meets the statement's format and constraints |
 | `brute.cpp` | brute force from the definition (all `m!` permutations, sort, compare ranks); for `m <= 7`, `n <= 12` |
-| `verify_math.py` | checks the claims of `../math/J.tex` on small cases |
+| `verify_math.py` | checks the claims of `../math_en/J.tex` on small cases |
 
 Regenerating everything:
 

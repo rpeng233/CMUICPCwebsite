@@ -13,7 +13,7 @@ Files:
 - `brute.cpp` — two brute forces: the literal definition (loop over every `m`, used when `n <= 3e6`)
   and, for larger `n` or with any argument, a direct label check of every divisor `g` weighted by `phi(n/g)`.
 - `stress.py` — `python3 stress.py <A binary> <brute binary> [rounds]`, random cross-check.
-- `verify_math.py` — small-case check of the statement in `../math/A.tex`.
+- `verify_math.py` — small-case check of the statement in `../math_en/A.tex`.
 
 The primes of a test case are given in shuffled order (the statement does not promise sorted input),
 except in the sample.

@@ -13,8 +13,8 @@ The answer of every query is unique, so outputs are compared exactly (no checker
   `python3 gen.py <id>` prints one test, `python3 gen.py --all <dir>` writes all 58, `python3 gen.py --list` lists them.
 - `validator.py`: `python3 validator.py *.in` checks the format and every constraint of the statement.
 - `brute.cpp`: brute force from the definition (all `m!` bit orders, closure of the target); only for `m <= 7` and small `n`.
-- `brute_char.cpp`: second reference for any `m`, small `n*q`: component by BFS, then the layer criterion of `../math/K.tex`; shares no code with `K.cpp`.
-- `verify_math.py`: checks the statement of `../math/K.tex` from the definition (all families with `m <= 4`, random ones for `m = 5, 6`).
+- `brute_char.cpp`: second reference for any `m`, small `n*q`: component by BFS, then the layer criterion of `../math_en/K.tex`; shares no code with `K.cpp`.
+- `verify_math.py`: checks the statement of `../math_en/K.tex` from the definition (all families with `m <= 4`, random ones for `m = 5, 6`).
 
 Regenerate everything (answers come from the solution):
 

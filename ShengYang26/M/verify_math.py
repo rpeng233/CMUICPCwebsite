@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Exhaustive check of the statement in math/M.tex on small cases.
+"""Exhaustive check of the statement in math_en/M.tex on small cases.
 
 For every square-free word w over an alphabet of 3 letters (length <= 45) and
 of 4 letters (length <= 18), and every letter c of the alphabet:

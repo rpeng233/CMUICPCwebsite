@@ -51,5 +51,5 @@ python3 check_medium.py 14.in 14.ans
 - `D.cpp` agrees with `brute.cpp` on tests 01-05; tests 02 and 03 together are all 3025 possible
   queries with `n <= 10`.
 - `check_medium.py` passes on test 14 (validity of the construction for medium `n`; it does not
-  re-check maximality, which for `n > 10` rests on the proof in `../math/D.tex`).
+  re-check maximality, which for `n > 10` rests on the proof in `../math_en/D.tex`).
 - Worst measured time of `D.cpp` over all tests: 0.04 s (limit 1 s), 4 MB.

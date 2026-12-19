@@ -11,7 +11,7 @@ Limits: 2 seconds, 1024 MB. The answer is unique, so outputs are compared exactl
 - `validator.py` — checks an input against the constraints of the statement (`python3 validator.py *.in`).
 - `brute.cpp` — brute force: after each append every suffix of even length is compared letter by letter.
 - `make_data.sh` — regenerates all inputs, recomputes the answers with `../M.cpp`, validates, and compares with `checksums.sha256` (SHA-256 of all 49 inputs and answers).
-- `verify_math.py` — exhaustive small-case check of the statement in `../math/M.tex`.
+- `verify_math.py` — exhaustive small-case check of the statement in `../math_en/M.tex`.
 
 The 49 tests take 19 MB. To keep the folder under 10 MB, 30 of them are committed (9.7 MB)
 and the 19 marked "no" below are listed in `.gitignore`; `sh make_data.sh` recreates them

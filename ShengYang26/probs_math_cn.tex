@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{luatexja-fontspec}
+\setmainjfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{titling}
+\usepackage[colorlinks,urlcolor=blue]{hyperref}
+\usepackage{xurl}
+\preauthor{}\postauthor{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\hypersetup{linkcolor=blue}
+\sloppy\emergencystretch=3em
+\setlist[enumerate]{label=(\arabic*)}
+\title{2026 ICPC 亚洲区域赛（沈阳站）试题中的数学问题}
+\date{2026 年 12 月 17 日}
+\begin{document}
+\maketitle
+
+以下各题取自 2026 ICPC 亚洲区域赛（沈阳站）的试题（\href{https://qoj.ac/contest/4926}{QOJ 比赛 4926}）及其公布的题解：
+每道题是原题或其题解中的一个可以独立陈述的数学结论，这里去掉了原题的背景、输入输出与程序实现要求。
+每题一节，先是题目与出处，然后是解答。
+一道原题若给出多个结论，则拆成多题：A1 与 A2 都来自原题 A，依此类推。
+每题都完整陈述；解答若用到同组中前面某题的结论，会明确指出。
+难度按 IMO 预选题标度估计（C 为组合，N 为数论，A 为代数；数字越大越难），
+每题按独立成题来评定，不假设同组前面的题已经做出。
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+题号 & 出处 & 难度 \\
+\midrule
+\hyperlink{probA1}{A1 题} & \href{https://qoj.ac/contest/4926/problem/25334}{原题 A：Minimalism} & N1 \\
+\hyperlink{probA2}{A2 题} & \href{https://qoj.ac/contest/4926/problem/25334}{原题 A：Minimalism} & N2 \\
+\hyperlink{probB}{B 题} & \href{https://qoj.ac/contest/4926/problem/25335}{原题 B：Oddly Covered} & C5 \\
+\hyperlink{probD1}{D1 题} & \href{https://qoj.ac/contest/4926/problem/25337}{原题 D：Prefix Extrema} & C1 \\
+\hyperlink{probD2}{D2 题} & \href{https://qoj.ac/contest/4926/problem/25337}{原题 D：Prefix Extrema} & C3 \\
+\hyperlink{probE}{E 题} & \href{https://qoj.ac/contest/4926/problem/25338}{原题 E：Scratch Your Way Up} & C3 \\
+\hyperlink{probF1}{F1 题} & \href{https://qoj.ac/contest/4926/problem/25339}{原题 F：MEX Removal} & C3 \\
+\hyperlink{probF2}{F2 题} & \href{https://qoj.ac/contest/4926/problem/25339}{原题 F：MEX Removal} & C4 \\
+\hyperlink{probF3}{F3 题} & \href{https://qoj.ac/contest/4926/problem/25339}{原题 F：MEX Removal} & C2 \\
+\hyperlink{probG}{G 题} & \href{https://qoj.ac/contest/4926/problem/25340}{原题 G：Winding Number} & C6 \\
+\hyperlink{probH}{H 题} & \href{https://qoj.ac/contest/4926/problem/25341}{原题 H：Perfect Puzzle} & C4 \\
+\hyperlink{probI}{I 题} & \href{https://qoj.ac/contest/4926/problem/25342}{原题 I：Average Game} & C5 \\
+\hyperlink{probJ1}{J1 题} & \href{https://qoj.ac/contest/4926/problem/25343}{原题 J：Lupus I} & C2 \\
+\hyperlink{probJ2}{J2 题} & \href{https://qoj.ac/contest/4926/problem/25343}{原题 J：Lupus I} & C2 \\
+\hyperlink{probJ3}{J3 题} & \href{https://qoj.ac/contest/4926/problem/25343}{原题 J：Lupus I} & C2 \\
+\hyperlink{probK1}{K1 题} & \href{https://qoj.ac/contest/4926/problem/25344}{原题 K：Lupus II} & C3 \\
+\hyperlink{probK2}{K2 题} & \href{https://qoj.ac/contest/4926/problem/25344}{原题 K：Lupus II} & C9 \\
+\hyperlink{probL1}{L1 题} & \href{https://qoj.ac/contest/4926/problem/25345}{原题 L：Picky Editor I} & C1 \\
+\hyperlink{probL2}{L2 题} & \href{https://qoj.ac/contest/4926/problem/25345}{原题 L：Picky Editor I} & C1 \\
+\hyperlink{probM1}{M1 题} & \href{https://qoj.ac/contest/4926/problem/25346}{原题 M：Picky Editor II} & C2 \\
+\hyperlink{probM2}{M2 题} & \href{https://qoj.ac/contest/4926/problem/25346}{原题 M：Picky Editor II} & C3 \\
+\hyperlink{probM3}{M3 题} & \href{https://qoj.ac/contest/4926/problem/25346}{原题 M：Picky Editor II} & C3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+各题的改写、解答与难度标注均由 Devin Harness 以 ultra 模式（Devin，Cognition AI）于 2026 年 12 月 17 日推断得出，
+协调会话为 \url{https://app.devin.ai/sessions/676cca962e8d4d60a0c4889fd2e2b417}，应 Richard Peng 的要求进行，每道原题一个子会话（共十三个），
+各子会话同时编写了该题的解答程序与测试数据；中文版由同一批子会话于 2026 年 12 月 18 日自英文版 \texttt{probs\_math\_en} 逐段译出。
+它们不是原题或已公布题解的原文，未经人工核对。
+凡条目中注明之处，结论已用程序在小规模情形上验证，但这不能代替对证明的核对。
+原题 C（To Cache, or Not to Cache）没有条目：其解法是一个动态规划，没有可以独立陈述的结论。
+原题 G 是几何题；其条目只保留关于圆周上的点的组合结论。
+
+\clearpage
+
+\IfFileExists{math_cn/A.tex}{\input{math_cn/A}}{}
+
+\IfFileExists{math_cn/B.tex}{\input{math_cn/B}}{}
+
+\IfFileExists{math_cn/C.tex}{\input{math_cn/C}}{}
+
+\IfFileExists{math_cn/D.tex}{\input{math_cn/D}}{}
+
+\IfFileExists{math_cn/E.tex}{\input{math_cn/E}}{}
+
+\IfFileExists{math_cn/F.tex}{\input{math_cn/F}}{}
+
+\IfFileExists{math_cn/G.tex}{\input{math_cn/G}}{}
+
+\IfFileExists{math_cn/H.tex}{\input{math_cn/H}}{}
+
+\IfFileExists{math_cn/I.tex}{\input{math_cn/I}}{}
+
+\IfFileExists{math_cn/J.tex}{\input{math_cn/J}}{}
+
+\IfFileExists{math_cn/K.tex}{\input{math_cn/K}}{}
+
+\IfFileExists{math_cn/L.tex}{\input{math_cn/L}}{}
+
+\IfFileExists{math_cn/M.tex}{\input{math_cn/M}}{}
+
+\end{document}

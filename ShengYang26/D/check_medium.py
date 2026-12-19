@@ -4,7 +4,7 @@ builds the candidate permutation explicitly as a list, verifies by direct counti
 that it has a prefix maxima and b prefix minima, and compares its k-th element with
 the answer file.  Usage: check_medium.py file.in file.ans
 (Optimality of the candidate is what brute.cpp checks for n <= 10 and what the proof
-in math/D.tex shows in general.)"""
+in math_en/D.tex shows in general.)"""
 import sys
 
 def build(n, a, b):

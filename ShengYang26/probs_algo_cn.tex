@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{luatexja-fontspec}
+\setmainjfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}
+\usepackage{graphicx}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{titling}
+\usepackage[colorlinks,urlcolor=blue,linkcolor=blue]{hyperref}
+\usepackage{xurl}
+\preauthor{}\postauthor{}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\hypersetup{linkcolor=blue}
+\sloppy\emergencystretch=3em
+\title{2026 ICPC 亚洲区域赛（沈阳站）：算法问题与解法概要}
+\date{2026 年 12 月 18 日}
+\begin{document}
+\maketitle
+
+这里是 2026 ICPC 亚洲区域赛（沈阳站）的全部 13 道题（\href{https://qoj.ac/contest/4926}{QOJ 比赛 4926}）。
+每题一节，给出去掉背景、样例与输入输出格式之后的问题、数据规模、出处与限制，然后是解法概要：按照想到它们的先后顺序列出解法的主要步骤。
+每节标题右侧是该题的类别，以及出题组\href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=2}{题解幻灯片}给出的难度档次（简单、中等偏易、中等、中等偏难、困难）。
+完整题面见 \texttt{probs\_cn}，所用数学结论的证明见 \texttt{probs\_math\_cn}，\texttt{X.cpp} 是第 X 题解法概要的实现。
+
+\begin{center}\small
+\begin{tabular}{@{}lp{4.6cm}p{6.2cm}l@{}}
+\toprule
+题号 & 出处 & 类别 & 难度档次 \\
+\midrule
+\hyperlink{algoA}{A 题} & \href{https://qoj.ac/contest/4926/problem/25334}{Minimalism} & @@CATA@@ & 中等 \\
+\hyperlink{algoB}{B 题} & \href{https://qoj.ac/contest/4926/problem/25335}{Oddly Covered} & @@CATB@@ & 中等偏难 \\
+\hyperlink{algoC}{C 题} & \href{https://qoj.ac/contest/4926/problem/25336}{To Cache, or Not to Cache} & @@CATC@@ & 中等偏易 \\
+\hyperlink{algoD}{D 题} & \href{https://qoj.ac/contest/4926/problem/25337}{Prefix Extrema} & @@CATD@@ & 简单 \\
+\hyperlink{algoE}{E 题} & \href{https://qoj.ac/contest/4926/problem/25338}{Scratch Your Way Up} & @@CATE@@ & 中等偏难 \\
+\hyperlink{algoF}{F 题} & \href{https://qoj.ac/contest/4926/problem/25339}{MEX Removal} & @@CATF@@ & 中等 \\
+\hyperlink{algoG}{G 题} & \href{https://qoj.ac/contest/4926/problem/25340}{Winding Number} & @@CATG@@ & 困难 \\
+\hyperlink{algoH}{H 题} & \href{https://qoj.ac/contest/4926/problem/25341}{Perfect Puzzle} & @@CATH@@ & 中等偏易 \\
+\hyperlink{algoI}{I 题} & \href{https://qoj.ac/contest/4926/problem/25342}{Average Game} & @@CATI@@ & 中等偏难 \\
+\hyperlink{algoJ}{J 题} & \href{https://qoj.ac/contest/4926/problem/25343}{Lupus I} & @@CATJ@@ & 中等 \\
+\hyperlink{algoK}{K 题} & \href{https://qoj.ac/contest/4926/problem/25344}{Lupus II} & @@CATK@@ & 困难 \\
+\hyperlink{algoL}{L 题} & \href{https://qoj.ac/contest/4926/problem/25345}{Picky Editor I} & @@CATL@@ & 简单 \\
+\hyperlink{algoM}{M 题} & \href{https://qoj.ac/contest/4926/problem/25346}{Picky Editor II} & @@CATM@@ & 中等偏难 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+各题的改写、目标复杂度与解法概要由 Devin（Cognition AI）以 ultra 模式于 2026 年 12 月 18 日写成，协调会话为 \url{https://app.devin.ai/sessions/676cca962e8d4d60a0c4889fd2e2b417}，应 Richard Peng 的要求进行，每题一个子会话（共十三个），即编写各题解答程序的那些会话。
+它们是 Devin Harness 以 ultra 模式对照试题原文、出题组的题解幻灯片与解答程序 \texttt{X.cpp} 推断得出的，不是题解幻灯片的原文，未经人工核对。
+这些程序通过了本文件夹在本地生成的测试数据，但没有提交到评测系统。
+
+\IfFileExists{algo_cn/A.tex}{\input{algo_cn/A}}{}
+
+\IfFileExists{algo_cn/B.tex}{\input{algo_cn/B}}{}
+
+\IfFileExists{algo_cn/C.tex}{\input{algo_cn/C}}{}
+
+\IfFileExists{algo_cn/D.tex}{\input{algo_cn/D}}{}
+
+\IfFileExists{algo_cn/E.tex}{\input{algo_cn/E}}{}
+
+\IfFileExists{algo_cn/F.tex}{\input{algo_cn/F}}{}
+
+\IfFileExists{algo_cn/G.tex}{\input{algo_cn/G}}{}
+
+\IfFileExists{algo_cn/H.tex}{\input{algo_cn/H}}{}
+
+\IfFileExists{algo_cn/I.tex}{\input{algo_cn/I}}{}
+
+\IfFileExists{algo_cn/J.tex}{\input{algo_cn/J}}{}
+
+\IfFileExists{algo_cn/K.tex}{\input{algo_cn/K}}{}
+
+\IfFileExists{algo_cn/L.tex}{\input{algo_cn/L}}{}
+
+\IfFileExists{algo_cn/M.tex}{\input{algo_cn/M}}{}
+
+\end{document}

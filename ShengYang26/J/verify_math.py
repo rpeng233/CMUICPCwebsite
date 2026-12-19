@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the three claims of math/J.tex by program.
+"""Checks the three claims of math_en/J.tex by program.
 Exhaustive over all sequences of distinct subsets for m <= 3 (n <= 5; all n for m <= 2),
 random sequences for m = 4, 5.  usage: verify_math.py"""
 import itertools
