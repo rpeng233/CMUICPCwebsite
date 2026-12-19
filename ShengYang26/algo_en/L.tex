@@ -1,0 +1,51 @@
+\clearpage
+\hypertarget{algoL}{}
+\section*{Problem L\hfill{\normalsize Strings, stack simulation\quad Easy}}
+A string is \emph{almost-palindrome-free} if none of its contiguous substrings of length at least $2$ is a palindrome.
+A string $S$, initially empty, undergoes $n$ operations in order.
+A lowercase letter is appended to the end of $S$ if the result is almost-palindrome-free, and is ignored otherwise.
+A hyphen deletes the last character of $S$, and does nothing if $S$ is empty.
+A deletion removes a character that is in $S$ at that moment; it does not undo the previous operation.
+Output the final $S$ for each of $T$ independent operation sequences.
+
+Bounds: $1\le T\le 10^6$, $1\le n\le 10^6$; the $n$ of all sequences sum to at most $10^6$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25345}{Shenyang 2026 Problem L: Picky Editor I}. Time limit 1 s, memory limit 1024 MB. Target complexity: $O(n)$.}
+
+\subsection*{Solution outline}
+\textbf{Invariant.}
+$S$ is almost-palindrome-free at every moment: it starts empty, an append is kept only if the result has the property, and deleting the last character of a string with the property leaves a prefix of it, which has the property too.
+So when a letter $c$ arrives, the current $S$ contains no palindrome of length at least $2$, and every palindrome of $Sc$ that could cause a rejection ends at the new letter $c$.
+
+\textbf{Short palindromes suffice.}
+A palindrome of length at least $2$ contains a palindrome of length $2$ or $3$ at its centre: removing its first and last letters leaves a palindrome again, and this is repeated until the length is $2$ or $3$.
+Hence a string is almost-palindrome-free if and only if no two letters at distance $1$ or $2$ are equal; the full proof is Problem L1 of \texttt{probs\_math\_en}.
+For a suffix palindrome of $Sc$ the central palindrome is not necessarily a suffix, but it lies inside $Sc$, and since $S$ itself has no palindrome it must contain the new letter.
+
+\textbf{Rejection rule.}
+Write $S=s_1s_2\cdots s_k$.
+The only blocks of $Sc$ of length $2$ or $3$ that contain the new letter are $s_kc$ and $s_{k-1}s_kc$, so
+\[
+c\text{ is rejected}\iff (k\ge 1\text{ and } c=s_k)\ \text{ or }\ (k\ge 2\text{ and } c=s_{k-1}).
+\]
+The problem is reduced to maintaining the last two characters of $S$ under appends and deletions.
+
+\textbf{Algorithm.}
+Keep $S$ as a stack in an array.
+A letter is compared with the top and the second-from-top cells that exist, and pushed if it differs from both.
+A hyphen pops the stack if it is not empty.
+A rejected letter leaves no trace, so a later hyphen removes a kept character, as the statement requires.
+At the end the stack, read from bottom to top, is the answer; an empty stack is printed as a single hyphen.
+Each operation costs $O(1)$, so the total time and memory are $O(n)$.
+
+\textbf{Implementation.}
+\texttt{L.cpp} reads the whole input with \texttt{fread} and uses the output buffer itself as the stack: the test starts at position \texttt{base} of the buffer, the stack is the part of the buffer from \texttt{base} to the write position, and after the last operation a newline is written behind it.
+Nothing is cleared or copied between tests.
+
+\textbf{Pitfalls.}
+There can be $10^6$ tests, so any work per test beyond its length (clearing an array of size $10^6$, flushing the output per line) is too slow; the output is written once.
+The comparisons with the second-from-top cell must check that the stack of the current test has at least two characters, otherwise a character of the previous test's answer, or a deleted character, is read.
+Deletions on an empty stack must not move the position below the start of the test.
+A hyphen is not an undo: after \texttt{aa-} the string is empty, not \texttt{a}.
+The empty answer is printed as \texttt{-}, not as an empty line.
