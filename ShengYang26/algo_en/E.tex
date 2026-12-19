@@ -1,0 +1,81 @@
+\clearpage
+\hypertarget{algoE}{}
+\section*{Problem E\hfill{\normalsize Expectation, probability DP\quad Medium-Hard}}
+A game has $n$ levels, each with its own pool of tickets; initially the pool of level $i$ holds $a_i$ blank tickets and one prize ticket.
+The player starts at level $1$.
+In each turn one ticket of the pool of the current level is drawn uniformly at random and removed for good.
+A prize ticket clears the level: the player moves to the next level, and the game ends when level $n$ is cleared.
+A blank ticket at level $1$ leaves the player at level $1$.
+A blank ticket at level $x>1$ sends the player back to level $x-1$, and one new blank ticket and one new prize ticket are added to the pool of level $x-1$.
+Pools are never reset.
+For every $i=1,\ldots,n$ find the expected number of turns from the start of the game until level $i$ is cleared for the first time, modulo $998\,244\,353$.
+There are $T$ test cases, and
+\[
+  S=\sum_{i=1}^{n}a_i .
+\]
+
+Bounds: $T\le 3000$, $n\le 50$, $0\le a_i\le 3000$, the sum of $S$ over all test cases is at most $3000$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25338}{Shenyang 2026 Problem E: Scratch Your Way Up}. Time limit 5 s, memory limit 1024 MB. Target complexity: $O(nS^2)$ time, $O(S)$ memory.}
+
+\subsection*{Solution outline}
+\textbf{One visit is uniform.}
+Whenever the player arrives at a level, its pool holds exactly one prize ticket: the first arrival finds the initial one, a clear removes it, and the fall that brings the player back adds one.
+If the pool holds $m$ blank tickets and one prize ticket, the number of blank tickets drawn before the prize ticket is uniform on $\{0,1,\ldots,m\}$, whatever happened before (the first paragraph of the solution of Problem E in \texttt{probs\_math\_en}).
+
+\textbf{Levels decouple.}
+The pool of level $i$ changes only by the draws made at level $i$ and by the falls from level $i+1$.
+Each blank ticket drawn at level $i$ forces one more clear of level $i-1$, so if $l$ blank tickets are drawn at level $i$ in total, level $i-1$ is cleared exactly $l+1$ times.
+The first clear of level $i$ does not depend on the levels after $i$, so the $i$-th answer is the expected length of the game on the first $i$ levels.
+This suggests asking, for each level $i$ and each $r\ge 0$, how many turns it takes to clear level $i$ a total of $r+1$ times.
+
+\textbf{Distribution inside one level.}
+Let $P_{i,r}(l)$ be the probability that exactly $l$ blank tickets have been drawn at level $i$ by its $(r+1)$-st clear, for $0\le l\le a_i+r$.
+Before the first clear the pool holds $a_i$ blank tickets, so
+\[
+  P_{i,0}(l)=\frac{1}{a_i+1}\qquad(0\le l\le a_i).
+\]
+If $k$ blank tickets were drawn by the $(r+1)$-st clear, then after the next fall the pool holds $a_i+r+1-k$ blank tickets and one prize ticket, and the next visit draws a uniform number of them; hence
+\[
+  P_{i,r+1}(l)=\sum_{k=0}^{\min(l,\,a_i+r)}\frac{P_{i,r}(k)}{a_i+r+2-k}\qquad(0\le l\le a_i+r+1).
+\]
+For fixed $r$ this is a prefix sum over $k$, so a whole row costs $O(a_i+r)$.
+The law of $l$ depends only on level $i$ and on $r$, not on what happens at the lower levels.
+
+\textbf{Expectation by linearity.}
+Let $E_{i,r}$ be the expected number of turns, starting with levels $1,\ldots,i$ in their initial state, until level $i$ has been cleared $r+1$ times.
+These turns consist of $r+1$ prize tickets drawn at level $i$, $l$ blank tickets drawn at level $i$, and the turns at the levels below, which clear level $i-1$ exactly $l+1$ times.
+The draws at level $i$ do not influence what happens at the lower levels beyond the number $l$, so
+\[
+  E_{i,r}=r+1+\sum_{l=0}^{a_i+r}P_{i,r}(l)\left(l+E_{i-1,l}\right),\qquad E_{0,l}=0 ,
+\]
+where $E_{0,l}=0$ expresses that a blank ticket at level $1$ costs nothing more than its own turn.
+The answers are $E_{i,0}$ for $i=1,\ldots,n$.
+For $n=2$ the recurrence has the closed form proved in Problem E of \texttt{probs\_math\_en}, a convenient check.
+
+\textbf{Ranges and complexity.}
+Level $i$ is cleared at most $1+\sum_{j>i}a_j$ times, so $E_{i,r}$ is needed only for
+\[
+  0\le r\le R_i=\sum_{j>i}a_j ,\qquad 0\le l\le a_i+r\le S ,
+\]
+and $E_{i-1,l}$ is then needed for $l\le a_i+R_i=R_{i-1}$, which is exactly the range computed for level $i-1$.
+The work is
+\[
+  \sum_{i=1}^{n}\sum_{r=0}^{R_i}(a_i+r+1)=O(nS^2),
+\]
+largest for $a=(0,\ldots,0,3000)$, about $49\cdot 4.5\times 10^{6}\approx 2.2\times 10^{8}$ inner steps.
+Computing each of the $n$ answers by a separate run would cost $O(n^2S^2)$, which is too slow.
+
+\textbf{Algorithm.}
+Process the levels $i=1,\ldots,n$ in order, keeping the array $w(l)=l+E_{i-1,l}$.
+For $r=0,1,\ldots,R_i$ keep only the current row $P_{i,r}$ and build the next one in a second array (two rolling arrays, $O(S)$ memory).
+One pass over $k$ accumulates both the dot product $\sum_k P_{i,r}(k)\,w(k)$, which gives $E_{i,r}$, and the prefix sums that form row $r+1$.
+Print $E_{i,0}$ and replace $w(l)$ by $l+E_{i,l}$.
+
+\textbf{Implementation pitfalls.}
+The inverses of $1,\ldots,S+2$ are precomputed once by the linear recurrence; no modular exponentiation appears in the inner loop.
+Row $r+1$ has one more entry than row $r$: its last entry $l=a_i+r+1$ equals the full prefix sum.
+The last row $r=R_i$ needs no transition.
+The dot product is accumulated in an unsigned 64-bit integer, subtracting $8p^2$ (with $p=998\,244\,353$) whenever it is exceeded, and reduced once per row; only the prefix sum takes a modulo in each step, which keeps the constant small (0.6 s on the worst case).
+With up to $3000$ test cases the arrays are sized by the $S$ of the current test, not by the maximum.
