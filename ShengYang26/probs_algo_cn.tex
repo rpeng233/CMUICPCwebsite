@@ -2,7 +2,9 @@
 \usepackage[letterpaper,margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{luatexja-fontspec}
-\setmainjfont[BoldFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}
+\setmainjfont[BoldFont={Noto Serif CJK SC Bold},ItalicFont={Noto Serif CJK SC},BoldItalicFont={Noto Serif CJK SC Bold}]{Noto Serif CJK SC}
+\setsansjfont[BoldFont={Noto Sans CJK SC Bold}]{Noto Sans CJK SC}
+\setmonojfont{Noto Sans Mono CJK SC}
 \usepackage{graphicx}
 \usepackage{enumitem}
 \usepackage{booktabs}
@@ -29,19 +31,19 @@
 \toprule
 题号 & 出处 & 类别 & 难度档次 \\
 \midrule
-\hyperlink{algoA}{A 题} & \href{https://qoj.ac/contest/4926/problem/25334}{Minimalism} & @@CATA@@ & 中等 \\
-\hyperlink{algoB}{B 题} & \href{https://qoj.ac/contest/4926/problem/25335}{Oddly Covered} & @@CATB@@ & 中等偏难 \\
-\hyperlink{algoC}{C 题} & \href{https://qoj.ac/contest/4926/problem/25336}{To Cache, or Not to Cache} & @@CATC@@ & 中等偏易 \\
-\hyperlink{algoD}{D 题} & \href{https://qoj.ac/contest/4926/problem/25337}{Prefix Extrema} & @@CATD@@ & 简单 \\
-\hyperlink{algoE}{E 题} & \href{https://qoj.ac/contest/4926/problem/25338}{Scratch Your Way Up} & @@CATE@@ & 中等偏难 \\
-\hyperlink{algoF}{F 题} & \href{https://qoj.ac/contest/4926/problem/25339}{MEX Removal} & @@CATF@@ & 中等 \\
-\hyperlink{algoG}{G 题} & \href{https://qoj.ac/contest/4926/problem/25340}{Winding Number} & @@CATG@@ & 困难 \\
-\hyperlink{algoH}{H 题} & \href{https://qoj.ac/contest/4926/problem/25341}{Perfect Puzzle} & @@CATH@@ & 中等偏易 \\
-\hyperlink{algoI}{I 题} & \href{https://qoj.ac/contest/4926/problem/25342}{Average Game} & @@CATI@@ & 中等偏难 \\
-\hyperlink{algoJ}{J 题} & \href{https://qoj.ac/contest/4926/problem/25343}{Lupus I} & @@CATJ@@ & 中等 \\
-\hyperlink{algoK}{K 题} & \href{https://qoj.ac/contest/4926/problem/25344}{Lupus II} & @@CATK@@ & 困难 \\
-\hyperlink{algoL}{L 题} & \href{https://qoj.ac/contest/4926/problem/25345}{Picky Editor I} & @@CATL@@ & 简单 \\
-\hyperlink{algoM}{M 题} & \href{https://qoj.ac/contest/4926/problem/25346}{Picky Editor II} & @@CATM@@ & 中等偏难 \\
+\hyperlink{algoA}{A 题} & \href{https://qoj.ac/contest/4926/problem/25334}{Minimalism} & 数论，约数枚举 & 中等 \\
+\hyperlink{algoB}{B 题} & \href{https://qoj.ac/contest/4926/problem/25335}{Oddly Covered} & 树、奇偶性 DP、构造 & 中等偏难 \\
+\hyperlink{algoC}{C 题} & \href{https://qoj.ac/contest/4926/problem/25336}{To Cache, or Not to Cache} & 动态规划 & 中等偏易 \\
+\hyperlink{algoD}{D 题} & \href{https://qoj.ac/contest/4926/problem/25337}{Prefix Extrema} & 构造、贪心 & 简单 \\
+\hyperlink{algoE}{E 题} & \href{https://qoj.ac/contest/4926/problem/25338}{Scratch Your Way Up} & 期望、概率 DP & 中等偏难 \\
+\hyperlink{algoF}{F 题} & \href{https://qoj.ac/contest/4926/problem/25339}{MEX Removal} & 图论、二分图判定 & 中等 \\
+\hyperlink{algoG}{G 题} & \href{https://qoj.ac/contest/4926/problem/25340}{Winding Number} & 计算几何、半平面交 & 困难 \\
+\hyperlink{algoH}{H 题} & \href{https://qoj.ac/contest/4926/problem/25341}{Perfect Puzzle} & 构造、笛卡尔树 & 中等偏易 \\
+\hyperlink{algoI}{I 题} & \href{https://qoj.ac/contest/4926/problem/25342}{Average Game} & 博弈、交互、数论 & 中等偏难 \\
+\hyperlink{algoJ}{J 题} & \href{https://qoj.ac/contest/4926/problem/25343}{Lupus I} & 位运算、离线区间计数 & 中等 \\
+\hyperlink{algoK}{K 题} & \href{https://qoj.ac/contest/4926/problem/25344}{Lupus II} & 按位序、结构刻画、离线扫描 & 困难 \\
+\hyperlink{algoL}{L 题} & \href{https://qoj.ac/contest/4926/problem/25345}{Picky Editor I} & 字符串、栈模拟 & 简单 \\
+\hyperlink{algoM}{M 题} & \href{https://qoj.ac/contest/4926/problem/25346}{Picky Editor II} & 字符串，哈希 & 中等偏难 \\
 \bottomrule
 \end{tabular}
 \end{center}
