@@ -1,0 +1,56 @@
+\clearpage
+\hypertarget{algoM}{}
+\section*{Problem M\hfill{\normalsize Strings, hashing\quad Medium-Hard}}
+A square is a non-empty string of the form $uu$; a string is square-free if none of its substrings is a square.
+A string $S$ is initially empty and $n$ operations are processed in order.
+A letter $c$ is appended to the end of $S$ if the resulting string is square-free, and is ignored otherwise.
+A hyphen deletes the last character of $S$, and does nothing if $S$ is empty.
+Output the final $S$, for each of $T$ test cases.
+
+Bounds: $T\le 3\times 10^5$, the sum of $n$ over the test cases is at most $3\times 10^5$; lowercase English letters.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25346}{Shenyang 2026 Problem M: Picky Editor II}. Time limit 2 s, memory limit 1024 MB. Target complexity: $O(n\log n)$.}
+
+\subsection*{Solution outline}
+\textbf{Stack and invariant.}
+$S$ is a stack and it is square-free at all times: a deletion leaves a prefix of a square-free string, and an append is kept only if the result is square-free.
+So when a letter $c$ is tried on $S$ of length $m-1$, every square of $x=Sc$ is a suffix of $x$, and the question becomes whether $x$ has a square suffix.
+Testing every half-length $p\le m/2$ costs $\Theta(m)$ per operation, $\Theta(n^2)$ in total, which is too slow.
+
+\textbf{Spacing.}
+In a square-free string two occurrences of the same $\ell$ letters end more than $\ell$ positions apart: if they end $e\le\ell$ apart, the string has period $e$ over at least $2e$ letters, which is a square (the spacing lemma of Problem M1 of \texttt{probs\_math\_en}).
+A first consequence is that $x$ has at most one square suffix (Problem M1).
+
+\textbf{One candidate per scale.}
+Suppose that $x$ has a square suffix of half-length $p$, and let $2^k\le p<2^{k+1}$.
+The last $2^k$ letters of $x$ occur again ending $p$ positions earlier, and no occurrence lies in between: a nearer one at distance $d\le 2^k$ would give a second square suffix, and one at distance $2^k<d<p$ would be less than $2^k$ away from the occurrence at distance $p$, a square inside $S$ (Problem M2).
+Hence for each $k$ with $2^k\le m$ the only half-length to test is
+\[
+  d_k=\text{the distance from the end of } x \text{ back to the latest earlier occurrence of its last } 2^k \text{ letters},
+\]
+and $x$ is square-free if and only if for no $k$ the suffix of length $2d_k$ is a square (Problem M3).
+This is at most $\log_2 m+1$ candidates per append.
+
+\textbf{Hashing.}
+Keep the polynomial prefix hashes $H_0,\ldots,H_{|S|}$ of $S$; $H_m$ depends only on $H_{m-1}$ and the new letter, so the array is itself a stack, and the hash of any substring is available in $O(1)$.
+A hash table maps the pair ($k$, hash of a substring of length $2^k$) to the end position of the latest occurrence of that substring in the current $S$.
+To try $c$: write $H_m$, and for each $k$ with $2^k\le m$ look up the hash of the last $2^k$ letters; if an end position $j$ is found, put $p=m-j$ and, when $2p\le m$, compare the hashes of the two halves of the suffix of length $2p$; if they agree, reject.
+If no $k$ rejects, the letter is kept: for each $k$ the table entry is set to $m$ and its old value is saved in $\mathrm{prev}[k][m]$.
+
+\textbf{Deletion.}
+Because $S$ is a stack, when position $m$ is deleted the table entry of each of its $2^k$-suffixes still holds $m$ (every occurrence ending later has been deleted before).
+It is set back to $\mathrm{prev}[k][m]$, where $0$ means no occurrence.
+The slot of the table used by position $m$ at level $k$ is stored next to $\mathrm{prev}[k][m]$, so that a deletion needs no hashing or probing.
+
+\textbf{Complexity.}
+Each operation does $O(\log n)$ table operations, so the time is $O(n\log n)$.
+The memory is $O(n\log n)$ integers: two arrays of $19\times 3\cdot 10^5$ entries and an open-addressing table of $2^{24}$ slots, about $250$ MB; the worst test takes $0.75$ s.
+(Keeping at level $k$ only the substrings ending in the last $2^{k+1}$ positions would bring the memory down to $O(n)$; this is not needed for the limits.)
+
+\textbf{Pitfalls.}
+A matching suffix of length $2^k$ only produces the candidate $p$; the two halves of length $p$ must still be compared, since they can differ further to the left.
+A rejected append must leave the stored positions and the stack untouched, so all levels are tested before any position is written (a lookup may only reserve an empty slot with value $0$).
+The hash must not be predictable: the solution works modulo $2^{61}-1$ with a random base (the tutorial warns that a fixed base with a single fixed modulus is attacked).
+There may be $3\times 10^5$ test cases, so nothing of size $n\log n$ is cleared between them: the table is allocated once, large enough for all lookups of the whole input ($19\cdot 3\cdot 10^5<2^{24}$), and the keys are salted with the index of the test case.
+A hyphen on the empty string does nothing, and an empty final string is printed as a hyphen.
