@@ -21,7 +21,7 @@ If the one bits of $x$ come first, the values after $x$ are exactly its proper s
 Call $x$ and $y$ comparable if one is a submask of the other.
 A comparable $y$ is on the same side of $x$ for every $p$, since all differing bits are $1$ in the same one of the two.
 An incomparable $y$ is after $x$ in the first extreme order and before $x$ in the second, so the two ranks of $x$ differ by the number of incomparable values.
-Hence $x$ is anchored in a range if and only if it is comparable with every value of the range (\hyperlink{probJ1}{Problem J1} of \texttt{probs\_math\_en}).
+Hence $x$ is anchored in a range if and only if it is comparable with every value of the range (Problem J1 of \texttt{probs\_math\_en}).
 The test for a pair is $c=x\mathbin{\&}y$, $c=x$ or $c=y$, in $O(1)$.
 
 \textbf{Maximal interval of each position.}
@@ -35,8 +35,8 @@ The problem is reduced to computing these two arrays and to a counting problem o
 \textbf{Plain scans are fast.}
 Comparability is not transitive, so stacks and pointer jumping do not apply; but one may simply walk from $i$ to the left, and to the right, until the first incomparable value.
 The positions $i$ whose leftward walk passes a fixed position $j$ have values that are pairwise comparable and comparable with $a_j$; such a chain of distinct masks has distinct popcounts, hence at most $m+1$ members.
-So each position is passed at most $m$ times from each side and all walks together make at most $2m(n-1)$ comparisons plus $2n$ stopping ones (\hyperlink{probJ3}{Problem J3}), about $2.4\times 10^7$.
-The same chain argument shows that every answer is at most $m+1$ (\hyperlink{probJ2}{Problem J2}).
+So each position is passed at most $m$ times from each side and all walks together make at most $2m(n-1)$ comparisons plus $2n$ stopping ones (Problem J3), about $2.4\times 10^7$.
+The same chain argument shows that every answer is at most $m+1$ (Problem J2).
 
 \textbf{Counting.}
 Position $i$ contributes to the query $(l,r)$ when the point $(l,r)$ lies in the rectangle
