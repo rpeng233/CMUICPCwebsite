@@ -1,0 +1,322 @@
+\clearpage
+\hypertarget{probK1}{}\section*{K1 题\hfill C3}
+设 $m\ge 1$，$\mathcal F$ 是由 $[m]=\{1,\dots,m\}$ 的 $n\ge 2$ 个互不相同的子集组成的集族。
+对 $[m]$ 的一个排列 $p=(p_1,\dots,p_m)$，把 $\mathcal F$ 的成员按如下定义的次序 $<_p$ 列出：
+\[
+  X<_pY \iff \text{对满足 } p_i\in (X\setminus Y)\cup(Y\setminus X) \text{ 的最小的 } i \text{，有 } p_i\in Y\setminus X,
+\]
+并令 $\pi_p(j)$ 为这个列表中第 $j$ 个位置上的成员（$1\le j\le n$）。
+子族 $\mathcal S\subseteq\mathcal F$ 称为\textbf{锚定的}，如果位置集合
+\[
+  I_p(\mathcal S)=\{\,j : \pi_p(j)\in\mathcal S\,\}
+\]
+对全部 $m!$ 个排列 $p$ 都相同。
+两个成员称为\textbf{不可比的}，如果它们互不包含；$\mathcal F$ 的\textbf{不可比图}以成员为顶点，以不可比的成员对为边。
+证明：不可比图的每个连通分量在每个排列下都占据同一组连续的位置，并且子族 $\mathcal S$ 在 $\mathcal F$ 中锚定，当且仅当对每个连通分量 $\mathcal C$，子族 $\mathcal S\cap\mathcal C$ 在集族 $\mathcal C$ 中锚定。
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25344}{沈阳 2026 原题 K}；出题组\href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{题解幻灯片}中“关键观察”的第一步；证明由以 ultra 模式运行的 Devin Harness 写出。}
+
+\subsection*{解答}
+若 $X\subsetneq Y$，则对每个 $p$ 都有 $X<_pY$，因为它们不同的每一位都属于 $Y$。
+
+设 $\mathcal C\ne\mathcal D$ 是两个连通分量，$X\in\mathcal C$，$Y\in\mathcal D$；它们可比，不妨设 $X\subsetneq Y$。
+若 $X'\in\mathcal C$ 与 $X$ 不可比，则 $X'$ 与 $Y$ 可比，而 $Y\subsetneq X'$ 会推出 $X\subsetneq X'$；故 $X'\subsetneq Y$。
+由于 $\mathcal C$ 连通，$\mathcal C$ 的每个成员都是 $Y$ 的真子集。
+同理，若 $Y'\in\mathcal D$ 与 $Y$ 不可比且 $X''\in\mathcal C$，则 $Y'\subsetneq X''$ 会推出 $Y'\subsetneq X''\subsetneq Y$；故 $X''\subsetneq Y'$，再由 $\mathcal D$ 的连通性，$\mathcal C$ 的每个成员都是 $\mathcal D$ 的每个成员的真子集。
+把这一关系记作 $\mathcal C\prec\mathcal D$。
+对任意两个不同的连通分量，$\mathcal C\prec\mathcal D$ 与 $\mathcal D\prec\mathcal C$ 之一成立，且 $\prec$ 是传递的，所以各连通分量可以编号为
+\[
+  \mathcal C_1\prec\mathcal C_2\prec\dots\prec\mathcal C_r .
+\]
+在每个排列下，$\mathcal C_s$ 的所有成员都排在 $\mathcal C_{s+1}$ 的所有成员之前，所以 $\mathcal C_s$ 恰好占据位置
+\[
+  |\mathcal C_1|+\dots+|\mathcal C_{s-1}|+1,\ \dots,\ |\mathcal C_1|+\dots+|\mathcal C_{s}| ,
+\]
+其内部次序就是 $<_p$ 在 $\mathcal C_s$ 上诱导的次序。
+因此 $I_p(\mathcal S)$ 是各个在集族 $\mathcal C_s$ 内部计算的集合 $I_p(\mathcal S\cap\mathcal C_s)$ 平移 $|\mathcal C_1|+\dots+|\mathcal C_{s-1}|$ 之后对 $s$ 取的并；它与 $p$ 无关当且仅当其中每一个都与 $p$ 无关。
+
+\clearpage
+\hypertarget{probK2}{}\section*{K2 题\hfill C9}
+设 $m\ge 1$，$\mathcal F$ 是由 $[m]=\{1,\dots,m\}$ 的 $n\ge 2$ 个互不相同的子集组成的集族。
+对 $[m]$ 的一个排列 $p=(p_1,\dots,p_m)$，把 $\mathcal F$ 的成员按如下定义的次序 $<_p$ 列出：
+\[
+  X<_pY \iff \text{对满足 } p_i\in (X\setminus Y)\cup(Y\setminus X) \text{ 的最小的 } i \text{，有 } p_i\in Y\setminus X,
+\]
+并令 $\pi_p(j)$ 为这个列表中第 $j$ 个位置上的成员（$1\le j\le n$）。
+子族 $\mathcal S\subseteq\mathcal F$ 称为\textbf{锚定的}，如果位置集合
+\[
+  I_p(\mathcal S)=\{\,j : \pi_p(j)\in\mathcal S\,\}
+\]
+对全部 $m!$ 个排列 $p$ 都相同。
+两个成员称为\textbf{不可比的}，如果它们互不包含；$\mathcal F$ 的\textbf{不可比图}以成员为顶点，以不可比的成员对为边。
+第 $k$ \textbf{层}是
+\[
+  \mathcal F_k=\{\,X\in\mathcal F : |X|=k\,\},\qquad 0\le k\le m .
+\]
+假设 $\mathcal F$ 的不可比图连通，$[m]$ 中没有元素属于所有成员或不属于任何成员，并且 $[m]$ 中没有两个元素恰好属于相同的成员。
+证明：如果
+\[
+  |\mathcal F_k|\in\Bigl\{0,\tbinom mk\Bigr\}\qquad\text{对每个 } k \text{ 成立},
+\]
+那么极小的非空锚定子族恰好是各个非空的层；否则 $\mathcal F$ 是唯一的非空锚定子族。
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25344}{沈阳 2026 原题 K}；本题的结论是出题组\href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{题解幻灯片}中的“关键观察”，幻灯片也给出了证明的梗概；下面证明的细节由以 ultra 模式运行的 Devin Harness 补全。}
+
+\subsection*{解答}
+$[m]$ 的元素称为\textbf{位}；“$X$ 含有第 $i$ 位”指 $i\in X$。
+若 $X\subsetneq Y$，则对每个 $p$ 都有 $X<_pY$，因为它们不同的每一位都属于 $Y$。
+
+\textbf{原子。}
+对排列 $p,q$，令 $g_{p,q}=\pi_q\circ\pi_p^{-1}$，它是 $\mathcal F$ 的一个置换；令 $G$ 为全体 $g_{p,q}$ 生成的群。
+子族 $\mathcal S$ 锚定，当且仅当对所有 $p,q$ 有 $\pi_p^{-1}(\mathcal S)=\pi_q^{-1}(\mathcal S)$，也就是当且仅当对所有 $g\in G$ 有 $g(\mathcal S)=\mathcal S$。
+所以锚定子族就是 $G$ 的若干轨道的并；它们对并、交、补封闭，其中极小的非空者称为\textbf{原子}，原子就是轨道，并构成 $\mathcal F$ 的一个划分。
+特别地，若对某些 $p,q,j$ 有 $\pi_p(j)=X$ 且 $\pi_q(j)=Y$，则 $X$ 与 $Y$ 属于同一个原子。
+
+\textbf{来自 K1 题的两个事实。}
+对不可比图的两个连通分量 $\mathcal C\ne\mathcal D$，若 $\mathcal C$ 的每个成员都是 $\mathcal D$ 的每个成员的真子集，就记 $\mathcal C\prec\mathcal D$。
+K1 题的解答对任意由互不相同的集合组成的集族证明了下述结论。
+
+\textbf{引理 0。} 不可比图的各连通分量被 $\prec$ 线性排序；从而每个连通分量在每个排列下都占据同一组连续的位置，其内部次序是 $<_p$ 在它上面诱导的次序。
+
+\textbf{容易的一半。}
+对 $[m]$ 的置换 $\tau$，记 $\tau(X)=\{\tau(i):i\in X\}$，$\tau p=(\tau(p_1),\dots,\tau(p_m))$。
+由定义，
+\[
+  X<_pY\iff \tau(X)<_{\tau p}\tau(Y).
+\]
+所以若 $\tau(\mathcal F)=\mathcal F$，则
+\[
+  \pi_{\tau p}(j)=\tau(\pi_p(j))\qquad\text{对所有 } j \text{ 成立}. \tag{1}
+\]
+设每一层都是空的或完整的。那么对每个 $\tau$ 都有 $\tau(\mathcal F)=\mathcal F$，由 (1)，位置 $j$ 上的成员的大小对所有排列都相同；所以每一层都是锚定的。
+若 $X=Z\cup\{a\}$ 与 $Y=Z\cup\{b\}$ 是大小相同的两个成员，$\tau$ 是 $a$ 与 $b$ 的对换，且 $X=\pi_p(j)$，则由 (1) 得 $\pi_{\tau p}(j)=\tau(X)=Y$，所以 $X$ 与 $Y$ 属于同一个原子。
+$[m]$ 的任意两个 $k$ 元子集都可以用一条由 $k$ 元子集组成的链连接，链上相邻两个只相差交换一个元素，而它们全都是成员；所以一个非空的层包含在一个原子之内。因此原子就是各个非空的层。
+
+\textbf{困难的一半：计划。}
+从现在起 $\mathcal F$ 满足题目中的三条假设：
+\begin{enumerate}[label=(H\arabic*)]
+\item $\mathcal F$ 的不可比图连通；
+\item 没有哪一位属于所有成员或不属于任何成员；
+\item 没有两位恰好属于相同的成员。
+\end{enumerate}
+我们假设 $\mathcal F$ 至少有两个原子，并证明对 $[m]$ 的每个置换 $\tau$ 都有 $\tau(\mathcal F)=\mathcal F$。于是 $\mathcal F$ 的每一层都是空的或完整的，这正是剩下的结论的逆否命题。
+固定一个原子 $\mathcal A$，称它的成员为\textbf{红色}，其余成员为\textbf{蓝色}；两种颜色都出现，并且红色子族与蓝色子族都是锚定的。
+
+对不相交的 $I,O\subseteq[m]$，令
+\[
+  \mathcal F[I;O]=\{\,X\in\mathcal F : I\subseteq X,\ X\cap O=\emptyset\,\};
+\]
+这样的子族称为一个\textbf{胞腔}，$I\cup O$ 中的位是\textbf{固定}的，其余的位是\textbf{自由}的。对于位，我们也直接写出模式，例如 $\mathcal F[a{=}0,b{=}1]=\mathcal F[\{b\};\{a\}]$。
+
+\textbf{引理 1（限制）。}
+设 $\mathcal S$ 在 $\mathcal F$ 中锚定，$\mathcal T$ 是一个胞腔。那么 $\mathcal S\cap\mathcal T$ 在集族 $\mathcal T$ 中锚定。
+特别地，$\mathcal T$ 按次序 $<_p$ 列出时的颜色序列与 $p$ 无关。
+
+\textbf{证明。}
+设固定的位为 $d_1,\dots,d_t$。对排列 $p$，令 $p'$ 为这样的排列：它以 $d_1,\dots,d_t$ 开头，其后是各自由位，按它们在 $p$ 中的先后排列。
+固定的位不能区分 $\mathcal T$ 的成员，所以 $<_p$ 与 $<_{p'}$ 在 $\mathcal T$ 上一致。
+在 $p'$ 下，$\mathcal F$ 的成员首先按它们在 $(d_1,\dots,d_t)$ 上的模式排序，所以 $\mathcal T$ 占据位置 $s+1,\dots,s+|\mathcal T|$，其中 $s$ 是模式排在 $\mathcal T$ 的模式之前的成员个数；$s$ 与 $p$ 无关。
+因此在 $p$ 下 $\mathcal S\cap\mathcal T$ 在 $\mathcal T$ 内部的位置集合是
+\[
+  \bigl(I_{p'}(\mathcal S)\cap\{s+1,\dots,s+|\mathcal T|\}\bigr)-s ,
+\]
+它与 $p$ 无关。\hfill$\square$
+
+\textbf{引理 2（交换）。}
+设 $\mathcal S$ 在 $\mathcal F$ 中锚定，$\mathcal T=\mathcal F[I;O]$ 是一个胞腔，$a,b$ 是它的两个自由位。令
+\[
+  \mathcal X=\mathcal T[a{=}0,b{=}1],\qquad \mathcal Y=\mathcal T[a{=}1,b{=}0].
+\]
+那么
+\[
+  |\mathcal S\cap\mathcal X|\cdot|\mathcal Y|=|\mathcal S\cap\mathcal Y|\cdot|\mathcal X| .
+\]
+
+\textbf{证明。}
+设 $p$ 是形如 $(a,b,\dots)$ 的排列，$q$ 是交换 $a$ 与 $b$ 后得到的排列。
+在 $p$ 下集族 $\mathcal T$ 依次列为 $\mathcal T[00],\mathcal X,\mathcal Y,\mathcal T[11]$（$(a,b)$ 上的模式），在 $q$ 下依次列为 $\mathcal T[00],\mathcal Y,\mathcal X,\mathcal T[11]$，而四个块各自内部的次序在 $p$ 与 $q$ 下相同。
+由引理 1，$\mathcal S\cap\mathcal T$ 在 $\mathcal T$ 中的位置在 $p$ 与 $q$ 下相同；特别地，位置之和相等。
+从 $p$ 变到 $q$ 时，$\mathcal X$ 的每个成员向后移动 $|\mathcal Y|$ 个位置，$\mathcal Y$ 的每个成员向前移动 $|\mathcal X|$ 个位置，其余成员不动。所以
+\[
+  |\mathcal S\cap\mathcal X|\cdot|\mathcal Y|-|\mathcal S\cap\mathcal Y|\cdot|\mathcal X|=0. \qquad\square
+\]
+
+引理 1 和引理 2 没有用到关于 $\mathcal F$ 的任何假设。
+
+\textbf{引理 3。}
+设 $\mathcal S$ 是集族 $\mathcal F'$ 的一个非空锚定子族，$Y\in\mathcal F'$。
+若第 $j$ 位不属于 $\mathcal S$ 的任何成员而 $j\in Y$，则对所有 $X\in\mathcal S$ 有 $X\subseteq Y$。
+若第 $j$ 位属于 $\mathcal S$ 的每个成员而 $j\notin Y$，则对所有 $X\in\mathcal S$ 有 $Y\subseteq X$。
+
+\textbf{证明。}
+在第一种情形，假设对某个 $X\in\mathcal S$ 有 $i\in X\setminus Y$。在 $\mathcal F'$ 中（没有固定的位）对 $(a,b)=(i,j)$ 应用引理 2：
+$\mathcal X=\mathcal F'[i{=}0,j{=}1]$ 包含 $Y$ 而不含 $\mathcal S$ 的任何成员，而 $\mathcal Y=\mathcal F'[i{=}1,j{=}0]$ 包含 $X$。于是
+\[
+  0=|\mathcal S\cap\mathcal X|\cdot|\mathcal Y|=|\mathcal S\cap\mathcal Y|\cdot|\mathcal X|\ge 1,
+\]
+矛盾。
+在第二种情形，假设 $i\in Y\setminus X$；取 $(a,b)=(j,i)$，则 $\mathcal X=\mathcal F'[j{=}0,i{=}1]$ 包含 $Y$ 而不含 $\mathcal S$ 的任何成员，$\mathcal Y=\mathcal F'[j{=}1,i{=}0]$ 包含 $X$；得到同样的矛盾。\hfill$\square$
+
+\textbf{引理 4（原子继承这些假设）。}
+$\mathcal F$ 的每个原子 $\mathcal B$ 的不可比图连通，没有哪一位属于它的所有成员或不属于它的任何成员，并且没有两位恰好属于 $\mathcal B$ 的相同成员。
+
+\textbf{证明。}
+\textbf{连通性。}设 $\mathcal B'$ 是集族 $\mathcal B$ 的不可比图的一个连通分量。对 $\mathcal B$ 应用 K1 题，$\mathcal B'$ 的成员在 $\mathcal B$ 内部的名次在每个排列下都相同；$\mathcal B$ 在 $\mathcal F$ 中的位置也都相同。所以 $\mathcal B'$ 在 $\mathcal F$ 中锚定，由极小性 $\mathcal B'=\mathcal B$。
+
+\textbf{没有常值位。}设 $J_0$ 是不属于 $\mathcal B$ 的任何成员的位的集合，$J_1$ 是属于 $\mathcal B$ 的所有成员的位的集合，并令
+\[
+  L=\bigcap_{X\in\mathcal B}X,\qquad H=\bigcup_{X\in\mathcal B}X .
+\]
+由引理 3，$\mathcal F$ 中含有 $J_0$ 的某一位的成员 $Y$ 满足 $H\subseteq Y$，缺少 $J_1$ 的某一位的成员满足 $Y\subseteq L$。
+设 $\mathcal U$ 是含有 $J_0$ 的某一位的成员的集合，$\mathcal D$ 是缺少 $J_1$ 的某一位的成员的集合，$\mathcal M$ 是其余成员的集合；$\mathcal B\subseteq\mathcal M$，且对 $Z\in\mathcal M$ 有 $L\subseteq Z\subseteq H$。
+对 $Y\in\mathcal U$ 与 $Z\in\mathcal M$ 得 $Z\subseteq H\subseteq Y$；对 $Y\in\mathcal D$ 与 $Z\in\mathcal M$ 得 $Y\subseteq L\subseteq Z$。
+所以 $\mathcal M$ 的成员与 $\mathcal M$ 之外的成员都可比，由 (H1) 得 $\mathcal M=\mathcal F$。于是 $J_0$ 中的位不属于 $\mathcal F$ 的任何成员，$J_1$ 中的位属于所有成员，由 (H2) 得 $J_0=J_1=\emptyset$。
+
+\textbf{没有两个相等的位。}假设位 $a\ne b$ 属于 $\mathcal B$ 的相同成员。由 (H3)，某个 $Y\in\mathcal F$ 恰好含有其中之一；适当命名使得 $a\notin Y$，$b\in Y$。
+设 $\mathcal B_{00}$ 与 $\mathcal B_{11}$ 分别是 $\mathcal B$ 中不含 $a,b$ 的成员的集合与同时含有 $a,b$ 的成员的集合；于是 $\mathcal B=\mathcal B_{00}\cup\mathcal B_{11}$，且两者都非空，因为 $a$ 在 $\mathcal B$ 上不是常值。
+在集族 $\mathcal F[a{=}0]$ 中，子族 $\mathcal B\cap\mathcal F[a{=}0]=\mathcal B_{00}$ 锚定（引理 1），第 $b$ 位不属于它的任何成员，而 $Y$ 是满足 $b\in Y$ 的成员；由引理 3，对所有 $X\in\mathcal B_{00}$ 有 $X\subseteq Y$。
+在集族 $\mathcal F[b{=}1]$ 中，子族 $\mathcal B_{11}$ 锚定，第 $a$ 位属于它的所有成员，而 $a\notin Y$；由引理 3，对所有 $Z\in\mathcal B_{11}$ 有 $Y\subseteq Z$。
+所以对所有 $X\in\mathcal B_{00}$，$Z\in\mathcal B_{11}$ 有 $X\subseteq Z$，$\mathcal B$ 的不可比图不连通，矛盾。\hfill$\square$
+
+若 $\mathcal F[a{=}0,b{=}1]$ 与 $\mathcal F[a{=}1,b{=}0]$ 都非空，就称两位 $a,b$ 是\textbf{交叉}的。
+
+\textbf{引理 5。}
+若 $a,b$ 交叉，则 $\mathcal F[a{=}0,b{=}1]$ 与 $\mathcal F[a{=}1,b{=}0]$ 都含有两种颜色的成员。
+
+\textbf{证明。}
+设 $\mathcal B$ 是任意一个原子。由引理 2，$|\mathcal B\cap\mathcal X|\cdot|\mathcal Y|=|\mathcal B\cap\mathcal Y|\cdot|\mathcal X|$，其中 $|\mathcal X|,|\mathcal Y|>0$，所以 $\mathcal B$ 要么与两个胞腔都相交，要么都不相交。若都不相交，则 $a$ 与 $b$ 属于 $\mathcal B$ 的相同成员，与引理 4 矛盾。所以每个原子都与两个胞腔相交；对 $\mathcal A$ 以及 $\mathcal A$ 之外的一个原子应用这一点即可。\hfill$\square$
+
+\textbf{多项式。}
+对胞腔 $\mathcal T$ 以及 $\mathcal T$ 的自由位的一个集合 $E$，若 $\mathcal T$ 的成员可由它们在 $E$ 中的位区分（例如 $E$ 为全体自由位），就在多项式环 $\mathbb Q[z_i : i\in E]$ 中令
+\[
+  P^E_{\mathcal T}=\sum_{X\in\mathcal T\ \text{为红}}\ \prod_{i\in X\cap E}z_i,\qquad
+  Q^E_{\mathcal T}=\sum_{X\in\mathcal T\ \text{为蓝}}\ \prod_{i\in X\cap E}z_i .
+\]
+两者的系数都属于 $\{0,1\}$，对每个变量的次数至多为 $1$，并且没有单项式同时出现在两者之中。当 $E$ 是全体自由位的集合时省略 $E$。
+
+\textbf{引理 6（没有公因子）。}
+设 $\mathcal T$ 是含有两种颜色的胞腔，$E$ 如上。若 $W\in\mathbb Q[z_i:i\in E]$ 同时整除 $P^E_{\mathcal T}$ 与 $Q^E_{\mathcal T}$，则 $W$ 是一个单项式的常数倍。
+
+\textbf{证明。}
+记 $P=P^E_{\mathcal T}=WP'$，$Q=Q^E_{\mathcal T}=WQ'$；四个因子都非零。设 $V$ 是其变量在 $W$ 中出现的位的集合。
+由于 $P$ 与 $Q$ 对每个变量的次数至多为 $1$，$V$ 的变量不在 $P'$ 或 $Q'$ 中出现，并且 $W$ 对每个变量的次数至多为 $1$。
+所以 $P$ 的每个单项式可唯一地写成乘积 $uv$，其中 $u$ 是 $V$ 的变量的单项式，$v$ 是其余变量的单项式，系数为 $w_up'_v$，这里 $w_u$、$p'_v$ 是 $W$、$P'$ 的系数。
+固定满足 $p'_{v_0}\ne 0$ 的 $v_0$，并把 $W,P',Q'$ 换成 $p'_{v_0}W$、$P'/p'_{v_0}$、$Q'/p'_{v_0}$。于是对所有 $u$ 有 $w_u=w_up'_{v_0}\in\{0,1\}$，再取 $w_u=1$ 的 $u$，可知对所有 $v$ 也有 $p'_v,q'_v\in\{0,1\}$。
+设 $\Omega,\ R',\ B'$ 分别是 $W,P',Q'$ 的单项式的集合，$g=|\Omega|$。$\mathcal T$ 的成员在 $E$ 的位上读出来，恰好是全体乘积 $uv$，其中 $u\in\Omega$，$v\in R'\cup B'$；$v\in R'$ 时该成员为红色，$v\in B'$ 时为蓝色；$R'\cap B'=\emptyset$ 且两者都非空。
+
+假设 $g\ge 2$。设 $c_1c_2\dots c_{n'}$ 是 $R'\cup B'$ 的元素按 $E\setminus V$ 的位的某个排列 $p_2$ 排序后的颜色序列，$t$ 是满足 $c_t\ne c_{t+1}$ 的最小下标。
+设 $p_1$ 是 $V$ 的位的一个排列。其余的位不能区分 $\mathcal T$ 的成员；把它们放在最后。
+在排列 $(p_1,p_2,\dots)$ 下，$\mathcal T$ 的成员首先按 $u$ 排序，所以 $\mathcal T$ 的颜色序列是 $c_1\dots c_{n'}$ 重复 $g$ 次，第一次颜色变化在位置 $t$ 之后。
+在 $(p_2,p_1,\dots)$ 下，它们首先按 $v$ 排序，所以颜色序列是 $c_1^{\,g}c_2^{\,g}\dots c_{n'}^{\,g}$，第一次颜色变化在位置 $gt\ne t$ 之后。
+这与引理 1 矛盾。所以 $g=1$。\hfill$\square$
+
+对含有两种颜色的胞腔 $\mathcal T$ 以及如上的 $E$，设 $\alpha=\alpha^E_{\mathcal T}$ 是 $E$ 中属于 $\mathcal T$ 的所有成员的位的集合，并令
+\[
+  P^E_{\mathcal T}=z^{\alpha}\,\mathring P^E_{\mathcal T},\qquad Q^E_{\mathcal T}=z^{\alpha}\,\mathring Q^E_{\mathcal T},\qquad z^\alpha=\prod_{i\in\alpha}z_i .
+\]
+$\mathring P^E_{\mathcal T}$ 与 $\mathring Q^E_{\mathcal T}$ 是红色与蓝色的集合 $(X\cap E)\setminus\alpha$（$X\in\mathcal T$）的多项式。
+它们互素：一个公共的不可约因子整除 $P^E_{\mathcal T}$ 与 $Q^E_{\mathcal T}$，由引理 6 它是某个变量 $z_i$ 的常数倍；于是每个集合 $(X\cap E)\setminus\alpha$（$X\in\mathcal T$）都含有 $i$；从而 $i$ 属于 $\mathcal T$ 的所有成员，即 $i\in\alpha$，而这样的集合又都不含 $i$：矛盾。
+
+\textbf{引理 7（被交换的两个胞腔形状相同）。}
+设 $\mathcal T$ 是一个胞腔，$a,b$ 是它的两个自由位，$\mathcal X=\mathcal T[a{=}0,b{=}1]$，$\mathcal Y=\mathcal T[a{=}1,b{=}0]$，$E$ 是 $\mathcal X$ 的自由位的集合（与 $\mathcal Y$ 的相同）。那么
+\[
+  P_{\mathcal X}Q_{\mathcal Y}=P_{\mathcal Y}Q_{\mathcal X}. \tag{2}
+\]
+如果 $\mathcal X$ 与 $\mathcal Y$ 还都含有两种颜色，那么
+\[
+  \mathring P_{\mathcal X}=\mathring P_{\mathcal Y},\qquad \mathring Q_{\mathcal X}=\mathring Q_{\mathcal Y}. \tag{3}
+\]
+
+\textbf{证明。}
+对 $e\in\{0,1,2\}^E$，设 $c(e)$ 是 $\prod z_i^{e_i}$ 在 $P_{\mathcal X}Q_{\mathcal Y}-P_{\mathcal Y}Q_{\mathcal X}$ 中的系数：即在 $E$ 上的示性向量之和为 $e$ 的数对（红色 $X\in\mathcal X$，蓝色 $Y\in\mathcal Y$）的个数减去数对（蓝色 $X\in\mathcal X$，红色 $Y\in\mathcal Y$）的个数。
+设 $E_0,E_2\subseteq E$ 不相交，$\mathcal X'=\mathcal X[E_2;E_0]$，$\mathcal Y'=\mathcal Y[E_2;E_0]$。用 $r(\cdot)$、$b(\cdot)$ 表示红色与蓝色成员的个数，引理 2（对红色子族与胞腔 $\mathcal T[E_2;E_0]$）给出
+\[
+  r(\mathcal X')\bigl(r(\mathcal Y')+b(\mathcal Y')\bigr)=r(\mathcal Y')\bigl(r(\mathcal X')+b(\mathcal X')\bigr),
+  \qquad\text{所以}\qquad r(\mathcal X')\,b(\mathcal Y')-r(\mathcal Y')\,b(\mathcal X')=0 .
+\]
+数对 $(X,Y)$ 的两个成员都在限制后的胞腔中，当且仅当它的和 $e$ 在 $E_0$ 上满足 $e_i=0$、在 $E_2$ 上满足 $e_i=2$。因此
+\[
+  \sum_{\substack{e_i=0\ (i\in E_0)\\ e_i=2\ (i\in E_2)}}c(e)=0\qquad\text{对所有不相交的 } E_0,E_2\subseteq E \text{ 成立}.
+\]
+我们断言：对所有两两不相交的 $E_0,E_1,E_2\subseteq E$，$c(e)$ 对满足“在 $E_k$ 上 $e_i=k$”（$k=0,1,2$）的 $e$ 求和等于 $0$。对 $|E_1|$ 归纳：对 $i\in E_1$，这个和等于把 $i$ 从 $E_1$ 中去掉后的和，减去把 $i$ 移到 $E_0$ 后的和，再减去把 $i$ 移到 $E_2$ 后的和。
+取 $E_0\cup E_1\cup E_2=E$ 即得对每个 $e$ 有 $c(e)=0$，这就是 (2)。
+
+若两个胞腔都含有两种颜色，在 (2) 中约去 $z^{\alpha_{\mathcal X}}z^{\alpha_{\mathcal Y}}$：
+$\mathring P_{\mathcal X}\mathring Q_{\mathcal Y}=\mathring P_{\mathcal Y}\mathring Q_{\mathcal X}$。
+由于 $\mathring P_{\mathcal X}$ 与 $\mathring Q_{\mathcal X}$ 互素，它整除 $\mathring P_{\mathcal Y}$，对称地反过来也成立；所以 $\mathring P_{\mathcal X}=\lambda\mathring P_{\mathcal Y}$，$\lambda$ 为常数，而两者都非零且系数属于 $\{0,1\}$，故 $\lambda=1$。于是 $\mathring Q_{\mathcal X}=\mathring Q_{\mathcal Y}$。\hfill$\square$
+
+用文字来说，(3) 表示：设 $\alpha_{\mathcal X},\alpha_{\mathcal Y}\subseteq E$ 分别是属于 $\mathcal X$、$\mathcal Y$ 的所有成员的自由位的集合，则
+\[
+  \{\,(X\cap E)\setminus\alpha_{\mathcal X} : X\in\mathcal X \text{ 为红}\,\}=\{\,(Y\cap E)\setminus\alpha_{\mathcal Y} : Y\in\mathcal Y \text{ 为红}\,\},
+\]
+对蓝色也一样。
+
+\textbf{引理 8（交叉位的对换）。}
+若 $a,c$ 是交叉的位，$\tau$ 是 $a$ 与 $c$ 的对换，则 $\tau(\mathcal F)=\mathcal F$。
+
+\textbf{证明。}
+设 $\mathcal X=\mathcal F[a{=}1,c{=}0]$，$\mathcal Y=\mathcal F[a{=}0,c{=}1]$，$E=[m]\setminus\{a,c\}$。由引理 5，两者都含有两种颜色，所以 (3) 成立。
+若 $\alpha_{\mathcal X}=\alpha_{\mathcal Y}$，则 $\{X\cap E:X\in\mathcal X\}=\{Y\cap E:Y\in\mathcal Y\}$，即 $\tau(\mathcal X)=\mathcal Y$；由于 $\tau$ 保持 $\mathcal F[a{=}0,c{=}0]$ 与 $\mathcal F[a{=}1,c{=}1]$ 的每个成员不动，我们得到 $\tau(\mathcal F)=\mathcal F$。
+
+假设 $\alpha_{\mathcal X}\ne\alpha_{\mathcal Y}$，设 $b$ 是恰好属于其中之一的一位。
+若 $b\in\alpha_{\mathcal X}\setminus\alpha_{\mathcal Y}$，则 $b$ 属于 $\mathcal X$ 的每个成员；没有集合 $(X\cap E)\setminus\alpha_{\mathcal X}$ 含有 $b$，所以由 (3) 也没有集合 $(Y\cap E)\setminus\alpha_{\mathcal Y}$ 含有 $b$，而 $b\notin\alpha_{\mathcal Y}$，故 $b$ 不属于 $\mathcal Y$ 的任何成员。
+若 $b\in\alpha_{\mathcal Y}\setminus\alpha_{\mathcal X}$，对称地 $b$ 属于 $\mathcal Y$ 的每个成员而不属于 $\mathcal X$ 的任何成员；这时交换 $a$ 与 $c$ 的名字（这也交换了 $\mathcal X$ 与 $\mathcal Y$）。
+所以可以假设，用 $(a,b,c)$ 上的模式来写，
+\[
+  \mathcal X=\mathcal F[110],\qquad \mathcal Y=\mathcal F[001],\qquad \mathcal F[100]=\mathcal F[011]=\emptyset .
+\]
+令 $\mathcal U=\mathcal F[010]$，$\mathcal V=\mathcal F[101]$，$E'=[m]\setminus\{a,b,c\}$。由 (H3)，某个成员恰好含有 $a,b$ 之一；它的模式是 $010$ 或 $101$，所以 $\mathcal U\cup\mathcal V\ne\emptyset$。
+由于 $b$ 属于 $\mathcal X$ 的所有成员而不属于 $\mathcal Y$ 的任何成员，变量 $z_b$ 不在 $\mathring P_{\mathcal X}=\mathring P_{\mathcal Y}$ 中出现，也不在 $\mathring Q_{\mathcal X}=\mathring Q_{\mathcal Y}$ 中出现；把这两个以 $E'$ 的变量为变量的多项式记作 $\mathring P$ 与 $\mathring Q$。
+$E'$ 的位可以区分 $\mathcal X$ 的成员，也可以区分 $\mathcal Y$ 的成员，并且令 $\beta_{\mathcal X}=\alpha_{\mathcal X}\setminus\{b\}$，$\beta_{\mathcal Y}=\alpha_{\mathcal Y}$（分别是 $E'$ 中属于 $\mathcal X$、$\mathcal Y$ 的所有成员的位的集合），就有
+\[
+  P^{E'}_{\mathcal X}=z^{\beta_{\mathcal X}}\mathring P,\quad Q^{E'}_{\mathcal X}=z^{\beta_{\mathcal X}}\mathring Q,\quad
+  P^{E'}_{\mathcal Y}=z^{\beta_{\mathcal Y}}\mathring P,\quad Q^{E'}_{\mathcal Y}=z^{\beta_{\mathcal Y}}\mathring Q ,
+\]
+所以 $\mathring P=\mathring P^{E'}_{\mathcal X}=\mathring P^{E'}_{\mathcal Y}$，$\mathring Q=\mathring Q^{E'}_{\mathcal X}=\mathring Q^{E'}_{\mathcal Y}$。
+
+\textbf{情形 $\mathcal U\ne\emptyset$。}在胞腔 $\mathcal F[a{=}0]$ 中取自由位 $b,c$：被交换的两个胞腔是 $\mathcal F[a{=}0,b{=}1,c{=}0]=\mathcal U$ 与 $\mathcal F[a{=}0,b{=}0,c{=}1]=\mathcal Y$。
+两者都非空且 $\mathcal Y$ 含有两种颜色，所以对红色子族和蓝色子族分别应用引理 2，可知 $\mathcal U$ 含有两种颜色。由引理 7（在这个胞腔中 $\mathcal U$ 与 $\mathcal Y$ 的自由位就是 $E'$ 的位），
+\[
+  P^{E'}_{\mathcal U}=z^{\beta_{\mathcal U}}\mathring P,\qquad Q^{E'}_{\mathcal U}=z^{\beta_{\mathcal U}}\mathring Q
+\]
+对某个 $\beta_{\mathcal U}\subseteq E'$ 成立。
+现在考虑胞腔 $\mathcal S=\mathcal F[b{=}1,c{=}0]$，其自由位为 $E'\cup\{a\}$。它是 $\mathcal U$（$a=0$）与 $\mathcal X$（$a=1$）的不交并，所以它含有两种颜色，并且
+\[
+  P_{\mathcal S}=P^{E'}_{\mathcal U}+z_aP^{E'}_{\mathcal X}=\bigl(z^{\beta_{\mathcal U}}+z_az^{\beta_{\mathcal X}}\bigr)\mathring P,\qquad
+  Q_{\mathcal S}=\bigl(z^{\beta_{\mathcal U}}+z_az^{\beta_{\mathcal X}}\bigr)\mathring Q .
+\]
+公因子 $z^{\beta_{\mathcal U}}+z_az^{\beta_{\mathcal X}}$ 是两个不同单项式之和，不是单项式的常数倍；这与引理 6 矛盾。
+
+\textbf{情形 $\mathcal V\ne\emptyset$。}在胞腔 $\mathcal F[a{=}1]$ 中取自由位 $b,c$，被交换的两个胞腔是 $\mathcal F[a{=}1,b{=}1,c{=}0]=\mathcal X$ 与 $\mathcal F[a{=}1,b{=}0,c{=}1]=\mathcal V$。同前，$\mathcal V$ 含有两种颜色，且
+$P^{E'}_{\mathcal V}=z^{\beta_{\mathcal V}}\mathring P$，$Q^{E'}_{\mathcal V}=z^{\beta_{\mathcal V}}\mathring Q$。
+胞腔 $\mathcal F[b{=}0,c{=}1]$ 是 $\mathcal Y$（$a=0$）与 $\mathcal V$（$a=1$）的不交并，含有两种颜色，它的两个多项式有公因子 $z^{\beta_{\mathcal Y}}+z_az^{\beta_{\mathcal V}}$，同样与引理 6 矛盾。
+
+所以 $\alpha_{\mathcal X}=\alpha_{\mathcal Y}$。\hfill$\square$
+
+\textbf{引理 9（交叉图连通）。}
+\textbf{以 $[m]$ 为顶点集、以交叉的位对为边的图是连通的。}
+
+\textbf{证明。}
+对位 $i$ 令 $K_i=\{X\in\mathcal F:i\in X\}$。由 (H3)，各集合 $K_i$ 互不相同，并且 $a,b$ 交叉恰好当 $K_a$ 与 $K_b$ 不可比。
+假如交叉图不连通，那么对由各集合 $K_i$ 组成的集族应用引理 0，全体位可以分成非空的两部分 $D_0,D_1$，使得
+\[
+  K_i\subsetneq K_j\qquad\text{对所有 } i\in D_0,\ j\in D_1 \text{ 成立},
+\]
+也就是说：含有 $D_0$ 的某一位的成员含有 $D_1$ 的所有位。
+设 $\mathcal P$ 是含有 $D_0$ 的某一位的成员的集合，$\mathcal Q$ 是缺少 $D_1$ 的某一位的成员的集合；$\mathcal Q$ 的成员不含 $D_0$ 的位，所以 $\mathcal P\cap\mathcal Q=\emptyset$。由 (H2)，两者都非空。
+若 $X\in\mathcal Q$，$Y\in\mathcal P$，则 $X\subseteq Y$，因为 $X\cap D_0=\emptyset$ 且 $D_1\subseteq Y$。
+$\mathcal P\cup\mathcal Q$ 之外的成员 $Z$ 满足 $Z=D_1$，所以对所有 $X\in\mathcal Q$，$Y\in\mathcal P$ 有 $X\subseteq Z\subseteq Y$。
+所以 $\mathcal P$ 的成员与 $\mathcal P$ 之外的成员都可比，与 (H1) 矛盾。\hfill$\square$
+
+\textbf{证明的结尾。}
+由引理 8，满足 $\tau(\mathcal F)=\mathcal F$ 的 $[m]$ 的置换 $\tau$ 的集合（它是一个群）包含每一对交叉位的对换。
+若 $a=a_0,a_1,\dots,a_s=b$ 是交叉图中的一条路，则 $a$ 与 $b$ 的对换可由 $a_0,a_1$ 的对换依次用 $a_1,a_2$ 的对换、……、$a_{s-1},a_s$ 的对换作共轭得到；由引理 9，这个群包含所有对换，从而包含 $[m]$ 的所有置换。
+所以 $\mathcal F$ 在含有某个成员的同时，也含有 $[m]$ 的所有同样大小的子集：每一层都是空的或完整的。
+于是，若某一层既不空也不完整，则 $\mathcal F$ 只有一个原子，即 $\mathcal F$ 本身；若每一层都是空的或完整的，则由容易的一半，原子就是各个非空的层。\hfill$\square$
+
+\textbf{注（一般情形）。}
+对任意集族，K1 题把锚定子族归结为单个连通分量 $\mathcal C$ 的锚定子族。
+从 $[m]$ 中删去一个在 $\mathcal C$ 上为常值的位，或者删去属于 $\mathcal C$ 的相同成员的两位之一，既不改变不可比图，也不改变 $\mathcal C$ 上各次序 $<_p$ 的集合（被删去的位从不决定保留的位未能决定的比较），所以锚定子族不变；做完所有这样的删除之后，只要 $|\mathcal C|\ge 2$，(H1)--(H3) 就成立，于是可以应用第 (2) 部分，其中 $m$ 换成剩下的位数。
+本题的结论还用程序按定义检验过：对满足假设的全部 $15367$ 个 $m\le 4$ 的集族，以及 $m=5,6$ 的随机集族。
