@@ -1,0 +1,112 @@
+\clearpage
+\hypertarget{probE}{}\section*{E 题\hfill C3}
+一个游戏有两关，每一关都有自己的奖池。
+初始时第 $1$ 关的奖池中有 $a\ge 0$ 张空票和一张奖票，第 $2$ 关的奖池中有 $b\ge 0$ 张空票和一张奖票。
+玩家从第 $1$ 关开始。
+每一回合，玩家从当前关卡的奖池中等概率随机抽出一张票，抽出的票从该奖池中永久移除。
+\begin{itemize}[label=$\bullet$]
+\item 若在第 $1$ 关抽到奖票，玩家进入第 $2$ 关；若在第 $2$ 关抽到奖票，游戏结束。
+\item 若在第 $1$ 关抽到空票，玩家留在第 $1$ 关。
+\item 若在第 $2$ 关抽到空票，玩家回到第 $1$ 关，并且第 $1$ 关的奖池中新增一张空票和一张奖票。
+\end{itemize}
+玩家在另一关时，奖池中的票保持不变。
+证明：游戏回合数的期望为
+\[
+  \frac{3(b+2)}{2}+\frac{(a-2)\left(b+2^{-(b+1)}\right)}{b+1}.
+\]
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25338}{2026 沈阳站 E 题}；原题 $n=2$ 的情形，写成封闭形式。
+一次访问中抽到的空票数服从均匀分布，这是出题组题解中的观察~2；封闭形式由以 ultra 模式运行的 Devin Harness 推出，并已用程序对所有 $a,b\le 40$ 验证。}
+
+\subsection*{解答}
+\textbf{对一个奖池的一次访问。}
+设一个奖池中有 $m$ 张空票和恰好一张奖票，从中等概率随机地不放回抽票。
+前 $j$ 次抽到的全是空票的概率为
+\[
+  \prod_{t=0}^{j-1}\frac{m-t}{m+1-t}=\frac{m+1-j}{m+1}\qquad(0\le j\le m+1).
+\]
+因此，抽到奖票之前抽出的空票数在 $\{0,1,\ldots,m\}$ 上均匀分布，均值为 $\frac m2$。
+这一结论在以这些抽取之前发生的任何事情为条件时仍然成立，因为无论过去如何，每次抽取都在现有的票中均匀进行。
+
+\textbf{游戏的结构。}
+第 $2$ 关的奖池从不增加票，所以在第 $2$ 关进行的抽取就是从 $b$ 张空票和一张奖票中不放回地抽取。
+设 $\mathrm{Falls}$ 为在第 $2$ 关抽到的空票数；游戏在第 $2$ 关共有 $\mathrm{Falls}+1$ 个回合。
+在第 $2$ 关的前 $k-1$ 次抽取都是空票的条件下，并且以第 $2$ 关第 $k$ 次抽取之前发生的其他一切为条件，这次抽取是空票的概率为 $\frac{b+1-k}{b+2-k}$。
+于是，对 $0\le k\le b$，
+\[
+  \Pr[\mathrm{Falls}\ge k]=\frac{b+1-k}{b+1},
+  \qquad
+  \mathbb{E}[\mathrm{Falls}+1]=\sum_{k=0}^{b}\frac{b+1-k}{b+1}=\frac{b+2}{2}.
+\]
+
+玩家共 $\mathrm{Falls}+1$ 次访问第 $1$ 关，编号为 $0,1,\ldots,\mathrm{Falls}$：第 $0$ 次访问是游戏的开始，第 $k\ge 1$ 次访问紧接在第 $2$ 关抽到第 $k$ 张空票之后。
+每次访问以抽到奖票结束。
+每次访问开始时，第 $1$ 关的奖池中恰有一张奖票：游戏开始时如此，一次访问移走这张奖票，而引出下一次访问的那次回退又添上一张。
+对 $k\le \mathrm{Falls}$，设 $\mathrm{Blanks}_k$ 为第 $k$ 次访问开始时第 $1$ 关奖池中的空票数，$\mathrm{Drawn}_k$ 为第 $k$ 次访问期间抽到的空票数。
+那么
+\[
+  \mathrm{Blanks}_0=a,\qquad \mathrm{Blanks}_{k}=\mathrm{Blanks}_{k-1}-\mathrm{Drawn}_{k-1}+1\quad(1\le k\le\mathrm{Falls}),
+\]
+第 $k$ 次访问用去 $\mathrm{Drawn}_k+1$ 个回合，游戏的总回合数为
+\[
+  \mathrm{Turns}=(\mathrm{Falls}+1)+\sum_{k=0}^{\mathrm{Falls}}\left(\mathrm{Drawn}_k+1\right).
+\]
+
+\textbf{一次访问开始时空票数的均值。}
+对 $0\le k\le b$，令
+\[
+  \mathrm{mean}_k=\mathbb{E}\left[\mathrm{Blanks}_k \mid \mathrm{Falls}\ge k\right].
+\]
+我们断言
+\[
+  \mathrm{mean}_k=2+\frac{a-2}{2^{k}}.
+\]
+对 $k=0$，这就是 $\mathrm{Blanks}_0=a$。
+设 $1\le k\le b$。
+事件 $\mathrm{Falls}\ge k-1$ 由第 $k-1$ 次访问开始之前发生的事情决定。
+以这段过去为条件，在 $\mathrm{Falls}\ge k-1$ 且 $\mathrm{Blanks}_{k-1}=m$ 时，由第一段知 $\mathrm{Drawn}_{k-1}$ 在 $\{0,\ldots,m\}$ 上均匀分布，所以
+\[
+  \mathbb{E}\left[\mathrm{Blanks}_{k-1}-\mathrm{Drawn}_{k-1}+1 \mid \mathrm{Falls}\ge k-1\right]
+  =\frac{\mathrm{mean}_{k-1}}{2}+1 .
+\]
+第 $k-1$ 次访问之后的下一次抽取是第 $2$ 关的第 $k$ 次抽取；以它之前的一切（特别是 $\mathrm{Blanks}_{k-1}-\mathrm{Drawn}_{k-1}+1$ 的取值）为条件，它是空票（即 $\mathrm{Falls}\ge k$）的概率都是同一个值 $\frac{b+1-k}{b+2-k}$。
+因此再以 $\mathrm{Falls}\ge k$ 为条件不改变上面的期望，于是
+\[
+  \mathrm{mean}_k=\frac{\mathrm{mean}_{k-1}}{2}+1 .
+\]
+所断言的公式满足这个递推式和初值，断言得证。
+
+\textbf{期望。}
+以第 $k$ 次访问之前的过去为条件，在 $\mathrm{Falls}\ge k$ 且 $\mathrm{Blanks}_k=m$ 时，$\mathrm{Drawn}_k+1$ 的均值为 $\frac m2+1$，所以
+\[
+  \mathbb{E}\left[\mathrm{Drawn}_k+1 \mid \mathrm{Falls}\ge k\right]=\frac{\mathrm{mean}_k}{2}+1=2+\frac{a-2}{2^{k+1}} .
+\]
+把对各次访问的求和写成对所有 $k$ 的求和并乘上事件 $\mathrm{Falls}\ge k$ 的示性函数，得
+\begin{align*}
+  \mathbb{E}[\mathrm{Turns}]
+  &=\mathbb{E}[\mathrm{Falls}+1]+\sum_{k=0}^{b}\Pr[\mathrm{Falls}\ge k]\cdot
+     \mathbb{E}\left[\mathrm{Drawn}_k+1 \mid \mathrm{Falls}\ge k\right]\\
+  &=\frac{b+2}{2}+\sum_{k=0}^{b}\frac{b+1-k}{b+1}\left(2+\frac{a-2}{2^{k+1}}\right)\\
+  &=\frac{b+2}{2}+(b+2)+\frac{a-2}{b+1}\sum_{k=0}^{b}\frac{b+1-k}{2^{k+1}} .
+\end{align*}
+剩下只需计算
+\[
+  \mathrm{sum}_b=\sum_{k=0}^{b}\frac{b+1-k}{2^{k+1}} .
+\]
+我们有 $\mathrm{sum}_0=\frac12$，并且对 $b\ge 1$，
+\[
+  \mathrm{sum}_b-\mathrm{sum}_{b-1}=\sum_{k=0}^{b}\frac{1}{2^{k+1}}=1-2^{-(b+1)},
+\]
+所以
+\[
+  \mathrm{sum}_b=\frac12+\sum_{j=1}^{b}\left(1-2^{-(j+1)}\right)=\frac12+b-\left(\frac12-2^{-(b+1)}\right)=b+2^{-(b+1)} .
+\]
+因此
+\[
+  \mathbb{E}[\mathrm{Turns}]=\frac{3(b+2)}{2}+\frac{(a-2)\left(b+2^{-(b+1)}\right)}{b+1}. \qquad\blacksquare
+\]
+
+\textbf{注。}
+对 $a=0$，$b=1$，公式给出 $\frac92-\frac{2\cdot\frac54}{2}=\frac{13}{4}$，即原题说明中的数值。
+对 $a=2$，期望恰为 $\frac{3(b+2)}{2}$：此时每次访问第 $1$ 关开始时平均有两张空票。
