@@ -1,0 +1,59 @@
+\clearpage
+\hypertarget{algoH}{}
+\section*{Problem H\hfill{\normalsize Constructive, Cartesian tree\quad Medium-Easy}}
+An $n\times n$ board carries $n$ rooks, one in every row and one in every column, numbered $1,\ldots,n$.
+Colour every cell with one of the colours $1,\ldots,n$ so that
+\begin{itemize}[label=$\bullet$]
+\item the cells of each colour form a convex four-connected region: they are connected through shared sides, and in every row and in every column they are consecutive cells;
+\item rook $k$ stands on a cell of colour $k$;
+\item the given rooks are the only way to choose $n$ cells, no two in a row or column, one of each colour.
+\end{itemize}
+Output any such colouring; one always exists.
+
+Bounds: $2\le n\le 9$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25341}{Shenyang 2026 Problem H: Perfect Puzzle}. Time limit 1 s, memory limit 1024 MB. Target complexity: $O(n^2)$.}
+
+\subsection*{Solution outline}
+\textbf{A sufficient condition for uniqueness.}
+The bound $n\le 9$ invites a search, but the three requirements pull against each other and a direct rule is easier to find than a search is to prune.
+Start from uniqueness.
+Suppose the colouring has these two properties for every rook, standing in row $s$:
+its colour appears in no row above row $s$, and every other cell of its colour in row $s$ lies in a column whose rook stands below row $s$.
+Then the solution is forced from the bottom row upwards.
+The colour of the rook of row $n$ occurs only in row $n$, and no rook stands below row $n$, so its region is the single cell of that rook and the rook is fixed.
+Once the rooks of rows $s+1,\ldots,n$ are fixed, the colour of the rook of row $s$ can only be used in row $s$, and its other cells of that row lie in columns already taken.
+So it is enough to make every region hang down from its rook and to keep its top row inside columns of lower rooks.
+
+\textbf{Shape of a region.}
+Let the highest rook of the board stand in row $1$ and column $c$.
+Giving it the whole of row $1$ is allowed by the condition, since every other rook is lower.
+Giving it the whole of column $c$ below it is allowed too, and keeps the region connected.
+The rest of the board is now split into a part left of column $c$ and a part right of it, and these parts no longer interact: no region other than this one crosses column $c$.
+
+\textbf{Recursion on a column range.}
+Treat each part in the same way.
+A part is a range of columns $[\mathrm{lo},\mathrm{hi}]$ with the rows from some row $\mathrm{top}$ down to row $n$, and all its rooks stand at or below row $\mathrm{top}$.
+Take the highest rook among the columns of the range, in row $s$ and column $c$.
+It receives row $s$ inside the range and column $c$ from row $s$ down to row $n$, and the two sides $[\mathrm{lo},c-1]$ and $[c+1,\mathrm{hi}]$ are treated recursively from row $s+1$.
+What remains are the rows $\mathrm{top},\ldots,s-1$ of the range, which contain no rook.
+They are given to the parent, the rook that split off this range: they touch its row from below and its column from the side, so its region stays connected.
+
+\textbf{Why it is valid.}
+The region of a rook in row $s$ and column $c$ is the union of three rectangles: its column from row $s$ down, a block to the left with rows $s$ up to just above the highest rook of the left side, and the same on the right.
+Both blocks start in row $s$ and are adjacent to column $c$, so every row of the region is an interval containing column $c$ and every column of it is an interval starting in row $s$: the region is convex and four-connected.
+It has no cell above row $s$, and its cells in row $s$ lie in the range of the rook, where every other rook is lower, which is the condition of the first step.
+The full proof is Problem~H of \texttt{probs\_math\_en}.
+
+\textbf{Algorithm.}
+The recursion is the Cartesian tree of the columns keyed by the row of their rook.
+$\textsc{Solve}(\mathrm{lo},\mathrm{hi},\mathrm{top},\mathrm{parentColour})$ scans the range for the column whose rook is highest, fills the rows $\mathrm{top},\ldots,s-1$ of the range with $\mathrm{parentColour}$, row $s$ of the range and column $c$ from row $s$ down with the colour of that rook, and calls itself on $[\mathrm{lo},c-1]$ and $[c+1,\mathrm{hi}]$ with $\mathrm{top}=s+1$ and the colour of that rook as parent.
+The first call is $\textsc{Solve}(1,n,1,\cdot)$; its range has a rook in row $1$, so the parent colour is never used.
+Every cell is written at most twice, and the scan for the highest rook costs $O(n)$ in each of the $n$ calls that have a rook; the total is $O(n^2)$ time and memory.
+
+\textbf{Pitfalls.}
+The colour of a region is the number written on its rook, not the index of its row or column.
+The rows above the highest rook of a range belong to the parent, not to that rook: giving them to the rook puts its colour above its own row and breaks uniqueness.
+The column of a rook must run down to the last row of the board, not stop at the next rook of its range.
+Several colourings are valid, so an output is checked by a checker, not by comparison with a reference answer; the sample output of the statement differs from the one this construction prints.

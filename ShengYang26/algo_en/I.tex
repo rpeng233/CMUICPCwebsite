@@ -1,0 +1,76 @@
+\clearpage
+\hypertarget{algoI}{}
+\section*{Problem I\hfill{\normalsize Game, interactive, number theory\quad Medium-Hard}}
+Interactive.
+A sequence of $n$ positive integers $a_1,\ldots,a_n$ and an integer $k\ge 2$ are given, with $n-1$ divisible by $2(k-1)$.
+Alice and Bob move alternately, Alice first.
+A move chooses $k$ positions of the current sequence, removes the numbers there and appends their arithmetic mean (not rounded) at the end; the other numbers keep their order.
+With
+\[
+  r=\frac{n-1}{2(k-1)}
+\]
+each player makes $r$ moves, and Bob's last move leaves one number.
+Alice wins if this number is not an integer, Bob wins if it is.
+Decide which player has a winning strategy, announce it, and then win the game as that player against the judge: write your moves as $k$ increasing indices of the current sequence, and read the judge's moves in the same form.
+
+Bounds: $T\le 10^4$ games per test; $3\le n<2\cdot 10^5$; $1\le a_i\le 10^9$; the sum of $n$ over the games is at most $2\cdot 10^5$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25342}{Shenyang 2026 Problem I: Average Game}. Time limit 2 s, memory limit 1024 MB. Target complexity: $O(n\log_k \max a_i)$ per game, including all moves written and read.}
+
+\subsection*{Solution outline}
+\textbf{Normalising.}
+Subtracting $a_1$ from every number subtracts $a_1$ from every mean, hence from the final number, and does not change whether it is an integer.
+So work with
+\[
+  b_i=a_i-a_1,\qquad b_1=0 .
+\]
+The final number is $\sum_i b_i/k^{d_i}$, where $d_i$ is the number of moves that $b_i$ takes part in, directly or inside a mean; the players fight over the depths $d_i$, which lie between $1$ and $2r$.
+
+\textbf{Measuring divisibility.}
+Every number on the board has a power of $k$ as denominator.
+For such a number $x\ne 0$ let $\operatorname{ord}(x)$ be the largest integer $e$ with $x\in k^{e}\mathbb{Z}$, and $\operatorname{ord}(0)=+\infty$.
+Then $x$ is an integer exactly when $\operatorname{ord}(x)\ge 0$, dividing by $k$ lowers the order by exactly $1$, a sum has order at least the minimum of the orders of its terms, and a sum in which one term has strictly smaller order than all the others has exactly that order.
+This needs only that the sets $k^{e}\mathbb{Z}$ are nested groups, so it holds for composite $k$ too (for prime $k$ it is the $k$-adic valuation).
+A move therefore lowers the minimum order of the chosen numbers by at most $1$, and by exactly $1$ when that minimum is attained once.
+
+\textbf{Guessing the criterion.}
+A number that Alice has just made can be kept out of Bob's moves until his last one, and Bob cannot be forced to do more: this suggests that only about one level of order is lost per round, plus one for the last move.
+The result is
+\[
+  \text{Bob wins}\iff \operatorname{ord}(b_i)\ge r+1 \text{ for all } i
+  \iff a_1\equiv a_2\equiv\cdots\equiv a_n \pmod{k^{\,r+1}},
+\]
+and Alice wins otherwise.
+The two strategies below prove the two directions; the full proof is Problem I of \texttt{probs\_math\_en}.
+
+\textbf{Bob's strategy.}
+In every move but the last, Bob chooses $k$ numbers different from the one Alice has just written; there are always at least $k+1$ numbers on the board at that time.
+By induction, before Alice's $j$-th move all orders are at least $r+2-j$: she makes one number of order at least $r+1-j$, and Bob averages numbers of order at least $r+2-j$.
+Before her last move all orders are at least $2$, her number has order at least $1$, and Bob's forced last move gives order at least $0$, an integer.
+The numbers Alice writes are always at the end, so Bob can simply answer with the indices $1,2,\ldots,k$ every time.
+
+\textbf{Alice's strategy.}
+Let $m=\min_i\operatorname{ord}(b_i)\le r$ and let $u$ be an index with $\operatorname{ord}(b_u)=m$ (so $u\ne 1$).
+Alice keeps the invariant that after her $j$-th move the number she has just written has order at most $r-j$ and every other number has strictly larger order.
+First move: take $k-1$ indices other than $1$ and $u$, with sum $\sigma$ of the $b_i$.
+If $k^{m+1}\nmid\sigma$, add index $1$ (the value $0$); otherwise add index $u$, and the sum $b_u+\sigma$ has order exactly $m$.
+In both cases the new number has order at most $m-1$ and all the others have order at least $m$.
+Later moves: if Bob used Alice's number, his new number has order one less and is the unique minimum, so she takes it with any $k-1$ others; if he did not, his new number has order at least that of hers, so she takes her own number with $k-1$ numbers other than Bob's new one.
+Either way the unique minimum drops by at least $1$ per round.
+After her $r$-th move the minimum is at most $0$ and unique among the $k$ numbers left, so Bob's forced last move gives a negative order: not an integer.
+
+\textbf{Algorithm.}
+Compute $b_i$ and, by repeated division by $k$, $\operatorname{ord}(b_i)$ for every nonzero $b_i$; this is at most $\log_k 10^9$ divisions each.
+If every $b_i$ is $0$ or has order at least $r+1$, print \texttt{Bob} and answer every move with $1\ 2\ \cdots\ k$.
+Otherwise print \texttt{Alice} and make the first move described above, testing $k^{m+1}\mid\sigma$ by $m+1$ divisions.
+No values are tracked afterwards, only positions: the newest number is always the last one, so after Bob's move Alice's number, if it survived, is the second to last.
+Let $s$ be the length of the sequence after Bob's move; Bob used Alice's number exactly when the largest index he printed was the last position before his move.
+Alice answers $1,\ldots,k-1,s$ in that case and $1,\ldots,k-1,s-1$ otherwise; since $s\ge 2k-1$, these indices are distinct and the prefix avoids the two newest numbers.
+The total is $O(n\log_k\max a_i)$ time for the orders and $O(n)$ numbers written and read over the whole game, with $O(n)$ memory and no data structure.
+
+\textbf{Pitfalls.}
+The test must use the modulus $k^{r+1}$, not $k^{r}$; since $r+1$ can be about $10^5$, compare orders instead of forming the power.
+The differences $b_i$ are negative when $a_1$ is the largest value, and $\sigma$ reaches about $10^{14}$ in absolute value for $k$ near $10^5$: use 64-bit integers, and note that the remainder test $\sigma\bmod k=0$ is valid for negative $\sigma$.
+Indices refer to the current sequence, so the length has to be updated by $k-1$ after each move of either player.
+Flush after the role and after every move, read the final verdict of each game, and stop as soon as $-1$ is read.

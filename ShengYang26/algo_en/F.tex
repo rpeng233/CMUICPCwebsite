@@ -1,0 +1,72 @@
+\clearpage
+\hypertarget{algoF}{}
+\section*{Problem F\hfill{\normalsize Graph theory, bipartiteness\quad Medium}}
+Given a non-decreasing integer array $a_1\le a_2\le\cdots\le a_n$ and a positive integer $d$.
+One operation removes a non-empty set $S$ of the remaining elements and costs
+\[
+  \operatorname{cost}(S)=\operatorname{mex}\left\{\left\lfloor\frac{|x-y|}{d}\right\rfloor : x,y\in S\right\},
+\]
+where $x=y$ is allowed and $\operatorname{mex}$ is the smallest non-negative integer not in the set.
+Find the minimum total cost of removing all elements, that is, the minimum of the sum of the costs over all
+partitions of the array into non-empty sets.
+There are $T$ test cases.
+
+Bounds: $T\le 10^5$, $n\le 2\times 10^5$, $1\le d,a_i\le 10^9$, the sum of $n$ over the test cases is at most $2\times 10^5$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25339}{Shenyang 2026 Problem F: MEX Removal}. Time limit 1 s, memory limit 1024 MB. Target complexity: $O(n\,\alpha(n))$ per test case.}
+
+\subsection*{Solution outline}
+\textbf{Cost 1 means independent.}
+Every set has cost at least $1$, because $x=y$ gives the value $0$.
+A set has cost exactly $1$ if and only if the value $1$ is missing, that is, no two of its elements satisfy $d\le|x-y|<2d$.
+So draw the \emph{conflict graph} $G$ on the indices, with
+\[
+  i\sim j\iff d\le|a_i-a_j|<2d ;
+\]
+the sets of cost $1$ are exactly the independent sets of $G$, and the total cost of a partition is at least its number of sets.
+
+\textbf{The answer is at most 3.}
+Group the elements by $\lfloor a_i/d\rfloor\bmod 3$.
+Two elements of one group lie in the same block of length $d$ (difference less than $d$) or in blocks at least three apart (difference greater than $2d$), so each group is independent.
+The at most three non-empty groups cost $1$ each, hence the answer is $1$, $2$ or $3$ and only two decisions remain.
+
+\textbf{Answer 1.}
+Total cost $1$ needs one set of cost $1$: the answer is $1$ if and only if $G$ has no edge.
+
+\textbf{Answer 2.}
+Total cost $2$ is either two sets of cost $1$, which is a proper $2$-colouring of $G$, or the whole array as one set of cost $2$.
+The second case needs no separate test: if the whole array costs $2$, no difference lies in $[2d,3d)$, and then $G$ is bipartite anyway (Problem F1 of \texttt{probs\_math\_en}; the colouring cuts the line into blocks of length $2d$ and colours the lower and the upper half of each).
+Therefore the answer is $2$ if and only if $G$ has an edge and is bipartite, and $3$ otherwise (Problem F2).
+The problem is reduced to testing whether $G$ is bipartite.
+
+\textbf{No local test.}
+$G$ has no triangle, and for every $n\ge 4$ it can be a single cycle through all $n$ elements (Problem F3).
+So looking for short odd cycles, or at a window of bounded width, is wrong; a real bipartiteness test on the whole graph is required.
+
+\textbf{Compressing the edges.}
+$G$ can have $\Theta(n^2)$ edges, for instance three dense clusters at distance $1.5d$.
+In the sorted array the right neighbours of $i$, the indices $j$ with $a_i+d\le a_j<a_i+2d$, form a contiguous block $[\mathit{lo}_i,\mathit{hi}_i)$.
+Any two elements of this block differ by less than $d$, so they are not adjacent to each other, and in a proper $2$-colouring all of them get the colour opposite to that of $i$.
+The edges at $i$ are thus equivalent to the constraints
+\[
+  \operatorname{colour}(i)\ne\operatorname{colour}(\mathit{lo}_i),
+  \qquad
+  \operatorname{colour}(k)=\operatorname{colour}(k+1)\quad(\mathit{lo}_i\le k<\mathit{hi}_i-1).
+\]
+Both $\mathit{lo}_i$ and $\mathit{hi}_i$ are non-decreasing in $i$ (two pointers).
+An ``equal'' constraint on the pair $(k,k+1)$ is needed only once, so one keeps the largest $k$ already tied and continues from there: $O(n)$ constraints in total.
+
+\textbf{Algorithm.}
+Process $i=1,\ldots,n$, advance the two pointers, and insert the constraints into a union--find structure that stores for each element the parity of its colour relative to its root.
+A constraint between two elements of the same component is checked against the stored parities; the first contradiction shows that $G$ is not bipartite, and the answer is $3$.
+If no block is ever non-empty the answer is $1$, otherwise $2$.
+The running time is $O(n\,\alpha(n))$ per test case and the memory is $O(n)$.
+(Contracting each block and running a BFS on the remaining $O(n)$ edges works equally well.)
+
+\textbf{Pitfalls.}
+The intervals are half-open: a difference exactly $d$ is an edge, a difference exactly $2d$ is not.
+Equal elements are distinct vertices and are never adjacent.
+The quantity $a_i+2d$ reaches $3\times 10^9$, so use 64-bit integers.
+With $T$ up to $10^5$, re-initialise only the first $n$ entries of the union--find arrays in each test case.
+Use an iterative find, or path compression: the chains can have length $n$.

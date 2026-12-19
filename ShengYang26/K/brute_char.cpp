@@ -1,5 +1,5 @@
 // Second reference, for any m <= 60 and small n*q: applies the structure
-// theorem (math/K.tex) directly, with nothing shared with K.cpp.
+// theorem (math_en/K.tex) directly, with nothing shared with K.cpp.
 // Per query, O(len^2 + len * m^2):
 //   1. B = connected component of a_t in the incomparability graph (BFS);
 //   2. drop the bits constant on B, keep one bit per class of equal columns;

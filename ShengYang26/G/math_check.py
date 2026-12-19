@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Check of the statement of math/G.tex on small cases, in exact arithmetic:
+# Check of the statement of math_en/G.tex on small cases, in exact arithmetic:
 # points on a circle of circumference 1 (multiples of 1/M, M odd, so that no
 # two are opposite); max over all tours of turns(p) == depth, and the tour of
 # the proof (blocks of step `depth`) attains it.

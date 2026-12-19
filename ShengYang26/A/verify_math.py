@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the statement of math/A.tex on small cases.
+"""Checks the statement of math_en/A.tex on small cases.
 (1) for n <= 2000: the count of progressive m in [1, n] by the definition equals
     the sum of phi(n/g) over progressive divisors g.
 (2) for n <= 200000: all divisors of n are progressive  <=>  n = p^a or n = q p^a, q < p."""

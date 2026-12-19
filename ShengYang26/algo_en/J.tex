@@ -1,0 +1,54 @@
+\clearpage
+\hypertarget{algoJ}{}
+\section*{Problem J\hfill{\normalsize Bitmasks, offline range counting\quad Medium}}
+An array $a_1,\ldots,a_n$ of pairwise distinct $m$-bit integers is given.
+For a permutation $p$ of the bit positions $\{0,\ldots,m-1\}$, two distinct values are compared at the first position, in the order $p_0,p_1,\ldots$, where their bits differ, and the value with bit $0$ there comes first.
+A value of a range $a_l,\ldots,a_r$ is anchored if its rank in the range sorted by this comparison is the same for all $m!$ permutations $p$.
+Answer $q$ independent queries $(l,r)$: the number of anchored values of $a_l,\ldots,a_r$.
+
+Bounds: $1\le n,q\le 2\times 10^5$, $1\le m\le 60$, $0\le a_i<2^m$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25343}{Shenyang 2026 Problem J: Lupus I}. Time limit 4 s, memory limit 1024 MB. Target complexity: $O(nm+(n+q)\log n)$.}
+
+\subsection*{Solution outline}
+\textbf{Two extreme orders.}
+Fix a value $x$ and look for the permutations that place it earliest and latest.
+If the zero bits of $x$ come first in $p$, a value $y$ with a $1$ on a zero bit of $x$ is decided there and goes after $x$; the values before $x$ are exactly its proper submasks ($y\ne x$, $x\mathbin{\&}y=y$).
+If the one bits of $x$ come first, the values after $x$ are exactly its proper supermasks ($x\mathbin{\&}y=x$).
+
+\textbf{Criterion.}
+Call $x$ and $y$ comparable if one is a submask of the other.
+A comparable $y$ is on the same side of $x$ for every $p$, since all differing bits are $1$ in the same one of the two.
+An incomparable $y$ is after $x$ in the first extreme order and before $x$ in the second, so the two ranks of $x$ differ by the number of incomparable values.
+Hence $x$ is anchored in a range if and only if it is comparable with every value of the range (Problem J1 of \texttt{probs\_math\_en}).
+The test for a pair is $c=x\mathbin{\&}y$, $c=x$ or $c=y$, in $O(1)$.
+
+\textbf{Maximal interval of each position.}
+For each $i$ let $\mathrm{Left}_i<i$ be the nearest position to the left whose value is incomparable with $a_i$ ($0$ if there is none) and $\mathrm{Right}_i>i$ the nearest one to the right ($n+1$ if there is none).
+By the criterion, $a_i$ is anchored in $[l,r]$ exactly when
+\[
+  \mathrm{Left}_i<l\le i\le r<\mathrm{Right}_i .
+\]
+The problem is reduced to computing these two arrays and to a counting problem on them.
+
+\textbf{Plain scans are fast.}
+Comparability is not transitive, so stacks and pointer jumping do not apply; but one may simply walk from $i$ to the left, and to the right, until the first incomparable value.
+The positions $i$ whose leftward walk passes a fixed position $j$ have values that are pairwise comparable and comparable with $a_j$; such a chain of distinct masks has distinct popcounts, hence at most $m+1$ members.
+So each position is passed at most $m$ times from each side and all walks together make at most $2m(n-1)$ comparisons plus $2n$ stopping ones (Problem J3), about $2.4\times 10^7$.
+The same chain argument shows that every answer is at most $m+1$ (Problem J2).
+
+\textbf{Counting.}
+Position $i$ contributes to the query $(l,r)$ when the point $(l,r)$ lies in the rectangle
+\[
+  (\mathrm{Left}_i,\,i\,]\times[\,i,\,\mathrm{Right}_i).
+\]
+Sweep $l$ from $1$ to $n$ with a Fenwick tree indexed by $r$ that supports range add and point query: at $l=\mathrm{Left}_i+1$ add $1$ on $[i,\mathrm{Right}_i-1]$, at $l=i+1$ remove it, and answer each query with left end $l$ by reading the tree at $r$.
+There are $2n$ updates and $q$ queries, each $O(\log n)$.
+
+\textbf{Algorithm and pitfalls.}
+Read the array, compute $\mathrm{Left}$ and $\mathrm{Right}$ by the scans, bucket the insertions, deletions and queries by $l$, sweep; the total is $O(nm+(n+q)\log n)$ time and $O(n+q)$ memory.
+Values need $64$-bit integers ($m$ up to $60$).
+A scan must stop at the first incomparable value: continuing in order to count, or rescanning the range of every query, is quadratic.
+A range add on $[i,\mathrm{Right}_i-1]$ touches index $\mathrm{Right}_i\le n+1$, so the tree has $n+1$ cells.
+A range of length $1$ has answer $1$.

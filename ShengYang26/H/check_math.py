@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the statement and the Lemma of ../math/H.tex on every rook placement
+"""Checks the statement and the Lemma of ../math_en/H.tex on every rook placement
 with n <= 7: the owner colouring is the union of the three rectangles, every
 colour is a convex four-connected region, the rooks are the unique selection,
 and the colouring equals the output of the solution (binary ./sol if present).

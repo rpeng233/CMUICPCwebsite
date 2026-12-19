@@ -1,0 +1,147 @@
+\clearpage
+\hypertarget{probG}{}\section*{G 题\hfill C6}
+设 $n\ge 2$，$x_1,\ldots,x_n$ 是实数，把它们看作周长为 $1$ 的圆周上的点：
+其中任意两个数之差不是整数，任意两个数之差也不是整数加 $\tfrac12$
+（这些点互不相同，并且没有两个点互为对径点）。
+用 $\{u\}=u-\lfloor u\rfloor$ 表示实数 $u$ 的小数部分。
+
+对两个下标 $a,b$，从 $x_a$ 到 $x_b$ 的有向短步是满足
+\[
+  \mathrm{step}(a,b)\in\left(-\tfrac12,\tfrac12\right)
+  \qquad\text{且}\qquad
+  \mathrm{step}(a,b)-(x_b-x_a)\in\mathbb{Z}
+\]
+的唯一的数。
+对 $1,\ldots,n$ 的一个排列 $p=(p_1,\ldots,p_n)$，令 $p_{n+1}=p_1$，闭合环游 $p$ 的圈数是
+\[
+  \mathrm{turns}(p)=\sum_{i=1}^{n}\mathrm{step}(p_i,p_{i+1}).
+\]
+对实数 $t$，从 $t$ 开始的开半圆中点的个数是
+\[
+  \mathrm{half}(t)=\#\left\{\, i \;:\; 0<\{x_i-t\}<\tfrac12 \,\right\},
+\]
+这个点组的深度是
+\[
+  \mathrm{depth}=\min_{t\in\mathbb{R}}\mathrm{half}(t).
+\]
+证明：对每个 $p$，$\mathrm{turns}(p)$ 都是整数，并且
+\[
+  \max_{p}\ \mathrm{turns}(p)=\mathrm{depth}.
+\]
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25340}{沈阳 2026 G 题}；绕一个固定点 $Q$ 的最大卷绕数，其中从 $Q$ 指向各给定点的方向写成模 $1$ 的数（上界与构造均出自官方题解）。}
+
+\subsection*{解答}
+\textbf{整数性。}
+在模 $1$ 的意义下，每个 $\mathrm{step}(p_i,p_{i+1})$ 等于 $x_{p_{i+1}}-x_{p_i}$，而这些差沿闭合环游求和为 $0$。
+因此 $\mathrm{turns}(p)\in\mathbb{Z}$。
+
+\textbf{处于一般位置的最小半圆。}
+我们证明存在实数 $t$ 满足
+\[
+  \mathrm{half}(t)=\mathrm{depth},\qquad \{x_i-t\}\notin\left\{0,\tfrac12\right\}\ \text{对所有 } i \text{ 成立}.
+\]
+取 $t_0$ 使 $\mathrm{half}(t_0)=\mathrm{depth}$。
+由于没有两个点互为对径点，$0$ 与 $\tfrac12$ 这两个值中至多有一个在诸数 $\{x_i-t_0\}$ 中出现。
+取 $\varepsilon>0$，使它小于每个 $\{x_i-t_0\}$ 到 $0,\tfrac12,1$ 中与它不相等的每个数的距离。
+若值 $\tfrac12$ 不出现，令 $t=t_0+\varepsilon$：每个满足 $0<\{x_i-t_0\}<\tfrac12$ 的点都有 $0<\{x_i-t\}<\tfrac12$，满足 $\{x_i-t_0\}=0$ 的点有 $\{x_i-t\}=1-\varepsilon$，每个满足 $\{x_i-t_0\}>\tfrac12$ 的点都有 $\{x_i-t\}>\tfrac12$。
+若值 $\tfrac12$ 出现，则 $0$ 不出现；令 $t=t_0-\varepsilon$：满足 $\{x_i-t_0\}=\tfrac12$ 的点有 $\{x_i-t\}=\tfrac12+\varepsilon$，其余的点仍留在 $\tfrac12$ 的原来一侧。
+两种情形下都有 $\mathrm{half}(t)=\mathrm{half}(t_0)$，并且没有 $\{x_i-t\}$ 等于 $0$ 或 $\tfrac12$。
+
+\textbf{上界。}
+固定这样的 $t$，令 $u_i=\{x_i-t\}$，于是 $u_i\in(0,1)$，$u_i\ne\tfrac12$，并且恰有 $\mathrm{depth}$ 个下标满足 $u_i<\tfrac12$。
+对 $a\ne b$，数
+\[
+  \mathrm{carry}(a,b)=\mathrm{step}(a,b)-(u_b-u_a)
+\]
+是整数，并且属于 $\{-1,0,1\}$，因为 $|\mathrm{step}(a,b)|<\tfrac12$ 且 $|u_b-u_a|<1$。
+若 $\mathrm{carry}(a,b)=1$，则
+\[
+  u_b=u_a+\mathrm{step}(a,b)-1<u_a-\tfrac12<\tfrac12 .
+\]
+差 $u_{p_{i+1}}-u_{p_i}$ 沿环游求和为 $0$，所以
+\[
+  \mathrm{turns}(p)=\sum_{i=1}^{n}\mathrm{carry}(p_i,p_{i+1})
+  \le \#\{\, i : \mathrm{carry}(p_i,p_{i+1})=1 \,\}
+  \le \#\left\{\, i : u_{p_{i+1}}<\tfrac12 \,\right\}
+  =\mathrm{depth},
+\]
+其中最后一个等号成立是因为每个下标恰好作为 $p_{i+1}$ 出现一次。
+
+\textbf{$\mathrm{depth}=0$ 的情形。}
+把环游反向会使每一步变号，因为 $\mathrm{step}(b,a)=-\mathrm{step}(a,b)$；所以反向环游 $p'$ 满足 $\mathrm{turns}(p')=-\mathrm{turns}(p)$。
+对 $p$ 与 $p'$ 分别应用上界，得到对每个 $p$ 都有 $\mathrm{turns}(p)=0$，最大值为 $0=\mathrm{depth}$。
+
+\textbf{$\mathrm{depth}\ge 1$ 时的构造。}
+如上固定 $t$，现在令
+\[
+  u_i=\left\{x_i-t-\tfrac12\right\}\in(0,1),\qquad u_i\ne\tfrac12 .
+\]
+满足 $u_i>\tfrac12$ 的点恰好是 $\mathrm{half}(t)$ 所计数的那些点，所以共有 $\mathrm{depth}$ 个。
+把这些点按 $u$ 递增的顺序重新标号为 $y_0,y_1,\ldots,y_{n-1}$，并用 $u(y_j)$ 表示 $u$ 在 $y_j$ 处的值；$y$ 的下标按模 $n$ 理解。
+于是
+\[
+  0<u(y_0)<\cdots<u(y_{n-\mathrm{depth}-1})<\tfrac12<u(y_{n-\mathrm{depth}})<\cdots<u(y_{n-1})<1 .
+\]
+对 $0\le a,b\le n-1$，$a\ne b$，从 $y_a$ 到 $y_b$ 的前向距离是
+\[
+  \mathrm{forward}(a,b)=\{u(y_b)-u(y_a)\}=u(y_b)-u(y_a)+[\,b<a\,]\in(0,1),
+\]
+其中 $[\,b<a\,]$ 在 $b<a$ 时为 $1$，否则为 $0$。
+对固定的 $a$，数 $\mathrm{forward}(a,a+s)$，$s=1,\ldots,n-1$（下标模 $n$），关于 $s$ 递增。
+我们用 $\mathrm{step}(y_a,y_b)$ 表示相应两点之间的有向短步。
+
+\emph{断言 1.} 对每个 $a$ 与每个 $1\le s\le \mathrm{depth}$，
+\[
+  \mathrm{step}(y_a,y_{a+s})=\mathrm{forward}(a,a+s).
+\]
+事实上，由 $\mathrm{depth}$ 的定义，从 $y_a$ 开始的开半圆中至少有 $\mathrm{depth}$ 个点，而这些点就是满足 $\mathrm{forward}(a,b)<\tfrac12$ 的点 $y_b$。
+由于 $\mathrm{forward}(a,a+s)$ 随 $s$ 递增，点 $y_{a+1},\ldots,y_{a+\mathrm{depth}}$ 都在其中。
+对这样的点，$\mathrm{forward}(a,a+s)$ 属于 $(0,\tfrac12)$，并且与 $y_{a+s}-y_a$ 相差一个整数，所以它就是有向短步。
+
+\emph{断言 2.} 对 $0\le a<b\le n-\mathrm{depth}-1$，
+\[
+  \mathrm{step}(y_a,y_b)=u(y_b)-u(y_a)=\mathrm{forward}(a,b),
+\]
+因为 $0<u(y_b)-u(y_a)<\tfrac12$。
+
+\emph{断言 3.} $n\ge 2\,\mathrm{depth}+1$。
+从 $x_1$ 开始与从 $x_1+\tfrac12$ 开始的两个开半圆不相交，都不含 $x_1$，并且各自至少含 $\mathrm{depth}$ 个点。
+
+令 $g=\gcd(n,\mathrm{depth})$。
+对 $i=0,1,\ldots,g-1$，设块 $\mathrm{block}_i$ 为序列
+\[
+  y_{i+\mathrm{depth}},\ y_{i+2\,\mathrm{depth}},\ \ldots,\ y_{i+(n/g)\,\mathrm{depth}} .
+\]
+下标 $i+j\,\mathrm{depth}$，$1\le j\le n/g$，模 $n$ 两两不同，并且恰好是模 $g$ 同余于 $i$ 的那些剩余，因为 $\mathrm{depth}/g$ 模 $n/g$ 可逆。
+最后一个下标模 $n$ 同余于 $i$，因为 $n$ 整除 $(n/g)\,\mathrm{depth}$。
+所以 $\mathrm{block}_i$ 以 $y_i$ 结束，而环游
+\[
+  \mathrm{block}_{g-1},\ \mathrm{block}_{g-2},\ \ldots,\ \mathrm{block}_0 ,
+\]
+再用从 $\mathrm{block}_0$ 的末尾到 $\mathrm{block}_{g-1}$ 的开头的一步闭合，恰好经过每个点一次。
+它的各步分为三类。
+\begin{enumerate}
+\item 在一个块的内部，下标前进 $\mathrm{depth}$。这样的步共有 $g\,(n/g-1)$ 个，由断言 1，每一步都等于它的前向距离。
+\item 从 $\mathrm{block}_i$ 的末尾 $y_i$ 到 $\mathrm{block}_{i-1}$ 的开头 $y_{i-1+\mathrm{depth}}$，其中 $1\le i\le g-1$，下标前进 $\mathrm{depth}-1$。
+这样的步只在 $g\ge 2$ 时存在，此时 $\mathrm{depth}\ge g\ge 2$，所以 $1\le \mathrm{depth}-1\le\mathrm{depth}$，断言 1 适用。
+\item 闭合的那一步从 $y_0$ 走到 $y_{g-1+\mathrm{depth}}$。
+由断言 3，正整数 $n-2\,\mathrm{depth}$ 是 $g$ 的倍数，因此
+\[
+  0<g-1+\mathrm{depth}\le n-\mathrm{depth}-1 ,
+\]
+断言 2 适用。
+\end{enumerate}
+所以环游的每一步，设它从 $y_a$ 到 $y_b$，都等于 $\mathrm{forward}(a,b)=u(y_b)-u(y_a)+[\,b<a\,]$，并且 $b$ 是 $a+s$ 模 $n$ 的剩余，其中前进量 $1\le s\le n-1$；这里 $[\,b<a\,]=1$ 当且仅当 $a+s\ge n$，即 $b=a+s-n$。
+把 $b-a$ 沿闭合环游求和得 $0$，所以
+\[
+  n\cdot\#\{\text{满足 } b<a \text{ 的步}\}=\sum_{\text{各步}} s
+  = g\left(\frac{n}{g}-1\right)\mathrm{depth}+(g-1)(\mathrm{depth}-1)+(g-1+\mathrm{depth})
+  = n\cdot\mathrm{depth}.
+\]
+各项 $u(y_b)-u(y_a)$ 沿环游相消，因此
+\[
+  \mathrm{turns}=\#\{\text{满足 } b<a \text{ 的步}\}=\mathrm{depth}.
+\]
+结合上界，$\max_p\mathrm{turns}(p)=\mathrm{depth}$。

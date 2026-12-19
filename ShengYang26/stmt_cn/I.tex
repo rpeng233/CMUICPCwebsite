@@ -1,0 +1,142 @@
+{\small 时间限制：2 秒 \quad 内存限制：1024 MB}
+
+\textbf{这是一道交互题。}
+
+Alice 和 Bob 决定在一个数列上玩一个游戏。
+初始时，所有的数都是正整数。
+他们轮流进行如下操作，Alice 先手：
+
+\begin{itemize}
+\item 设当前数列为 $[x_1, x_2, \ldots, x_m]$。
+当前玩家选择 $k$ 个下标 $1 \le i_1 < i_2 < \cdots < i_k \le m$，删去这些下标处的元素，并把它们的算术平均值 $\dfrac{x_{i_1} + x_{i_2} + \cdots + x_{i_k}}{k}$（不取整）添加到数列末尾。
+其余元素的相对顺序保持不变。
+\end{itemize}
+
+当数列中只剩下一个数时，游戏结束。
+如果这个数不是整数，则 Alice 获胜；否则 Bob 获胜。
+
+给定一个长度为 $n$ 的数组 $a$ 作为初始数列。
+$k$ 也已给定，并且在整个游戏过程中保持不变。
+保证 $(n-1)$ 能被 $2(k-1)$ 整除，因此两名玩家的操作次数相同。
+
+你需要判断哪一名玩家无论对手采取何种策略都能保证获胜。
+然后，扮演该玩家与交互器对局并赢得游戏。
+
+\subsection*{输入}
+
+输入的第一行包含一个整数 $T$（$1 \le T \le 10^4$），表示测试数据的组数。
+
+每组测试数据的第一行包含两个整数 $n$ 和 $k$（$3 \le n < 2 \times 10^5$，$k \ge 2$）。
+保证 $(n-1)$ 能被 $2(k-1)$ 整除。
+
+每组测试数据的第二行包含 $n$ 个整数 $a_1, a_2, \ldots, a_n$（$1 \le a_i \le 10^9$）。
+
+保证所有测试数据的 $n$ 之和不超过 $2 \times 10^5$。
+
+读入数组 $a$ 之后，先完成该组测试数据的交互，再读入下一组测试数据。
+
+\subsection*{交互协议}
+
+对于每组测试数据，首先输出一行，包含“\texttt{Alice}”或“\texttt{Bob}”（不含引号），表示你选择扮演并且能够保证获胜的玩家。
+交互器将扮演另一名玩家。
+
+随后游戏恰好由 $\frac{n-1}{k-1}$ 次交替进行的操作组成，Alice 先手。
+对于每次操作，设当前数列包含 $m$ 个数：
+
+\begin{itemize}
+\item 如果轮到你操作，在一行中输出 $k$ 个整数 $i_1, i_2, \ldots, i_k$（$1 \le i_1 < i_2 < \cdots < i_k \le m$），表示你选择的元素的下标。
+\item 如果轮到交互器操作，从一行中读入 $k$ 个整数 $i_1, i_2, \ldots, i_k$（$1 \le i_1 < i_2 < \cdots < i_k \le m$），表示交互器选择的元素的下标。
+\end{itemize}
+
+无论哪种情况，所选下标处的数都会被删去，并且它们的算术平均值会被添加到数列末尾。
+所有下标都是相对于当前数列而言的。
+
+在全部 $\frac{n-1}{k-1}$ 次操作之后，读入一个整数。
+如果你选择了正确的角色并赢得了游戏，这个整数为 $1$，此时你的程序应当继续处理下一组测试数据；如果没有更多的测试数据，则应当结束。
+
+如果你选择了错误的角色、进行了不合法的操作或输掉了游戏，交互器会立即返回 $-1$ 并结束，你将得到 \texttt{Wrong Answer} 的评测结果。
+在任何时刻（即使是在游戏过程中）读到 $-1$ 后，你的程序应当立即结束，以避免出现意料之外的评测结果。
+
+在输出角色或一次操作之后，请记得输出换行符并刷新输出缓冲区。
+要刷新输出，可以使用：
+
+\begin{itemize}
+\item C/C++：\texttt{fflush(stdout)} 或 \texttt{cout.flush()}。
+\item Java 和 Kotlin：\texttt{System.out.flush()}。
+\item Python：\texttt{sys.stdout.flush()}。
+\end{itemize}
+
+\subsection*{样例}
+
+\begin{sampin}
+2
+
+7 2
+1 1 4 5 1 4 1
+
+
+2 6
+
+1 3
+
+1 2
+1
+
+5 3
+19 19 1 1 1
+
+3 4 5
+
+1
+\end{sampin}
+\begin{sampout}
+
+
+
+
+Alice
+1 2
+
+4 5
+
+1 3
+
+
+
+
+
+Bob
+
+1 2 3
+
+\end{sampout}
+
+\subsection*{说明}
+
+在样例的第一组测试数据中，可以证明 Alice 能够保证获胜。
+样例所示的对局过程如下，每次操作中被选中的元素用下划线标出：
+{\small
+\[
+[\underline{1}, \underline{1}, 4, 5, 1, 4, 1]
+\xrightarrow{\text{Alice}} [4, \underline{5}, 1, 4, 1, \underline{1}]
+\xrightarrow{\text{Bob}} [4, 1, 4, \underline{1}, \underline{3}]
+\xrightarrow{\text{Alice}} [\underline{4}, 1, \underline{4}, 2]
+\xrightarrow{\text{Bob}} [\underline{1}, 2, \underline{4}]
+\xrightarrow{\text{Alice}} [\underline{2}, \underline{\tfrac{5}{2}}]
+\xrightarrow{\text{Bob}} [\tfrac{9}{4}]
+\]}
+
+最终的数不是整数，所以 Alice 赢得这局游戏。
+这只展示了一种可能的交互过程，不应被当作对任意对手都能获胜的策略。
+在实际测试中，交互器的走法可能不同。
+
+在样例的第二组测试数据中，Bob 能够保证获胜，因为无论 Alice 的第一步怎么走，最终的数总是整数：
+
+\begin{itemize}
+\item Alice 不选等于 $19$ 的元素：$[19, 19, \underline{1}, \underline{1}, \underline{1}] \xrightarrow{\text{Alice}} [\underline{19}, \underline{19}, \underline{1}] \xrightarrow{\text{Bob}} [13]$。
+\item Alice 选一个等于 $19$ 的元素：$[\underline{19}, 19, \underline{1}, \underline{1}, 1] \xrightarrow{\text{Alice}} [\underline{19}, \underline{1}, \underline{7}] \xrightarrow{\text{Bob}} [9]$。
+\item Alice 选两个等于 $19$ 的元素：$[\underline{19}, \underline{19}, \underline{1}, 1, 1] \xrightarrow{\text{Alice}} [\underline{1}, \underline{1}, \underline{13}] \xrightarrow{\text{Bob}} [5]$。
+\end{itemize}
+
+请注意，样例输入和输出中的空行是为了便于阅读而添加的。
+在你的实际输出中，多余的空格或空行会被忽略。

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Checks the statement of math/K.tex from the definition (part (2) first,
+"""Checks the statement of math_en/K.tex from the definition (part (2) first,
 then part (1) on random families).
 
 For every family F of at least two distinct subsets of {1..m} (all of them

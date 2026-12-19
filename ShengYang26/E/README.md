@@ -17,7 +17,7 @@ Reference solution `../E.cpp`: O(n S^2) time, O(S) memory; the worst tests (09, 
 
 Verification: `E.cpp` agrees with `brute.py` on tests 02 and 03 (576 cases) and on 3000 further random cases
 (n <= 7, S <= 12); with the official sample output (test 01, whose second case has S = 57 and is out of reach of the brute);
-and with the closed form for n = 2 (see `../math/E.tex`) for all a_1, a_2 <= 40.
+and with the closed form for n = 2 (see `../math_en/E.tex`) for all a_1, a_2 <= 40.
 
 | test | content |
 |------|---------|

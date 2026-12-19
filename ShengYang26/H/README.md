@@ -14,7 +14,7 @@ Any valid colouring is accepted, so the `.ans` files (the output of `../H.cpp`) 
   It checks the format, that every rook stands on its own colour, that every colour is a convex four-connected region, and that the puzzle has exactly one solution (search over all placements).
   It does not use testlib and does not read the answer file.
 - `brute.cpp`: for `n <= 4`, enumerates every colouring, prints the first valid one and, on stderr, the number of valid colourings.
-- `check_math.py`: checks the statement and the Lemma of `../math/H.tex` on every placement with `n <= 7`.
+- `check_math.py`: checks the statement and the Lemma of `../math_en/H.tex` on every placement with `n <= 7`.
 
 ## How to run
 

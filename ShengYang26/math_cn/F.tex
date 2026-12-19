@@ -1,0 +1,154 @@
+\clearpage
+\hypertarget{probF1}{}\section*{F1 题\hfill C3}
+设 $d>0$ 为实数，$a_1,a_2,\ldots,a_n$ 为实数，不必互不相同。
+设 $G$ 是以 $1,\ldots,n$ 为顶点的图，其中
+\[
+  i \text{ 与 } j \text{ 相邻}\iff d\le |a_i-a_j|<2d .
+\]
+证明：若这些数中没有两个满足 $2d\le |a_i-a_j|<3d$，则 $G$ 是二分图。
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25339}{沈阳 2026 F 题}；原题中“只用一个代价为 $2$ 的集合”这一情形背后的引理，由 Devin Harness 以 ultra 模式推断得出。}
+
+\subsection*{解答}
+假设没有差 $|a_i-a_j|$ 落在 $[2d,3d)$ 中。
+按如下方式定义数 $m_1<m_2<\cdots<m_r$ 与下标集合 $B_1,\ldots,B_r$：
+$m_1$ 是这些数中最小的一个，并且
+\[
+  B_t=\{i : m_t\le a_i<m_t+2d\},
+  \qquad
+  m_{t+1}=\min\{a_i : a_i\ge m_t+2d\},
+\]
+直到不再有 $a_i\ge m_t+2d$ 为止。
+每个下标恰好属于一个 $B_t$。
+数 $m_{t+1}$ 是某个 $a_i$，且 $m_{t+1}-m_t\ge 2d$；这个差不在 $[2d,3d)$ 中，所以
+\[
+  m_{t+1}\ge m_t+3d .
+\]
+对 $i\in B_t$，若 $a_i<m_t+d$ 则把 $i$ 染为\textbf{低}色，若 $a_i\ge m_t+d$ 则染为\textbf{高}色。
+下面证明每条边都连接一个低色顶点与一个高色顶点。
+设 $i,j$ 相邻且 $a_i<a_j$，于是 $d\le a_j-a_i<2d$；设 $i\in B_s$，$j\in B_t$，则 $s\le t$。
+
+若 $s=t$，则
+\[
+  a_j\ge a_i+d\ge m_t+d,
+  \qquad
+  a_i\le a_j-d<m_t+2d-d=m_t+d,
+\]
+所以 $j$ 为高色，$i$ 为低色。
+
+若 $t\ge s+2$，则
+\[
+  a_j-a_i> m_t-(m_s+2d)\ge 6d-2d=4d,
+\]
+这不可能。
+
+若 $t=s+1$，则
+\[
+  a_i>a_j-2d\ge m_t-2d\ge m_s+d,
+\]
+所以 $i$ 为高色。
+又 $a_i<m_s+2d\le m_t-d$。
+假如 $j$ 为高色，就有 $a_j\ge m_t+d>a_i+2d$，矛盾；所以 $j$ 为低色。
+
+因此这个染色是正常染色，$G$ 是二分图。
+
+
+\clearpage
+\hypertarget{probF2}{}\section*{F2 题\hfill C4}
+设 $d>0$ 为实数，$a_1,a_2,\ldots,a_n$ 为实数，不必互不相同。
+对非空的下标集合 $S\subseteq\{1,\ldots,n\}$，令
+\[
+  D(S)=\left\{\left\lfloor\frac{|a_i-a_j|}{d}\right\rfloor : i,j\in S\right\},
+  \qquad
+  \operatorname{cost}(S)=\min\bigl(\{0,1,2,\ldots\}\setminus D(S)\bigr),
+\]
+其中允许 $i=j$。
+设 $M$ 为
+\[
+  \operatorname{cost}(S_1)+\operatorname{cost}(S_2)+\cdots+\operatorname{cost}(S_k)
+\]
+在把 $\{1,\ldots,n\}$ 划分为非空集合 $S_1,\ldots,S_k$ 的所有划分上的最小值。
+设 $G$ 是以 $1,\ldots,n$ 为顶点的图，其中
+\[
+  i \text{ 与 } j \text{ 相邻}\iff d\le |a_i-a_j|<2d .
+\]
+证明：$M\le 3$；$M=1$ 当且仅当 $G$ 没有边；$M\le 2$ 当且仅当 $G$ 是二分图。
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25339}{沈阳 2026 F 题}；这个上界与两个刻画见出题组的\href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{题解幻灯片}，其中没有给出证明。}
+
+\subsection*{解答}
+若下标集合 $S$ 中没有两个元素在 $G$ 中相邻，就称 $S$ 是\textbf{独立}的。
+对每个非空的 $S$ 都有 $0\in D(S)$（取 $i=j$），并且 $1\in D(S)$ 当且仅当存在 $i,j\in S$ 满足 $d\le|a_i-a_j|<2d$。
+因此
+\[
+  \operatorname{cost}(S)\ge 1,
+  \qquad
+  \operatorname{cost}(S)=1\iff S\text{ 是独立的。}
+\]
+
+令 $q_i=\lfloor a_i/d\rfloor$，并设 $C_0,C_1,C_2$ 分别是满足 $q_i\equiv 0,1,2\pmod 3$ 的下标的集合。
+设 $i,j$ 属于同一个集合且 $a_i\le a_j$。
+若 $q_i=q_j$，则 $a_j-a_i<d$。
+否则 $q_j\ge q_i+3$，且
+\[
+  a_j-a_i> q_jd-(q_i+1)d\ge 2d .
+\]
+两种情形下 $i$ 与 $j$ 都不相邻，所以每个 $C_c$ 都是独立的，每个非空的 $C_c$ 的代价为 $1$。
+因此 $M\le 3$。
+
+划分中的每一个集合的代价至少为 $1$。
+所以总代价为 $1$ 的划分就是代价为 $1$ 的单个集合 $\{1,\ldots,n\}$；它存在当且仅当 $\{1,\ldots,n\}$ 是独立的，即 $G$ 没有边。
+
+若 $G$ 是二分图，则它的两个色类都是独立的，其中非空的色类构成一个总代价不超过 $2$ 的划分；所以 $M\le 2$。
+反过来，设 $M\le 2$，取一个总代价不超过 $2$ 的划分。
+它或者由至多两个代价各为 $1$ 的集合组成，这些集合是独立的，从而给出 $G$ 的一个用两种颜色的正常染色；
+或者是代价为 $2$ 的单个集合 $\{1,\ldots,n\}$。
+在第二种情形下 $2\notin D(\{1,\ldots,n\})$，即没有差落在 $[2d,3d)$ 中，由 F1 题知 $G$ 是二分图。
+
+\clearpage
+\hypertarget{probF3}{}\section*{F3 题\hfill C2}
+设 $d>0$ 为实数，$a_1,a_2,\ldots,a_n$ 为实数，不必互不相同。
+设 $G$ 是以 $1,\ldots,n$ 为顶点的图，其中
+\[
+  i \text{ 与 } j \text{ 相邻}\iff d\le |a_i-a_j|<2d .
+\]
+证明：$G$ 中永远没有三角形，但对每个 $n\ge 4$，都可以选取这些数使得 $G$ 是一个经过全部 $n$ 个顶点的圈；特别地，$G$ 的最短奇圈可以任意长。
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25339}{沈阳 2026 F 题}；由 Devin Harness 以 ultra 模式推断得出；它说明原题的答案 $3$ 确实会出现，并且不能靠寻找短奇圈来判定。}
+
+\subsection*{解答}
+\textbf{没有三角形。}
+假如 $i,j,k$ 两两相邻且 $a_i\le a_j\le a_k$，则
+\[
+  a_k-a_i=(a_k-a_j)+(a_j-a_i)\ge d+d=2d,
+\]
+于是 $i$ 与 $k$ 不相邻。
+
+\textbf{圈的构造。}
+设 $n\ge 4$，取
+\[
+  a_1=0,\qquad a_i=d+\tfrac{9}{10}(i-2)d\quad(2\le i\le n-1),\qquad a_n=a_{n-1}+d .
+\]
+这些数递增，相邻两数之差为
+\[
+  a_2-a_1=d,\qquad a_{i+1}-a_i=\tfrac{9}{10}d\quad(2\le i\le n-2),\qquad a_n-a_{n-1}=d .
+\]
+差 $\tfrac{9}{10}d$ 小于 $d$，所以在相邻的下标中只有 $\{1,2\}$ 与 $\{n-1,n\}$ 是边。
+由于 $n\ge 4$，等于 $d$ 的两个差不相邻，所以
+\[
+  a_{i+2}-a_i\in\left\{\tfrac{18}{10}d,\tfrac{19}{10}d\right\}\subset[d,2d)\quad(1\le i\le n-2),
+  \qquad
+  a_{i+3}-a_i\ge\tfrac{27}{10}d>2d .
+\]
+因此 $G$ 的边恰好是
+\[
+  \{1,2\},\qquad \{n-1,n\},\qquad \{i,i+2\}\quad(1\le i\le n-2).
+\]
+边 $\{i,i+2\}$ 构成一条经过所有奇数下标的路和一条经过所有偶数下标的路。
+边 $\{1,2\}$ 连接这两条路的起点，边 $\{n-1,n\}$ 连接它们的终点。
+所以 $G$ 是一个经过全部 $n$ 个顶点的圈。
+当 $n$ 为奇数时这个图不是二分图，它唯一的奇圈长为 $n$；用 F2 题的记号，这给出 $M=3$。
+当 $n=5$、$d=10$ 时这些数是 $0,10,19,28,38$。

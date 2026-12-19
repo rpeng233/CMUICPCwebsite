@@ -4,8 +4,9 @@ Problems A–M of [QOJ contest 4926](https://qoj.ac/contest/4926) (The 5th Unive
 
 | file | content |
 |------|---------|
-| `probs.tex`, `probs.pdf` | the 13 statements (fragments in `stmt/`, figures in `figs/`), transcribed from `statements_official.pdf` |
-| `probs_math.tex`, `probs_math.pdf` | mathematical problems taken from the problems and their solutions, one entry per statement (fragments in `math/`), with proofs and IMO-Shortlist-scale labels |
+| `probs_en.tex/.pdf`, `probs_cn.tex/.pdf` | the 13 statements in English (fragments in `stmt_en/`, transcribed from `statements_official.pdf`) and in Chinese (`stmt_cn/`, translated here); figures in `figs/` |
+| `probs_math_en.tex/.pdf`, `probs_math_cn.tex/.pdf` | mathematical problems taken from the problems and their solutions, one entry per statement (fragments in `math_en/`, `math_cn/`), with proofs and IMO-Shortlist-scale labels |
+| `probs_algo_en.tex/.pdf`, `probs_algo_cn.tex/.pdf` | each problem without its story, with bounds, target complexity and a solution outline giving the main steps (fragments in `algo_en/`, `algo_cn/`) |
 | `X.cpp` | C++17 solution of Problem X |
 | `X/` | generator, validator, brute force and README of Problem X; `checker.cpp` for B and H (the output is not unique), `interactor.cpp` and `run.py` for I (interactive) |
 | `run_all.sh` | generates all test data and runs every solution on it |
@@ -56,3 +57,7 @@ The brute forces and stress scripts of each problem are described in `X/README.m
 | K Lupus II | 58 | 5 seconds |
 | L Picky Editor I | 21 | 1 second |
 | M Picky Editor II | 49 | 2 seconds |
+
+## Documents
+
+Every document comes in an English (`_en`) and a Chinese (`_cn`) version; a change to one is made to the other in the same commit. Build each with `lualatex` twice (the `_cn` versions need `luatexja` and the font Noto Serif CJK SC, Debian/Ubuntu package `fonts-noto-cjk-extra`).

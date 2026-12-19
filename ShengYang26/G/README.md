@@ -16,7 +16,7 @@ answers are compared exactly (no checker).
 | `brute.py` | exact brute force (Fractions): clips a square by every halfplane, for each k; small n |
 | `brute_perm.cpp` | brute force from the definition: every permutation, winding number at a point of every face; n <= 8, coordinates at most 10 in absolute value |
 | `slow.cpp` | second exact solution (incremental clipping in 64-bit integers, no angular sort); runs all 40 tests |
-| `math_check.py` | check of the statement of `../math/G.tex` on small circular configurations |
+| `math_check.py` | check of the statement of `../math_en/G.tex` on small circular configurations |
 
 Build and regenerate:
 

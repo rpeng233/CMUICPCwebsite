@@ -1,0 +1,128 @@
+\clearpage
+\hypertarget{probJ1}{}\section*{J1 题\hfill C2}
+设 $m\ge 1$，$a_1,a_2,\ldots,a_n$ 是 $\{0,1,\ldots,m-1\}$ 的两两不同的子集。
+若两个集合中的一个包含另一个，则称这两个集合可比。
+
+对 $\{0,1,\ldots,m-1\}$ 的一个排列 $p=(p_0,p_1,\ldots,p_{m-1})$ 和两个不同的子集 $X$、$Y$，
+设 $p_i$ 是 $p$ 中第一个恰好属于 $X$ 与 $Y$ 之一的项，并记
+\[
+  X<_p Y \quad\text{若 } p_i\in Y, \qquad Y<_p X \quad\text{若 } p_i\in X .
+\]
+对 $1\le l\le r\le n$ 和 $l\le k\le r$，$a_k$ 在段 $a_l,a_{l+1},\ldots,a_r$ 中关于 $p$ 的排名为
+\[
+  \operatorname{rank}_p(a_k)=1+\#\{\,j : l\le j\le r,\ a_j<_p a_k\,\},
+\]
+若对全部 $m!$ 个排列 $p$，$\operatorname{rank}_p(a_k)$ 都相同，则称 $a_k$ 在该段中是锚定的。
+证明：$a_k$ 在段 $a_l,\ldots,a_r$ 中是锚定的，当且仅当 $a_k$ 与 $a_l,\ldots,a_r$ 中的每一项都可比。
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25343}{2026 沈阳站 J 题}；该判别准则见于出题组的\href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{题解幻灯片}；证明由 Devin Harness 以 ultra 模式写出。}
+
+\subsection*{解答}
+由于每个 $p$ 列出 $\{0,\ldots,m-1\}$ 的每个元素，而不同的集合总在某个元素上不同，所以对不同的 $X$、$Y$，$X<_pY$ 与 $Y<_pX$ 恰有一个成立。
+
+\textbf{可比的一对集合在每个 $p$ 下的顺序都相同。}
+设 $Y\subsetneq X$。
+恰好属于 $X$、$Y$ 之一的元素就是 $X\setminus Y$ 的元素，它们全在 $X$ 中。
+因此 $p$ 中第一个这样的项在 $X$ 中，从而
+\[
+  Y<_p X\qquad\text{对每个排列 } p \text{ 成立}.
+\]
+
+\textbf{充分性。}
+设 $a_k$ 与该段的每一项都可比。
+设 $\mathrm{below}$ 为 $[l,r]$ 中满足 $a_j\subsetneq a_k$ 的下标 $j$ 的个数。
+由上一段，对每个 $p$，满足 $a_j<_p a_k$ 的项 $a_j$ 恰好是该段中 $a_k$ 的真子集：其余的项 $a_j\ne a_k$ 都是 $a_k$ 的真超集，满足 $a_k<_pa_j$。
+因此
+\[
+  \operatorname{rank}_p(a_k)=1+\mathrm{below}\qquad\text{对每个 } p \text{ 成立},
+\]
+即 $a_k$ 是锚定的。
+
+\textbf{必要性。}
+记 $X=a_k$，并设 $\mathrm{below}$ 与 $\mathrm{above}$ 分别为满足 $a_j\subsetneq X$ 与满足 $a_j\supsetneq X$ 的下标 $j\in[l,r]$ 的个数。
+设 $p^{\mathrm{out}}$ 是把 $X$ 之外的所有元素排在 $X$ 的所有元素之前的一个排列，$p^{\mathrm{in}}$ 是把 $X$ 的所有元素排在 $X$ 之外的所有元素之前的一个排列。
+
+设 $Y\ne X$ 是该段的一项。
+若 $Y\not\subseteq X$，则 $Y\setminus X$ 非空，由 $X$ 之外的元素组成，其中每个元素都恰好属于 $X$、$Y$ 之一。
+$X$ 的每个元素在 $p^{\mathrm{out}}$ 中都排在更后面，所以 $p^{\mathrm{out}}$ 中第一个恰好属于 $X$、$Y$ 之一的项在 $X$ 之外，因而在 $Y$ 中，于是 $X<_{p^{\mathrm{out}}}Y$。
+若 $Y\subsetneq X$，则由第一段知 $Y<_{p^{\mathrm{out}}}X$。
+因此
+\[
+  \operatorname{rank}_{p^{\mathrm{out}}}(X)=1+\mathrm{below}.
+\]
+对称地，若 $Y\not\supseteq X$，则 $X\setminus Y$ 非空，由 $X$ 的元素组成；$X$ 之外的所有元素在 $p^{\mathrm{in}}$ 中都排在更后面，所以 $p^{\mathrm{in}}$ 中第一个恰好属于 $X$、$Y$ 之一的项在 $X$ 中，于是 $Y<_{p^{\mathrm{in}}}X$。
+若 $Y\supsetneq X$，则 $X<_{p^{\mathrm{in}}}Y$。
+所以在 $p^{\mathrm{in}}$ 下排在 $X$ 之后的项恰好是它的真超集，并且
+\[
+  \operatorname{rank}_{p^{\mathrm{in}}}(X)=(r-l+1)-\mathrm{above}.
+\]
+若 $X$ 是锚定的，则这两个排名相等，由此得到
+\[
+  \mathrm{below}+\mathrm{above}=(r-l+1)-1 .
+\]
+没有哪一项既是 $X$ 的真子集又是 $X$ 的真超集，所以被计数的 $\mathrm{below}+\mathrm{above}$ 项互不相同，它们就是该段中除 $X$ 以外的全部项。
+于是该段的每一项都与 $X$ 可比。
+
+
+\clearpage
+\hypertarget{probJ2}{}\section*{J2 题\hfill C2}
+设 $m\ge 1$，$a_1,a_2,\ldots,a_n$ 是 $\{0,1,\ldots,m-1\}$ 的两两不同的子集。
+若两个集合中的一个包含另一个，则称这两个集合可比。
+
+对 $\{0,1,\ldots,m-1\}$ 的一个排列 $p=(p_0,p_1,\ldots,p_{m-1})$ 和两个不同的子集 $X$、$Y$，
+设 $p_i$ 是 $p$ 中第一个恰好属于 $X$ 与 $Y$ 之一的项，并记
+\[
+  X<_p Y \quad\text{若 } p_i\in Y, \qquad Y<_p X \quad\text{若 } p_i\in X .
+\]
+对 $1\le l\le r\le n$ 和 $l\le k\le r$，$a_k$ 在段 $a_l,a_{l+1},\ldots,a_r$ 中关于 $p$ 的排名为
+\[
+  \operatorname{rank}_p(a_k)=1+\#\{\,j : l\le j\le r,\ a_j<_p a_k\,\},
+\]
+若对全部 $m!$ 个排列 $p$，$\operatorname{rank}_p(a_k)$ 都相同，则称 $a_k$ 在该段中是锚定的。
+证明：每一段中至多有 $m+1$ 个锚定的项。
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25343}{2026 沈阳站 J 题}；这是 J1 题的判别准则的一个推论，它给出原题答案的上界，由 Devin Harness 以 ultra 模式推断得出。}
+
+\subsection*{解答}
+由 J1 题，一项在一段中是锚定的，当且仅当它与该段的每一项都可比。
+因此一段中任意两个锚定的项都可比，所以锚定的项构成一条链
+\[
+  X_1\subsetneq X_2\subsetneq\cdots\subsetneq X_t .
+\]
+它们的大小是 $\{0,1,\ldots,m\}$ 中 $t$ 个不同的整数，所以 $t\le m+1$。
+
+\clearpage
+\hypertarget{probJ3}{}\section*{J3 题\hfill C2}
+设 $m\ge 1$，$a_1,a_2,\ldots,a_n$ 是 $\{0,1,\ldots,m-1\}$ 的两两不同的子集。
+若两个集合中的一个包含另一个，则称这两个集合可比。
+
+对 $1\le i\le n$，设 $\mathrm{run}_i$ 表示满足“$a_i$ 与 $a_j,a_{j+1},\ldots,a_{i-1}$ 中的每一项都可比”的下标 $j<i$ 的个数。
+证明：
+\[
+  \sum_{i=1}^{n}\mathrm{run}_i\le m(n-1).
+\]
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25343}{2026 沈阳站 J 题}；出题组的\href{https://contest.ucup.ac/download.php?type=attachments&id=4926&r=1}{题解幻灯片}不加证明地给出了这一结论（“均摊分析表明，即使向每个方向暴力扫描也足够快”）。}
+
+\subsection*{解答}
+对 $j<i$，若 $a_i$ 与 $a_j,a_{j+1},\ldots,a_{i-1}$ 中的每一项都可比，就说 $i$ 到达 $j$；于是 $\mathrm{run}_i$ 就是 $i$ 到达的 $j$ 的个数，并且
+\[
+  \sum_{i=1}^{n}\mathrm{run}_i=\sum_{j=1}^{n-1}\#\{\,i>j : i \text{ 到达 } j\,\}.
+\]
+固定 $j$，设 $i_1<i_2<\cdots<i_t$ 是到达 $j$ 的全部下标。
+每个 $a_{i_s}$ 都与 $a_j$ 可比。
+对 $s<s'$，下标 $i_s$ 落在 $[j,i_{s'}-1]$ 中，所以 $a_{i_{s'}}$ 与 $a_{i_s}$ 可比。
+因此 $t+1$ 个不同的集合 $a_j,a_{i_1},\ldots,a_{i_t}$ 两两可比；它们的大小是 $\{0,\ldots,m\}$ 中互不相同的整数，所以
+\[
+  t+1\le m+1 .
+\]
+于是 $n-1$ 个内层计数中的每一个都至多为 $m$，总和至多为 $m(n-1)$。
+
+\textbf{注。}
+这个上界的阶不能改进：对 $n=m+1$ 和满链 $a_i=\{0,1,\ldots,i-2\}$，有 $\mathrm{run}_i=i-1$，从而
+\[
+  \sum_{i=1}^{n}\mathrm{run}_i=\frac{m(m+1)}{2}>\frac{m(n-1)}{2}.
+\]

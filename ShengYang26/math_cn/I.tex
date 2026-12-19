@@ -1,0 +1,131 @@
+\clearpage
+\hypertarget{probI}{}\section*{I 题\hfill C5}
+设 $k\ge 2$ 与 $r\ge 1$ 为整数，并令
+\[
+  n = 1 + 2r(k-1).
+\]
+黑板上写着正整数 $a_1,a_2,\ldots,a_n$。
+Alice 与 Bob 轮流操作，Alice 先手。
+一次操作擦去黑板上的 $k$ 个数，并写上它们的算术平均值（不取整）。
+经过 $2r$ 次操作之后只剩下一个数。
+如果这个数是整数，则 Bob 获胜，否则 Alice 获胜。
+
+证明：Bob 有必胜策略当且仅当
+\[
+  a_1\equiv a_2\equiv\cdots\equiv a_n \pmod{k^{\,r+1}},
+\]
+否则 Alice 有必胜策略。
+
+\medskip
+{\small 出处：\href{https://qoj.ac/contest/4926/problem/25342}{沈阳 2026 I 题}；判别条件与双方的策略出自本场比赛的官方题解，下面的证明（对合数 $k$ 同样成立）由以 ultra 模式运行的 Devin Harness 写出。}
+
+\subsection*{解答}
+\textbf{一个数的阶。}
+黑板上出现的每个数都是分母为 $k$ 的幂的有理数；称这样的数为 $k$ 进有理数。
+对 $k$ 进有理数 $x\ne 0$ 定义
+\[
+  \operatorname{ord}(x)=\max\{\,e\in\mathbb{Z} : x\in k^{e}\mathbb{Z}\,\},
+  \qquad k^{e}\mathbb{Z}=\{k^{e}t : t\in\mathbb{Z}\},
+\]
+并规定 $\operatorname{ord}(0)=+\infty$。
+这个最大值存在：若 $x=N/k^{d}$，其中 $N\ne 0$ 为整数，则 $x\in k^{-d}\mathbb{Z}$，而 $x\in k^{e}\mathbb{Z}$ 迫使 $k^{e+d}\le |N|$。
+集合 $k^{e}\mathbb{Z}$ 都是加法群，满足 $k^{e+1}\mathbb{Z}\subset k^{e}\mathbb{Z}$，并且 $x\in k^{e}\mathbb{Z}$ 恰好当 $\operatorname{ord}(x)\ge e$ 时成立。
+因此，对 $k$ 进有理数 $x,x_1,\ldots,x_j$ 有：
+\begin{enumerate}
+\item $x$ 是整数当且仅当 $\operatorname{ord}(x)\ge 0$；
+\item $\operatorname{ord}(x/k)=\operatorname{ord}(x)-1$；
+\item $\operatorname{ord}(x_1+\cdots+x_j)\ge\min_i \operatorname{ord}(x_i)$；
+\item 若对所有 $i\ge 2$ 都有 $\operatorname{ord}(x_1)<\operatorname{ord}(x_i)$，则 $\operatorname{ord}(x_1+\cdots+x_j)=\operatorname{ord}(x_1)$。
+\end{enumerate}
+对于 (4)，令 $e=\operatorname{ord}(x_1)$。
+由 (3)，这个和属于 $k^{e}\mathbb{Z}$；假如它属于 $k^{e+1}\mathbb{Z}$，那么 $x_1=(x_1+\cdots+x_j)-(x_2+\cdots+x_j)$ 也属于 $k^{e+1}\mathbb{Z}$，矛盾。
+注意 $k$ 不必是质数：这里只用到了 $k^{e}\mathbb{Z}$ 的群结构。
+
+\textbf{两个化简。}
+把黑板上的每个数都减去 $a_1$，则每个平均值都减去 $a_1$，从而最后的数也减去 $a_1$，它是否为整数不变。
+所以可以把初始的数换成
+\[
+  b_i=a_i-a_1\qquad(1\le i\le n),\qquad b_1=0,
+\]
+此时题目中的条件变为：对所有 $i$ 都有 $\operatorname{ord}(b_i)\ge r+1$。
+每次操作使黑板上的数的个数减少 $k-1$，所以
+\[
+  \text{第 } t \text{ 次操作之前黑板上有 } 1+(2r-t+1)(k-1) \text{ 个数}\qquad(1\le t\le 2r).
+\]
+$t$ 为奇数的操作由 Alice 进行，$t$ 为偶数的操作由 Bob 进行；最后一次操作 $t=2r$ 属于 Bob，它擦去剩下的全部 $k$ 个数。
+
+\textbf{若对所有 $i$ 都有 $\operatorname{ord}(b_i)\ge r+1$，则 Bob 获胜。}
+Bob 的策略：除最后一次以外，他在每次操作中擦去任意 $k$ 个不同于 Alice 刚刚写上的那个数的数。
+这是可以做到的，因为在他的第 $j$ 次操作（$j<r$，即第 $2j$ 次操作）之前，黑板上有
+\[
+  1+(2r-2j+1)(k-1)\ \ge\ 1+3(k-1)\ \ge\ k+1
+\]
+个数。
+我们断言，对 $1\le j\le r$，
+\[
+  \text{在 Alice 的第 $j$ 次操作之前，黑板上每个数的阶都至少为 } r+2-j .
+\]
+当 $j=1$ 时这就是假设。
+设它对某个 $j<r$ 成立。
+由 (3) 与 (2)，Alice 写上的数的阶至少为 $r+1-j$。
+Bob 擦去 $k$ 个阶至少为 $r+2-j$ 的数，并写上一个阶至少为 $r+1-j$ 的数。
+现在每个数的阶都至少为 $r+1-j=r+2-(j+1)$，这就是 $j+1$ 时的断言。
+
+在 Alice 的第 $r$ 次操作之前，所有的阶都至少为 $2$。
+她写上一个阶至少为 $1$ 的数，其余 $k-1$ 个数的阶至少为 $2$，于是 Bob 的最后一次操作得到一个阶至少为 $0$ 的数，由 (1) 它是整数。
+
+\textbf{若存在某个 $i$ 使 $\operatorname{ord}(b_i)\le r$，则 Alice 获胜。}
+令
+\[
+  m=\min_{1\le i\le n}\operatorname{ord}(b_i)\le r,
+\]
+并取定一个满足 $\operatorname{ord}(b_u)=m$ 的下标 $u$；由于 $\operatorname{ord}(b_1)=+\infty$，有 $u\ne 1$。
+
+\textbf{第一次操作。}
+因为 $n-2\ge 2k-3\ge k-1$，Alice 可以取定一个由 $k-1$ 个不同于 $1$ 和 $u$ 的下标组成的集合 $S$。
+令 $\sigma=\sum_{i\in S}b_i$。
+若 $\operatorname{ord}(\sigma)\le m$，她擦去 $b_1=0$ 以及各个 $b_i$（$i\in S$）；它们的和为 $\sigma$。
+若 $\operatorname{ord}(\sigma)>m$，她擦去 $b_u$ 以及各个 $b_i$（$i\in S$）；由 (4)，它们的和 $b_u+\sigma$ 的阶恰好为 $m$。
+在两种情形下，这个和的阶都至多为 $m$，所以由 (2)，她写上的数的阶至多为 $m-1\le r-1$，而黑板上其余每个数都是某个 $b_i$，阶至少为 $m$。
+
+\textbf{不变量。}
+我们证明 Alice 可以这样操作：对 $1\le j\le r$，在她的第 $j$ 次操作之后，她刚刚写上的数 $x_j$ 满足
+\[
+  \operatorname{ord}(x_j)\le r-j
+  \qquad\text{并且}\qquad
+  \text{黑板上其余每个数 $z$ 都满足 } \operatorname{ord}(z)>\operatorname{ord}(x_j).
+\]
+第一次操作给出了 $j=1$ 的情形。
+设它对某个 $j<r$ 成立，并设 $y$ 是 Bob 在他的第 $j$ 次操作中写上的数。
+
+\textbf{情形 1：Bob 擦去了 $x_j$。}
+由 (4) 与 (2)，
+\[
+  \operatorname{ord}(y)=\operatorname{ord}(x_j)-1,
+\]
+而其余每个数的阶都大于 $\operatorname{ord}(x_j)$。
+Alice 擦去 $y$ 以及任意 $k-1$ 个其他的数。
+由 (4) 与 (2)，她的新数的阶为 $\operatorname{ord}(x_j)-2\le r-(j+1)$，而剩下的数的阶都大于 $\operatorname{ord}(x_j)$。
+
+\textbf{情形 2：Bob 没有擦去 $x_j$。}
+他擦去了 $k$ 个阶至少为 $\operatorname{ord}(x_j)+1$ 的数，所以由 (3) 与 (2)，
+\[
+  \operatorname{ord}(y)\ge\operatorname{ord}(x_j).
+\]
+在 Alice 的第 $j+1$ 次操作（第 $2j+1$ 次操作）之前，黑板上有
+\[
+  1+(2r-2j)(k-1)\ \ge\ 2k-1\ \ge\ k+1
+\]
+个数，所以她可以擦去 $x_j$ 以及 $k-1$ 个不同于 $y$ 的数。
+这 $k-1$ 个数的阶都大于 $\operatorname{ord}(x_j)$，所以由 (4) 与 (2)，她的新数的阶为 $\operatorname{ord}(x_j)-1\le r-(j+1)$。
+剩下的数是阶至少为 $\operatorname{ord}(x_j)$ 的 $y$，以及一些阶大于 $\operatorname{ord}(x_j)$ 的数。
+
+在两种情形下，不变量都对 $j+1$ 成立。
+
+\textbf{游戏的结束。}
+在 Alice 的第 $r$ 次操作之后，黑板上有 $k$ 个数：满足 $\operatorname{ord}(x_r)\le 0$ 的 $x_r$，以及 $k-1$ 个阶更大的数。
+Bob 必须把它们全部擦去，由 (4) 与 (2)，最后的数的阶为 $\operatorname{ord}(x_r)-1<0$。
+由 (1)，它不是整数，Alice 获胜。
+
+这两种情形互补，命题得证。
+这个判别条件还通过对博弈树的穷举搜索得到了验证：对若干个小规模族中的全部实例（例如 $k=2$ 时的全部 $a\in\{1,\ldots,9\}^3$，以及 $k=2$ 与 $k=4$ 时的全部 $a\in\{1,9,17\}^7$），以及对 $n\le 17$、$k\le 9$ 的随机实例。
