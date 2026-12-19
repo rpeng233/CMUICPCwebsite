@@ -1,0 +1,63 @@
+{\small 时间限制：4 秒 \quad 内存限制：1024 MB}
+
+在观测豺狼座（Lupus）时，耳廓狐 Sulfox 收到了一些神秘的信号。
+每个信号是一个 $0$ 到 $(2^m-1)$ 之间的整数。
+他很好奇怎样才能把这些信号整齐地记录下来，于是设计了一种不寻常的排序规则。
+
+对于一个由两两不同的信号组成的数组 $b$ 和 $\{0,1,\ldots,m-1\}$ 的任意一个排列 $p$，定义 $\operatorname{sort}_p(b)$ 为按照如下比较方式对 $b$ 排序后得到的数组：
+\begin{itemize}
+\item 比较两个不同的信号 $x$ 和 $y$ 时，考虑它们恰好使用 $m$ 位的二进制表示，各位从 $0$（最低位）到 $(m-1)$（最高位）编号。
+它们的顺序由使得 $x$ 与 $y$ 的第 $p_i$ 位不同的最小的 $i$ 决定，其中第 $p_i$ 位为 $0$ 的信号排在前面。
+\end{itemize}
+
+然后，对于 $b$ 中的一个元素 $x$，令 $\operatorname{rank}_p(x)$ 为满足 $(\operatorname{sort}_p(b))_i=x$ 的唯一下标 $i$。
+如果对全部 $m!$ 个可能的排列 $p$，$\operatorname{rank}_p(x)$ 都相同，我们就称 $x$ 是一个\textbf{锚定值}（anchored value）。
+
+Sulfox 现在有一个由来自豺狼座的 $n$ 个两两不同的信号组成的数组 $a$。
+他想回答 $q$ 个相互独立的询问。
+每个询问由两个整数 $l$ 和 $r$ 组成。
+只考虑连续子数组 $b=[a_l,a_{l+1},\ldots,a_r]$，求 $b$ 中锚定值的个数。
+
+\subsection*{输入}
+第一行包含三个整数 $n$、$m$ 和 $q$（$1\le n,q\le 2\times 10^5$，$1\le m\le 60$），分别表示数组的长度、二进制位数和询问的个数。
+
+第二行包含 $n$ 个互不相同的整数 $a_1,a_2,\ldots,a_n$（$0\le a_i<2^m$），表示各个信号。
+
+接下来 $q$ 行，每行包含两个整数 $l$ 和 $r$（$1\le l\le r\le n$），描述一个询问。
+
+\subsection*{输出}
+对于每个询问，输出一行，包含一个整数，表示锚定值的个数。
+
+\subsection*{样例}
+\begin{sampin}
+7 3 6
+0 5 1 3 2 4 6
+1 7
+1 4
+2 6
+2 4
+4 5
+4 7
+\end{sampin}
+\begin{sampout}
+1
+2
+0
+1
+2
+0
+\end{sampout}
+
+\subsection*{说明}
+在样例的第一个询问中，子数组 $b$ 就是整个 $a$。
+全部 $3!=6$ 个可能的排列对应的排序结果为：
+\begin{itemize}
+\item $p=[0,1,2]$：$\operatorname{sort}_p(b)=[0,4,2,6,1,5,3]$。
+\item $p=[0,2,1]$：$\operatorname{sort}_p(b)=[0,2,4,6,1,3,5]$。
+\item $p=[1,0,2]$：$\operatorname{sort}_p(b)=[0,4,1,5,2,6,3]$。
+\item $p=[1,2,0]$：$\operatorname{sort}_p(b)=[0,1,4,5,2,3,6]$。
+\item $p=[2,0,1]$：$\operatorname{sort}_p(b)=[0,2,1,3,4,6,5]$。
+\item $p=[2,1,0]$：$\operatorname{sort}_p(b)=[0,1,2,3,4,5,6]$。
+\end{itemize}
+对所有排列都有 $\operatorname{rank}_p(0)=1$，而对其他的 $x$，$\operatorname{rank}_p(x)$ 会变化。
+因此，$0$ 是唯一的锚定值。
