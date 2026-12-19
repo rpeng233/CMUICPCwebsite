@@ -1,0 +1,102 @@
+\clearpage
+\hypertarget{algoD}{}\section*{Problem D\hfill{\normalsize Constructive, greedy\quad Easy}}
+A position $i$ of a permutation $p=[p_1,\ldots,p_n]$ of $1,\ldots,n$ is a \emph{prefix maximum position} if
+$p_i=\max\{p_1,\ldots,p_i\}$ and a \emph{prefix minimum position} if $p_i=\min\{p_1,\ldots,p_i\}$;
+position $1$ is both.
+Given $n,a,b,k$, consider the permutations of length $n$ with exactly $a$ prefix maximum positions and exactly
+$b$ prefix minimum positions.
+Report $-1$ if there is none; otherwise report the $k$-th element of the lexicographically largest one.
+There are $T$ independent queries.
+
+Bounds: $T\le 10^5$, $1\le n\le 10^9$, $1\le a,b,k\le n$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25337}{Shenyang 2026 Problem D: Prefix Extrema}. Time limit 1 second, memory limit 1024 MB. Target complexity: $O(1)$ per query.}
+
+\subsection*{Solution outline}
+\textbf{Counting the extrema.}
+Position $1$ counts in both $a$ and $b$.
+A later position is never both, because its element differs from $p_1$, and position $2$ is always exactly
+one of the two.
+So for $n\ge 2$ a permutation can exist only if
+\[
+  3\le a+b\le n+1 ,
+\]
+and $n=1$ is a separate case with answer $1$ (there $a+b=2$).
+The construction below shows that the condition is also sufficient (Problem D1 of \texttt{probs\_math\_en}).
+
+\textbf{The first element.}
+Since $n$ is far too large to build the permutation, the largest one must be described in closed form;
+find it greedily, position by position.
+Every prefix maximum after position $1$ holds a value larger than $p_1$, so
+\[
+  a\le 1+(n-p_1),\qquad\text{that is,}\qquad p_1\le n-a+1 .
+\]
+Take $p_1=n-a+1$.
+Now exactly $a-1$ values exceed $p_1$ and all of them must be prefix maxima, which forces them to appear in
+increasing order.
+
+\textbf{The increasing run.}
+At position $2$ the largest value that keeps this order is $n-a+2$, then $n-a+3$, and so on: the
+permutation starts with
+\[
+  n-a+1,\ n-a+2,\ \ldots,\ n .
+\]
+These $a$ positions give all $a$ prefix maxima and only one prefix minimum, position $1$.
+
+\textbf{The tail.}
+The remaining values $1,\ldots,n-a$ are all below $p_1$, so they add no prefix maximum, and a position of the
+tail is a prefix minimum of $p$ exactly when it is a prefix minimum of the tail alone.
+The problem is reduced to: arrange $1,\ldots,m$ with $m=n-a$ so as to have exactly $c=b-1$ prefix minima,
+lexicographically largest.
+The value $1$ is always the last prefix minimum, so it stands at position $c$ or later.
+Putting the largest values first in decreasing order makes every one of them a prefix minimum, so one can
+place $m,m-1,\ldots$ on $c-1$ positions; position $c$ must then be $1$ (any other value would be a $c$-th
+prefix minimum with $1$ still to come), and after $1$ nothing is a prefix minimum, so the rest goes in
+decreasing order:
+\[
+  m,\ m-1,\ \ldots,\ m-c+2,\ \ 1,\ \ m-c+1,\ \ldots,\ 2 .
+\]
+
+\textbf{The case $b=1$.}
+The reduction above needs $c=b-1\ge 1$.
+If $b=1$, the value $1$ is a prefix minimum wherever it stands, so $p_1=1$ is forced, and the greedy choice
+$p_1=n-a+1$ is not available.
+After $p_1=1$ the rest is an arrangement of $2,\ldots,n$ with $a-1$ prefix maxima and no constraint on
+minima; the argument of the first two steps gives $n-a+2,\ldots,n$ increasing and then the remaining values
+$n-a+1,\ldots,2$ decreasing.
+The proof that both forms are the lexicographically largest is Problem D2 of \texttt{probs\_math\_en}.
+
+\textbf{Algorithm.}
+For each query: if $n=1$ output $1$; if $a+b<3$ or $a+b>n+1$ output $-1$; otherwise read off the $k$-th
+element from the run that contains $k$.
+For $b\ge 2$:
+\[
+  p_k=
+  \begin{cases}
+    n-a+k, & k\le a,\\
+    n-k+1, & a<k<a+b-1,\\
+    1, & k=a+b-1,\\
+    n-k+2, & k>a+b-1 ;
+  \end{cases}
+\]
+for $b=1$:
+\[
+  p_k=
+  \begin{cases}
+    1, & k=1,\\
+    n-a+k, & 2\le k\le a,\\
+    n-k+2, & k>a .
+  \end{cases}
+\]
+No data structure is needed; the time is $O(1)$ per query and $O(T)$ in total, with $O(1)$ memory.
+
+\textbf{Pitfalls.}
+The case $n=1$ must be answered before the test $a+b\ge 3$.
+The case $b=1$ is not the limit of the general formula: there the first element is $1$, not $n-a+1$.
+The middle decreasing run has $b-2$ elements and is empty for $b=2$, and the last run is empty when
+$a+b=n+1$; the case analysis on $k$ handles both without special treatment.
+The values after the element $1$ are shifted by one with respect to those before it ($n-k+2$ instead of
+$n-k+1$).
+The sum $a+b$ can reach $2\cdot 10^9$, which still fits in a signed 32-bit integer but not with further
+additions; the program uses 64-bit integers.
