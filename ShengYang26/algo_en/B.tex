@@ -1,0 +1,74 @@
+\clearpage
+\hypertarget{algoB}{}
+\section*{Problem B\hfill{\normalsize Trees, parity DP, constructive\quad Medium-Hard}}
+Given a tree $T$ on $n$ vertices.
+An independent set is a set of vertices, possibly empty, no two of which are adjacent.
+Find the minimum $k$ and $k$ vertex sets $S_1,\ldots,S_k$ such that every $S_i$ induces a connected subgraph of $T$
+with an odd number of independent sets, and every edge of $T$ has both endpoints in some $S_i$.
+The total size of the sets printed must satisfy
+\[
+  \sum_{i=1}^{k}|S_i|\le 2\times 10^6 .
+\]
+
+Bounds: $2\le n\le 5\times 10^5$.
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25335}{Shenyang 2026 Problem B: Oddly Covered}. Time limit 2 s, memory limit 1024 MB. Target complexity: $O(n)$.}
+
+\subsection*{Solution outline}
+\textbf{Parity DP.}
+Every connected induced subgraph of a tree is a tree, so root it and count independent sets by the usual DP, keeping only parities.
+For a vertex $u$ let $a(u)$, $b(u)$ be the parities of the numbers of independent sets of its subtree without $u$ and with $u$; over the children $v$ of $u$,
+\[
+  a(u)\equiv\prod_{v}\bigl(a(v)+b(v)\bigr),\qquad b(u)\equiv\prod_{v}a(v)\pmod 2,
+\]
+and the tree is odd exactly when $a+b\equiv 1$ at the root.
+Call $(a(u),b(u))$ the state of $u$; a leaf has state $(1,1)$.
+
+\textbf{One set.}
+A single set covering all edges must be the whole vertex set, so $k=1$ exactly when $T$ itself is odd.
+This is one pass of the DP.
+Otherwise $k\ge 2$, and the rest of the solution shows that $k=2$ always works.
+
+\textbf{What the states allow.}
+A vertex of state $(0,0)$ forces state $(0,0)$ on its parent, hence on the root, so in an odd tree only the states
+\[
+  (1,0),\qquad (0,1),\qquad (1,1)
+\]
+occur.
+With such children the recurrence reads: $a(u)=1$ if and only if no child has state $(1,1)$, and $b(u)=1$ if and only if no child has state $(0,1)$.
+So $u$ gets $(0,0)$ exactly when it has both a child of state $(0,1)$ and a child of state $(1,1)$, and a child of state $(1,0)$ never matters: it behaves like an absent child.
+
+\textbf{Two sets: share the inner vertices, split the leaves.}
+Small cases (or a brute force) suggest the bound $k\le 2$ and the following shape:
+put every non-leaf vertex into both sets and give each leaf to one of the two sets.
+Any such set is connected, and an edge at a leaf is covered by the set holding the leaf, an edge between non-leaves by both.
+In the set that does not hold a leaf, the leaf is absent, which is the same as a child of state $(1,0)$; in the set that holds it, its state is $(1,1)$.
+So every leaf carries the pair of states $\{(1,1),(1,0)\}$, two different allowed states.
+
+\textbf{Merging bottom-up with swaps.}
+Keep the invariant that every vertex has two different allowed states in the two sets.
+Inside the subtree of a child the two sets may be exchanged freely, so at a vertex $u$ each child offers an unordered pair of different allowed states and we choose which state goes to which set.
+Send every $(0,1)$ to set $1$ and every $(1,1)$ to set $2$; a pair $\{(0,1),(1,1)\}$ does both at once, and the state $(1,0)$ goes wherever it is left.
+Then set $1$ has no child of state $(1,1)$ and set $2$ no child of state $(0,1)$, so the states of $u$ are $(1,\beta)$ and $(\alpha,1)$: no $(0,0)$.
+They are different, because both being $(1,1)$ would need every child pair to be $\{(1,0),(1,1)\}$, and then set $2$ sees a child of state $(1,1)$.
+The full proof is Problem B of \texttt{probs\_math\_en}.
+
+\textbf{The root.}
+Root the tree at a leaf $r$ with neighbour $c$.
+In each set, $r$ with the single child $c$ gets state $(1,0)$ if $c$ has $(0,1)$, state $(0,1)$ if $c$ has $(1,1)$, both odd, and the even state $(1,1)$ if $c$ has $(1,0)$.
+In the last case leave $r$ out of that set: the set is then rooted at $c$ with state $(1,0)$, which is odd.
+The two states of $c$ differ, so $r$ stays in at least one set and the edge $rc$ is covered.
+
+\textbf{Algorithm.}
+Read the tree into a compressed adjacency array, take a leaf as root and compute a BFS order with parents.
+First pass in reverse BFS order: the parity DP of the whole tree; if it is odd, print all vertices.
+Second pass in reverse BFS order: for each vertex keep, for each of the two sets, two bits saying whether a child of state $(0,1)$ and whether a child of state $(1,1)$ has been seen; compute the two states of the vertex from these bits (a leaf gets $(1,1)$ and $(1,0)$), exchange them if the first is $(1,1)$ or the second is $(0,1)$, record the exchange as a flip bit of the vertex, and add the two states to the bits of the parent.
+Third pass in BFS order: the prefix xor of the flip bits along the path from the root tells in which set a leaf ends up; non-leaves go to both sets, and $r$ goes to each set in which $c$ does not have state $(1,0)$.
+Time and memory are $O(n)$, and the output has at most $2n\le 10^6$ numbers.
+
+\textbf{Pitfalls.}
+The tree can be a path of $5\times 10^5$ vertices, so the passes are iterative over the BFS order, not recursive.
+An exchange inside a subtree must not be applied eagerly (that is quadratic on a path): it is a lazy flip bit resolved top-down.
+For $n=2$ the tree is a single edge with $3$ independent sets and is caught by the case $k=1$, so the two-set construction is only run when non-leaf vertices exist.
+The output is large; build it in one buffer.
