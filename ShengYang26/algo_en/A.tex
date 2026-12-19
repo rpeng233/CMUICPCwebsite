@@ -1,0 +1,89 @@
+\clearpage
+\hypertarget{algoA}{}
+\section*{Problem A\hfill{\normalsize Number theory, divisor enumeration\quad Medium}}
+An integer $n$ is given by its prime factorisation
+\[
+n=\prod_{i=1}^{k}p_i^{a_i}.
+\]
+Label the positive divisors of $n$ by $1,2,\ldots,\tau(n)$ in increasing order.
+Count the integers $m$ with $1\le m\le n$ such that the labels of the divisors of $n$ that divide $m$ form an
+arithmetic progression (one or two labels always do).
+There are $T$ independent instances.
+
+Bounds: $T\le 10$, $k\le 15$, $2\le n\le 9\times 10^{18}$; hence
+\[
+\tau(n)\le 153\,600,\qquad \omega(n)=k\le 15 .
+\]
+
+\medskip
+{\small Source: \href{https://qoj.ac/contest/4926/problem/25334}{Shenyang 2026 Problem A: Minimalism}. Time limit 1.5 s, memory limit 1024 MB. Target complexity: $O\bigl(\tau(n)\,(\log\tau(n)+\omega(n)^2)\bigr)$ per instance.}
+
+\subsection*{Solution outline}
+\textbf{From $m$ to divisors.}
+A divisor of $n$ divides $m$ iff it divides $g=\gcd(n,m)$, so the labels in question are those of the divisors
+of $g$, and whether $m$ counts depends only on $g$.
+Exactly $\varphi(n/g)$ values of $m\in[1,n]$ have $\gcd(n,m)=g$ (Problem A1 of \texttt{probs\_math\_en}).
+Call a divisor $g$ \emph{good} if the labels of its divisors form an arithmetic progression; the answer is
+\[
+\sum_{g\mid n,\ g\text{ good}}\varphi\!\left(\frac{n}{g}\right).
+\]
+The problem is now to decide goodness for all $\tau(n)$ divisors.
+
+\textbf{Why not test each divisor directly.}
+Listing the divisors of every $g$ costs
+\[
+\sum_{g\mid n}\tau(g)=\prod_{i=1}^{k}\frac{(a_i+1)(a_i+2)}{2},
+\]
+which is about $3.2\times 10^{8}$ label look-ups for the $n$ with $153\,600$ divisors, and ten such instances
+are allowed.
+The progressions have to be enumerated instead of the divisors.
+
+\textbf{Few candidate progressions.}
+The divisor $1$ has label $1$, so every progression starts at $1$.
+If $g>1$, its second smallest divisor is its smallest prime factor $p$, so the common difference is
+\[
+c_p=\mathrm{label}(p)-1 .
+\]
+Hence the label set of a good $g>1$ is a prefix of $1,\,1+c_p,\,1+2c_p,\ldots$ for one of the at most
+$\omega(n)$ primes $p$ of $n$, and it ends at the label of $g$ itself.
+
+\textbf{Testing a prefix.}
+Take the prefix of length $\ell$ of the progression of $p$, let $d$ be the divisor at its last label and $L$ the
+least common multiple of the divisors at its labels.
+The prefix is the label set of $d$ iff
+\[
+L=d\qquad\text{and}\qquad \ell=\tau(d).
+\]
+Necessity is clear.
+Conversely, if $L=d$ then the $\ell$ divisors on the prefix are distinct divisors of $d$, and $\ell=\tau(d)$ makes
+them all of its divisors.
+In that case the smallest prime of $d$ is $p$, so each good $g>1$ is found exactly once, in the walk of its
+smallest prime; $g=1$ is added separately.
+
+\textbf{Algorithm.}
+Encode the divisor $\prod p_i^{e_i}$ by the mixed-radix code
+\[
+\mathrm{code}=\sum_{i=1}^{k}e_i\,s_i,\qquad s_i=\prod_{j<i}(a_j+1),
+\]
+an integer in $[0,\tau(n))$.
+Arrays indexed by code hold the value of the divisor, $\tau(d)$ and $\varphi(n/d)$, each filled by a
+one-step recurrence (multiply by $p_i$; go from $n/(d\,p_i)$ to $n/d$).
+Sort the codes by value to get the label of every code and the code at every label.
+For each prime $p$ walk the labels $1+c_p,\,1+2c_p,\ldots$, keeping the exponent vector of $L$ (componentwise
+maximum) together with its code; when the code of $L$ equals the code at the current label and the length equals
+$\tau$ of that code, add $\varphi(n/d)$.
+Sorting costs $O(\tau(n)\log\tau(n))$ and the walk of $p$ visits $\tau(n)/c_p$ labels with $O(\omega(n))$ work
+each, so the total is
+\[
+O\bigl(\tau(n)\,(\log\tau(n)+\omega(n)^2)\bigr)
+\]
+per instance; the largest instance runs in about $0.03$ s.
+
+\textbf{Pitfalls.}
+The primes are not given in increasing order, so the smallest prime must be found through the sorted labels,
+not as $p_1$.
+The value $9\times 10^{18}$ fits in 64 bits but leaves no room: keep $L$ as an exponent vector (or a code)
+instead of computing $\mathrm{lcm}(x,y)=xy/\gcd(x,y)$, whose product overflows.
+The answer can be as large as $n$ (it equals $n$ exactly when $n=p^a$ or $n=q\,p^a$ with $q<p$, Problem A2 of
+\texttt{probs\_math\_en}), so it also needs an unsigned 64-bit integer.
+Count $g=1$ once, not once per prime, and take $\varphi(n/d)$ from the table rather than factoring $n/d$.
